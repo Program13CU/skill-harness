@@ -6,3 +6,6 @@ __pycache__/
 # Textos originales descargados (?rea de trabajo local, no se publican)
 sources/
 
+work/
+catalog-additions/
+

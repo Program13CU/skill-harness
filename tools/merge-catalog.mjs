@@ -1,0 +1,104 @@
+#!/usr/bin/env node
+/**
+ * Fusiona los fragmentos de `catalog-additions/<id>.json` (escritos por los
+ * agentes de traducción) en `catalog.json`, completando los datos de origen con
+ * `work/batch-all.json`.
+ *
+ * Uso: node tools/merge-catalog.mjs [--check]
+ *   --check  valida sin escribir (informa de problemas)
+ */
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const checkOnly = process.argv.includes('--check');
+
+const catalog = JSON.parse(readFileSync(join(root, 'catalog.json'), 'utf8'));
+const batchPath = join(root, 'work/batch-all.json');
+const batch = existsSync(batchPath) ? JSON.parse(readFileSync(batchPath, 'utf8')) : [];
+const metaById = new Map(batch.map((entry) => [entry.id, entry]));
+
+const additionsDir = join(root, 'catalog-additions');
+const fragments = existsSync(additionsDir) ? readdirSync(additionsDir).filter((f) => f.endsWith('.json')) : [];
+
+const problems = [];
+let merged = 0;
+for (const file of fragments) {
+  const id = file.replace(/\.json$/, '');
+  let fragment;
+  try {
+    fragment = JSON.parse(readFileSync(join(additionsDir, file), 'utf8'));
+  } catch (err) {
+    problems.push(`${id}: JSON inválido (${err?.message ?? err})`);
+    continue;
+  }
+  const meta = metaById.get(id) ?? {};
+  const skillDir = join(root, 'skills', id);
+  const filesOnDisk = [];
+  const walk = (dir, prefix) => {
+    if (!existsSync(dir)) return;
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === 'scripts' && entry.isDirectory()) {
+        // scripts/ se copia tal cual: se recorre también
+      }
+      const full = join(dir, entry.name);
+      const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) walk(full, rel);
+      else filesOnDisk.push(rel);
+    }
+  };
+  walk(skillDir, '');
+  if (!filesOnDisk.includes('SKILL.md')) {
+    problems.push(`${id}: falta skills/${id}/SKILL.md`);
+    continue;
+  }
+  // Los archivos declarados deben existir realmente en disco.
+  const declared = Array.isArray(fragment.files) ? fragment.files.filter((f) => filesOnDisk.includes(f)) : [];
+  const files = [...new Set(['SKILL.md', ...declared, ...filesOnDisk])].sort((a, b) => (a === 'SKILL.md' ? -1 : b === 'SKILL.md' ? 1 : a.localeCompare(b)));
+  const entry = {
+    id,
+    name: fragment.name?.es ? fragment.name : { es: fragment.name ?? id },
+    summary: fragment.summary?.es ? fragment.summary : { es: fragment.summary ?? '' },
+    category: fragment.category ?? meta.category ?? 'other',
+    tags: Array.isArray(fragment.tags) ? fragment.tags.map(String) : [],
+    version: fragment.version ?? '1.0.0',
+    author: fragment.author ?? meta.author ?? '',
+    license: fragment.license ?? meta.license ?? '',
+    source: { type: 'harness', repo: 'Program13CU/skill-harness', path: `skills/${id}`, ref: 'main' },
+    files,
+  };
+  const index = catalog.skills.findIndex((skill) => skill.id === id);
+  if (index >= 0) catalog.skills[index] = entry;
+  else catalog.skills.push(entry);
+  merged += 1;
+}
+
+const categoryOrder = [
+  'consumer-protection',
+  'office-design',
+  'data-tech',
+  'research-analysis',
+  'compliance-legal',
+  'risk-management',
+  'invest-trading',
+  'product-business',
+  'other',
+];
+catalog.skills.sort((a, b) => {
+  const ca = categoryOrder.indexOf(a.category);
+  const cb = categoryOrder.indexOf(b.category);
+  if (ca !== cb) return ca - cb;
+  return a.id.localeCompare(b.id);
+});
+catalog.updated = new Date().toISOString().slice(0, 10);
+
+console.log(`fragmentos: ${fragments.length} · fusionados: ${merged} · total en catálogo: ${catalog.skills.length}`);
+if (problems.length) {
+  console.log(`problemas (${problems.length}):`);
+  for (const problem of problems) console.log('  -', problem);
+}
+if (!checkOnly && merged > 0) {
+  writeFileSync(join(root, 'catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
+  console.log('catalog.json escrito');
+}
+if (problems.length) process.exit(1);

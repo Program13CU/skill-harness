@@ -114,6 +114,125 @@
   ],
   "skills": [
     {
+      "id": "plugin-tool-github",
+      "name": {
+        "es": "Herramientas de GitHub"
+      },
+      "summary": {
+        "es": "Guía de github_search y github_get: buscar repositorios e issues, leer metadatos, cuerpos de issues y archivos, con sintaxis de búsqueda, parámetros y códigos de error."
+      },
+      "category": "data-tech",
+      "tags": [
+        "github",
+        "búsqueda",
+        "issues",
+        "archivos",
+        "api"
+      ],
+      "version": "0.1.2",
+      "author": "dsh-plugin-github",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/plugin-tool-github",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "plugin-web-github",
+      "name": {
+        "es": "Servicio de host de GitHub"
+      },
+      "summary": {
+        "es": "Configuración y diagnóstico del servicio de host ctx.github: proveedor, credencial GITHUB_TOKEN, límites de peticiones, intermediario TLS y tabla de códigos de error."
+      },
+      "category": "data-tech",
+      "tags": [
+        "github",
+        "host",
+        "credenciales",
+        "diagnóstico",
+        "errores"
+      ],
+      "version": "0.1.2",
+      "author": "dsh-plugin-github",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/plugin-web-github",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "alternatives",
+      "name": {
+        "es": "Inversiones alternativas"
+      },
+      "summary": {
+        "es": "Analiza las inversiones alternativas —fondos de cobertura, capital riesgo y capital emprendedor— con sus estrategias, sus estructuras de comisiones (2-and-20, carry, hurdle rate) y sus métricas de rentabilidad (IRR, TVPI, DPI, RVPI), la curva J, las primas de iliquidez, los periodos de bloqueo y la replicación de fondos de cobertura, con ejemplos resueltos y errores frecuentes."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "inversiones alternativas",
+        "fondos de cobertura",
+        "capital riesgo",
+        "capital emprendedor",
+        "curva J",
+        "comisiones de éxito"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/alternatives",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "commodities",
+      "name": {
+        "es": "Materias primas"
+      },
+      "summary": {
+        "es": "Analiza los mercados de materias primas: el modelo de coste de acarreo, el contango y la backwardation, el roll yield y la descomposición de la rentabilidad total entre rentabilidad al contado, roll yield y rentabilidad del colateral. Cubre los sectores, los índices (S&P GSCI, BCOM), la estacionalidad y su papel como cobertura frente a la inflación."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "materias primas",
+        "futuros",
+        "contango",
+        "backwardation",
+        "roll yield",
+        "cobertura de inflación"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/commodities",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/commodities.py"
+      ]
+    },
+    {
       "id": "currencies-and-fx",
       "name": {
         "es": "Divisas y tipo de cambio"
@@ -141,6 +260,98 @@
       "files": [
         "SKILL.md",
         "scripts/currencies_and_fx.py"
+      ]
+    },
+    {
+      "id": "digital-assets",
+      "name": {
+        "es": "Activos digitales"
+      },
+      "summary": {
+        "es": "Analiza activos digitales: fundamentos de las criptomonedas, mecánica de la cadena de bloques y mecanismos de consenso, DeFi y AMM, rendimiento del staking, pérdida impermanente, stablecoins, custodia y métricas de valoración on-chain como el ratio NVT o el TVL."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "criptomonedas",
+        "cadena de bloques",
+        "DeFi",
+        "staking",
+        "métricas on-chain",
+        "activos digitales"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/digital-assets",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "equities",
+      "name": {
+        "es": "Renta variable"
+      },
+      "summary": {
+        "es": "Analiza valores de renta variable, modelos de factores y construcción de carteras: elige la métrica de valoración adecuada al sector y a la estructura de capital, compara metodologías de índices (capitalización, equitativa, por fundamentales, factores) y ordena el análisis de una acción con fórmulas, un ejemplo resuelto de EV/EBITDA y los errores más frecuentes."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "renta variable",
+        "valoración",
+        "factores",
+        "índices",
+        "P/E",
+        "análisis de acciones"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/equities",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/equities.py"
+      ]
+    },
+    {
+      "id": "factor-investing",
+      "name": {
+        "es": "Inversión por factores"
+      },
+      "summary": {
+        "es": "Aplica modelos de factores a la construcción de carteras y a la evaluación de fondos: CAPM, modelos Fama-French de 3 y 5 factores y momentum, lectura de regresiones de factores (cargas, alfa, R cuadrado), descomposición de la rentabilidad del gestor y detección de indexación encubierta, evaluación de productos smart beta y advertencias sobre el zoo de factores, el crowding y el timing de factores."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "factores",
+        "Fama-French",
+        "smart beta",
+        "regresión de factores",
+        "alfa",
+        "indexación encubierta"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/factor-investing",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/factor_investing.py"
       ]
     },
     {
@@ -172,6 +383,217 @@
       "files": [
         "SKILL.md",
         "scripts/financial_statements.py"
+      ]
+    },
+    {
+      "id": "fixed-income-corporate",
+      "name": {
+        "es": "Renta fija corporativa"
+      },
+      "summary": {
+        "es": "Analiza bonos corporativos e instrumentos de crédito, tanto de grado de inversión como de alto rendimiento: diferenciales de crédito (G-spread, Z-spread, OAS), calificaciones y matrices de migración, probabilidad de impago, LGD y tasas de recuperación, bonos rescatables, cláusulas (covenants), crédito privado y CDS, con fórmulas clave y ejemplos resueltos."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "renta fija",
+        "bonos corporativos",
+        "diferenciales de crédito",
+        "riesgo de crédito",
+        "alto rendimiento",
+        "crédito privado"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/fixed-income-corporate",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "fixed-income-municipal",
+      "name": {
+        "es": "Renta fija municipal"
+      },
+      "summary": {
+        "es": "Analiza bonos municipales: rentabilidad equivalente fiscal (TEY) con y sin impuesto estatal, comparación entre bonos de obligación general y bonos de ingresos, calidad crediticia municipal (DSCR, base imponible, carga de deuda), bonos AMT, la regla de minimis, los ratios de rentabilidad muni/Treasury y los Build America Bonds, con fórmulas clave y ejemplos resueltos."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "renta fija",
+        "bonos municipales",
+        "rentabilidad equivalente fiscal",
+        "exención fiscal",
+        "calidad crediticia",
+        "bonos rescatables"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/fixed-income-municipal",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "fixed-income-sovereign",
+      "name": {
+        "es": "Renta fija soberana"
+      },
+      "summary": {
+        "es": "Analiza valores del Tesoro de EE. UU. y el riesgo de tipos de interés: valoración de bonos, construcción de la curva de rendimientos por bootstrapping, duración y convexidad, DV01, TIPS e inflación de equilibrio, y tipos spot y forward, con fórmulas clave y ejemplos resueltos."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "renta fija",
+        "bonos del Tesoro",
+        "curva de rendimientos",
+        "duración",
+        "convexidad",
+        "riesgo de tipos de interés"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/fixed-income-sovereign",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "fixed-income-structured",
+      "name": {
+        "es": "Renta fija estructurada"
+      },
+      "summary": {
+        "es": "Analiza productos estructurados de renta fija (MBS, ABS y CLO): riesgo de prepago y convexidad negativa, modelos PSA/CPR/SMM, tranchas de CMO, estructuras de cascada, subordinación y valoración con OAS."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "renta fija estructurada",
+        "MBS",
+        "ABS",
+        "CLO",
+        "riesgo de prepago",
+        "tranchas"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/fixed-income-structured",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "fund-vehicles",
+      "name": {
+        "es": "Vehículos de inversión"
+      },
+      "summary": {
+        "es": "Compara y selecciona vehículos de inversión —fondos de inversión colectiva, ETF, fondos indexados y cuentas gestionadas por separado (SMA)— según sus diferencias de negociación, coste y eficiencia fiscal: ratios de gastos, diferencia de seguimiento frente al índice, mecánica de creación y reembolso en especie de los ETF, ingresos por préstamo de valores, ratio de rotación y comisiones 12b-1, de suscripción y de reembolso, con fórmulas y ejemplos resueltos del arrastre de comisiones a largo plazo y de la fiscalidad de un ETF frente a un fondo."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "ETF",
+        "fondos indexados",
+        "ratio de gastos",
+        "eficiencia fiscal",
+        "diferencia de seguimiento",
+        "selección de fondos"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/fund-vehicles",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/fund_vehicles.py"
+      ]
+    },
+    {
+      "id": "performance-attribution",
+      "name": {
+        "es": "Atribución de rentabilidad"
+      },
+      "summary": {
+        "es": "Descompón la rentabilidad de la cartera en componentes explicables para saber dónde se añadió o se destruyó valor: atribución de Brinson-Fachler, efectos de asignación, selección e interacción, enlace multiperiodo (Carino, Menchero, GRAP), atribución por factores, de renta fija y de divisas, con fórmulas clave y dos ejemplos resueltos numéricamente."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "atribución de rentabilidad",
+        "Brinson-Fachler",
+        "asignación y selección",
+        "atribución por factores",
+        "renta fija",
+        "divisas"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/performance-attribution",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "performance-metrics",
+      "name": {
+        "es": "Métricas de rendimiento ajustado al riesgo"
+      },
+      "summary": {
+        "es": "Evalúa el rendimiento de una inversión en términos ajustados al riesgo con los ratios estándar del sector (Sharpe, Sortino, información, Treynor, Calmar, Omega, M-cuadrado) y los ratios de captura al alza y a la baja, con fórmulas, errores frecuentes y ejemplos resueltos."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "rendimiento ajustado al riesgo",
+        "ratio de Sharpe",
+        "ratio de Sortino",
+        "ratio de información",
+        "ratio de captura",
+        "drawdown"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/performance-metrics",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
       ]
     },
     {
@@ -237,64 +659,6 @@
       ]
     },
     {
-      "id": "plugin-web-github",
-      "name": {
-        "es": "Servicio de host de GitHub"
-      },
-      "summary": {
-        "es": "Configuración y diagnóstico del servicio de host ctx.github: proveedor, credencial GITHUB_TOKEN, límites de peticiones, intermediario TLS y tabla de códigos de error."
-      },
-      "category": "data-tech",
-      "tags": [
-        "github",
-        "host",
-        "credenciales",
-        "diagnóstico",
-        "errores"
-      ],
-      "version": "0.1.2",
-      "author": "dsh-plugin-github",
-      "license": "MIT",
-      "source": {
-        "type": "harness",
-        "repo": "Program13CU/skill-harness",
-        "path": "skills/plugin-web-github",
-        "ref": "main"
-      },
-      "files": [
-        "SKILL.md"
-      ]
-    },
-    {
-      "id": "plugin-tool-github",
-      "name": {
-        "es": "Herramientas de GitHub"
-      },
-      "summary": {
-        "es": "Guía de github_search y github_get: buscar repositorios e issues, leer metadatos, cuerpos de issues y archivos, con sintaxis de búsqueda, parámetros y códigos de error."
-      },
-      "category": "data-tech",
-      "tags": [
-        "github",
-        "búsqueda",
-        "issues",
-        "archivos",
-        "api"
-      ],
-      "version": "0.1.2",
-      "author": "dsh-plugin-github",
-      "license": "MIT",
-      "source": {
-        "type": "harness",
-        "repo": "Program13CU/skill-harness",
-        "path": "skills/plugin-tool-github",
-        "ref": "main"
-      },
-      "files": [
-        "SKILL.md"
-      ]
-    },
-    {
       "id": "asset-allocation",
       "name": {
         "es": "Asignación de activos"
@@ -323,6 +687,37 @@
       "files": [
         "SKILL.md",
         "scripts/asset_allocation.py"
+      ]
+    },
+    {
+      "id": "bet-sizing",
+      "name": {
+        "es": "Tamaño de las posiciones"
+      },
+      "summary": {
+        "es": "Determina cuánto capital asignar a cada posición de una cartera: criterio de Kelly y Kelly fraccionario, presupuesto de riesgo por VaR y tracking error, límites máximos de posición, ponderación por convicción y escalado por volatilidad."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "tamaño de posiciones",
+        "criterio de Kelly",
+        "presupuesto de riesgo",
+        "convicción",
+        "volatilidad",
+        "VaR"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/bet-sizing",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/bet_sizing.py"
       ]
     },
     {
@@ -357,6 +752,129 @@
       ]
     },
     {
+      "id": "exchange-connectivity",
+      "name": {
+        "es": "Conectividad con los mercados"
+      },
+      "summary": {
+        "es": "Diseña y gestiona la conectividad con centros de negociación y la infraestructura de datos de mercado: capa de sesión FIX (logon, heartbeats, huecos de secuencia, recuperación), protocolos propietarios, flujos consolidados y directos, suspensiones e interruptores automáticos, simbología y controles regulatorios de acceso al mercado."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "conectividad",
+        "FIX",
+        "datos de mercado",
+        "suspensiones de negociación",
+        "simbología",
+        "acceso al mercado"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/exchange-connectivity",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "investment-policy",
+      "name": {
+        "es": "Política de inversión"
+      },
+      "summary": {
+        "es": "Elabora Declaraciones de Política de Inversión (IPS) completas: objetivos de rentabilidad, tolerancia al riesgo (capacidad y disposición), restricciones LLTU+U, asignación estratégica de activos, política de rebalanceo, selección de índices de referencia y criterios de selección de gestores, con fórmulas y ejemplos resueltos."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "política de inversión",
+        "IPS",
+        "tolerancia al riesgo",
+        "asignación de activos",
+        "rebalanceo",
+        "índice de referencia"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/investment-policy",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "margin-operations",
+      "name": {
+        "es": "Operaciones de margen"
+      },
+      "summary": {
+        "es": "Cubre el préstamo de margen, los requisitos de margen y la gestión de los margin calls en cuentas de corretaje y de asesoramiento: margen inicial de la Regulación T, SMA y poder de compra, margen de mantenimiento, margen de cartera (OCC TIMS), tipos y procedimientos de requerimiento, cascada de liquidación forzosa, líneas de crédito garantizadas con valores (SBLOC) y el impacto de los intereses de margen en la rentabilidad."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "margen",
+        "margin call",
+        "Regulación T",
+        "margen de cartera",
+        "SBLOC",
+        "liquidación forzosa"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/margin-operations",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "order-lifecycle",
+      "name": {
+        "es": "Ciclo de vida de las órdenes"
+      },
+      "summary": {
+        "es": "Guía el diseño y la implementación de la gestión del ciclo de vida de las órdenes en sistemas de negociación: la máquina de estados de la orden y sus transiciones válidas, los flujos de mensajes FIX de capa de aplicación (NewOrderSingle, ExecutionReport, cancelación y reemplazo), las condiciones de carrera entre cancelación y ejecución, la validación previa al envío, los tipos de orden y las instrucciones de vigencia temporal, las órdenes multi-pata y contingentes, y la pista de auditoría conforme al CAT con persistencia y recuperación para la conmutación por error."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "ciclo de vida de órdenes",
+        "máquina de estados",
+        "FIX",
+        "OMS",
+        "cancelación y reemplazo",
+        "pista de auditoría"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/order-lifecycle",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
       "id": "rebalancing",
       "name": {
         "es": "Rebalanceo de cartera"
@@ -388,6 +906,37 @@
       ]
     },
     {
+      "id": "settlement-clearing",
+      "name": {
+        "es": "Liquidación y compensación"
+      },
+      "summary": {
+        "es": "Guía el ciclo de liquidación de operaciones y la infraestructura de compensación central (DTC, NSCC, FICC): el neteo continuo (CNS), el procesamiento institucional de operaciones (asignación, confirmación y afirmación), la mecánica DVP/RVP, los fallos de liquidación y las recompras forzosas (Regla 204 de la Reg SHO), el impacto de las acciones societarias, los escenarios especiales (when-issued, as-of, DK, ex-clearing, prime brokerage) y la gestión del riesgo de liquidación bajo T+1."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "liquidación",
+        "compensación",
+        "T+1",
+        "CNS",
+        "fallos de liquidación",
+        "riesgo de liquidación"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/settlement-clearing",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
       "id": "tax-efficiency",
       "name": {
         "es": "Inversión fiscalmente eficiente"
@@ -416,6 +965,67 @@
       "files": [
         "SKILL.md",
         "scripts/tax_efficiency.py"
+      ]
+    },
+    {
+      "id": "tax-loss-harvesting",
+      "name": {
+        "es": "Cosecha de pérdidas fiscales"
+      },
+      "summary": {
+        "es": "Ejecuta el flujo completo de cosecha de pérdidas fiscales (TLH): identificación de candidatos, presupuestación de ganancias y pérdidas, selección del valor de reemplazo, cumplimiento de la regla de wash sale, planificación de la ejecución y seguimiento posterior. Incluye fórmulas clave y ejemplos resueltos de beneficio fiscal, alfa fiscal neta y violaciones de la regla de wash sale entre cuentas."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "cosecha de pérdidas fiscales",
+        "wash sale",
+        "plusvalías",
+        "valores de reemplazo",
+        "planificación fiscal",
+        "TLH"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/tax-loss-harvesting",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "trade-execution",
+      "name": {
+        "es": "Ejecución de operaciones"
+      },
+      "summary": {
+        "es": "Guía el diseño, la evaluación y la monitorización de la calidad de ejecución y de las prácticas de mejor ejecución: obligaciones de la Regla 5310 de FINRA y deber fiduciario del RIA, estructura de mercado y centros de negociación bajo la Reg NMS, encaminamiento inteligente de órdenes, algoritmos de ejecución (VWAP, TWAP, implementation shortfall, POV), análisis de costes de transacción (TCA), microestructura, monitorización de la calidad de ejecución y ejecución de renta fija y ETF mediante RFQ."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "mejor ejecución",
+        "encaminamiento de órdenes",
+        "algoritmos de ejecución",
+        "análisis de costes de transacción",
+        "microestructura de mercado",
+        "calidad de ejecución"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/trade-execution",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
       ]
     }
   ]
