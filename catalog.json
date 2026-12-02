@@ -1,0 +1,240 @@
+{
+  "format": "skill-harness/1",
+  "id": "skill-harness",
+  "updated": "2026-12-02",
+  "title": {
+    "es": "Skill Harness"
+  },
+  "description": {
+    "es": "Biblioteca de skills en español para DeepSeek Harness. El catálogo declara categorías y skills; los cuerpos viven en este mismo repositorio y el plugin Panel Central los instala en <DSH_HOME>/skills para que el agente pueda usarlos."
+  },
+  "sources": {
+    "harness": {
+      "title": {
+        "es": "Repositorio Skill Harness"
+      },
+      "note": {
+        "es": "Cada skill vive en skills/<id>/ dentro de este repositorio. El catálogo solo declara la lista de archivos; el contenido se descarga de aquí."
+      }
+    }
+  },
+  "resolve": {
+    "note": {
+      "es": "Plantillas de descarga por tipo de fuente. {id} es el identificador de la skill y {file} la ruta relativa dentro de su carpeta."
+    },
+    "harness": {
+      "kind": "files",
+      "raw": "https://raw.githubusercontent.com/Program13CU/skill-harness/main/skills/{id}/{file}",
+      "api": "https://api.github.com/repos/Program13CU/skill-harness/contents/skills/{id}/{file}?ref=main",
+      "jsdelivr": "https://cdn.jsdelivr.net/gh/Program13CU/skill-harness@main/skills/{id}/{file}"
+    }
+  },
+  "categories": [
+    {
+      "id": "consumer-protection",
+      "title": {
+        "es": "Protección al consumidor"
+      },
+      "description": {
+        "es": "Revisión de materiales, gestión de reclamaciones, inspecciones, autoevaluación normativa, venta conforme a la normativa y educación financiera."
+      }
+    },
+    {
+      "id": "office-design",
+      "title": {
+        "es": "Oficina y diseño"
+      },
+      "description": {
+        "es": "Documentos, guiones de presentaciones, hojas de cálculo, carteles y gráficos."
+      }
+    },
+    {
+      "id": "data-tech",
+      "title": {
+        "es": "Datos e ingeniería"
+      },
+      "description": {
+        "es": "Limpieza de datos, definición de métricas, scripts, integración de sistemas e ingeniería."
+      }
+    },
+    {
+      "id": "research-analysis",
+      "title": {
+        "es": "Análisis e investigación"
+      },
+      "description": {
+        "es": "Investigación sectorial, análisis de estados financieros, comparación con competidores y generación de conclusiones."
+      }
+    },
+    {
+      "id": "compliance-legal",
+      "title": {
+        "es": "Cumplimiento y legal"
+      },
+      "description": {
+        "es": "Consulta normativa, redacción de políticas, comparación de cláusulas, interpretación regulatoria y revisión de contratos."
+      }
+    },
+    {
+      "id": "risk-management",
+      "title": {
+        "es": "Gestión de riesgos"
+      },
+      "description": {
+        "es": "Riesgo de crédito, riesgo operacional, antifraude, prevención de blanqueo y control interno."
+      }
+    },
+    {
+      "id": "invest-trading",
+      "title": {
+        "es": "Inversión y trading"
+      },
+      "description": {
+        "es": "Interpretación de mercado, modelos de valoración, análisis de cartera y apoyo a la ejecución."
+      }
+    },
+    {
+      "id": "product-business",
+      "title": {
+        "es": "Producto y negocio"
+      },
+      "description": {
+        "es": "Diseño de producto, requisitos, mapas de proceso, operaciones y crecimiento."
+      }
+    },
+    {
+      "id": "other",
+      "title": {
+        "es": "Otros"
+      },
+      "description": {
+        "es": "Temas transversales o todavía sin categoría."
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "currencies-and-fx",
+      "name": {
+        "es": "Divisas y tipo de cambio"
+      },
+      "summary": {
+        "es": "Analiza el mercado de divisas, la mecánica del tipo de cambio y la gestión del riesgo cambiario en carteras internacionales: paridad de tipos de interés, primas a plazo, carry trade, tipos cruzados y cobertura."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "divisas",
+        "tipo de cambio",
+        "riesgo cambiario",
+        "cobertura",
+        "cartera internacional"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/currencies-and-fx",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/currencies_and_fx.py"
+      ]
+    },
+    {
+      "id": "financial-statements",
+      "name": {
+        "es": "Análisis de estados financieros"
+      },
+      "summary": {
+        "es": "Analiza estados financieros para decidir inversiones: deriva EBITDA y flujo de caja libre (FCFF/FCFE), calcula ROIC y márgenes, descompone el ROE con DuPont y evalúa la calidad del beneficio con devengos y capital circulante."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "estados financieros",
+        "EBITDA",
+        "flujo de caja libre",
+        "ROIC",
+        "DuPont",
+        "calidad del beneficio"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/financial-statements",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/financial_statements.py"
+      ]
+    },
+    {
+      "id": "return-calculations",
+      "name": {
+        "es": "Cálculo de rentabilidades"
+      },
+      "summary": {
+        "es": "Calcula y compara métricas de rentabilidad de inversiones: TWR, MWR (IRR ponderado por dinero), CAGR, enlace de subperiodos y rentabilidades anualizadas."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "rentabilidad",
+        "TWR",
+        "MWR",
+        "IRR",
+        "CAGR",
+        "anualización"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/return-calculations",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/return_calculations.py"
+      ]
+    },
+    {
+      "id": "time-value-of-money",
+      "name": {
+        "es": "Valor del dinero en el tiempo"
+      },
+      "summary": {
+        "es": "Calcula valor presente y futuro, VAN y TIR de proyectos y préstamos, cuotas de préstamo y tablas de amortización con todas las convenciones de capitalización: anualidades, perpetuidades, tasas efectivas y capitalización continua."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "valor presente",
+        "VAN",
+        "TIR",
+        "anualidad",
+        "amortización",
+        "capitalización"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/time-value-of-money",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/time_value_of_money.py"
+      ]
+    }
+  ]
+}
