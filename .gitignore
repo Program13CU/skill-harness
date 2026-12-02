@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 
+
+# Textos originales descargados (?rea de trabajo local, no se publican)
+sources/
+
