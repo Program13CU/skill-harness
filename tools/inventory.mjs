@@ -109,20 +109,31 @@ async function fetchOne(id) {
   }
   const ref = source.ref ?? 'main';
   const base = source.path ?? '';
-  const api = `https://api.github.com/repos/${source.repo}/contents/${base}?ref=${ref}`;
-  const response = await fetch(api, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'skill-harness' } });
-  if (!response.ok) throw new Error(`GitHub API HTTP ${response.status} para ${api}`);
-  const list = await response.json();
   const dir = join(root, 'sources', id);
   mkdirSync(dir, { recursive: true });
   const files = [];
-  for (const item of list) {
-    if (item.type !== 'file') continue;
-    const fileResponse = await fetch(item.download_url);
-    if (!fileResponse.ok) continue;
-    writeFileSync(join(dir, item.name), await fileResponse.text());
-    files.push(item.name);
+  /** Recorre una carpeta del repositorio y guarda los archivos con su ruta relativa. */
+  async function walk(relPath) {
+    const api = `https://api.github.com/repos/${source.repo}/contents/${relPath}?ref=${ref}`;
+    const response = await fetch(api, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'skill-harness' } });
+    if (!response.ok) throw new Error(`GitHub API HTTP ${response.status} para ${api}`);
+    const list = await response.json();
+    for (const item of list) {
+      if (item.type === 'dir') {
+        await walk(item.path);
+        continue;
+      }
+      if (item.type !== 'file') continue;
+      const fileResponse = await fetch(item.download_url);
+      if (!fileResponse.ok) continue;
+      const relative = item.path.slice(base ? base.length + 1 : 0);
+      const target = join(dir, relative);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, await fileResponse.text());
+      files.push(relative);
+    }
   }
+  await walk(base);
   console.log(`descargada ${id}: ${files.join(', ')} -> sources/${id}/`);
 }
 

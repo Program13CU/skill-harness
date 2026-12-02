@@ -293,6 +293,68 @@
       "files": [
         "SKILL.md"
       ]
+    },
+    {
+      "id": "asset-allocation",
+      "name": {
+        "es": "Asignación de activos"
+      },
+      "summary": {
+        "es": "Reparte el capital entre clases de activo: asignación estratégica y táctica, optimización media-varianza, Black-Litterman, paridad de riesgo, trayectorias de transición y núcleo-satélite."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "asignación de activos",
+        "media-varianza",
+        "Black-Litterman",
+        "paridad de riesgo",
+        "glide path",
+        "núcleo-satélite"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/asset-allocation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/asset_allocation.py"
+      ]
+    },
+    {
+      "id": "diversification",
+      "name": {
+        "es": "Diversificación"
+      },
+      "summary": {
+        "es": "Construye carteras diversificadas con análisis de correlaciones, frontera eficiente y diversificación por factores: varianza de cartera, mínima varianza, ratio de diversificación y contribución al riesgo."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "diversificación",
+        "correlación",
+        "frontera eficiente",
+        "mínima varianza",
+        "riesgo",
+        "factores"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/diversification",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/diversification.py"
+      ]
     }
   ]
 }
