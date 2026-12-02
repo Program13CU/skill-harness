@@ -3,14 +3,14 @@
 # requires-python = ">=3.11"
 # ///
 """
-Financial Statements
-====================
-EBITDA and free cash flow derivation (FCFF/FCFE), ROIC and invested capital,
-margin analysis and DuPont decomposition, earnings-quality metrics (accruals
-ratio, cash conversion cycle), and embedded-tax / cost-basis helpers for
-tax-aware rebalancing.
+Análisis de estados financieros
+===============================
+Derivación de EBITDA y flujo de caja libre (FCFF/FCFE), ROIC y capital
+invertido, análisis de márgenes y descomposición DuPont, métricas de calidad del
+beneficio (ratio de devengos y ciclo de conversión de caja) y utilidades de
+impuesto latente y base de coste para rebalanceo fiscalmente eficiente.
 
-Reference implementation for the financial-statements skill.
+Implementación de referencia de la skill financial-statements.
 """
 
 import argparse
@@ -23,41 +23,41 @@ DAYS_PER_YEAR: float = 365.0
 
 
 class FreeCashFlow:
-    """EBITDA and free cash flow (FCFF/FCFE) derivation from the statements."""
+    """Derivación de EBITDA y flujo de caja libre (FCFF/FCFE) desde los estados."""
 
     @staticmethod
     def ebitda(ebit: float, depreciation_amortization: float) -> float:
-        """EBITDA from operating profit.
+        """EBITDA a partir del beneficio operativo.
 
-        Parameters
+        Parámetros
         ----------
         ebit : float
-            Earnings before interest and taxes (operating income).
+            Beneficio antes de intereses e impuestos (resultado operativo).
         depreciation_amortization : float
-            Depreciation and amortization expense for the period.
+            Gasto por amortizaciones y deterioros del periodo.
 
-        Returns
+        Devuelve
         -------
         float
-            EBITDA = EBIT + D&A.
+            EBITDA = EBIT + Amortizaciones.
         """
         return float(ebit + depreciation_amortization)
 
     @staticmethod
     def nopat(ebit: float, tax_rate: float) -> float:
-        """Net operating profit after tax.
+        """Beneficio operativo después de impuestos.
 
-        Parameters
+        Parámetros
         ----------
         ebit : float
-            Earnings before interest and taxes.
+            Beneficio antes de intereses e impuestos.
         tax_rate : float
-            Marginal tax rate (decimal, e.g., 0.25).
+            Tipo impositivo marginal (en tanto por uno, por ejemplo 0,25).
 
-        Returns
+        Devuelve
         -------
         float
-            NOPAT = EBIT * (1 - tax_rate).
+            NOPAT = EBIT * (1 - tipo_impositivo).
         """
         return float(ebit * (1.0 - tax_rate))
 
@@ -67,21 +67,21 @@ class FreeCashFlow:
         depreciation_amortization: float,
         change_in_nwc: float,
     ) -> float:
-        """Cash flow from operations via the indirect method (simplified).
+        """Flujo de caja de explotación por el método indirecto (simplificado).
 
-        Parameters
+        Parámetros
         ----------
         net_income : float
-            Net income for the period.
+            Beneficio neto del periodo.
         depreciation_amortization : float
-            Non-cash D&A added back.
+            Amortizaciones no monetarias que se vuelven a sumar.
         change_in_nwc : float
-            Increase in net working capital (positive = cash consumed).
+            Aumento del capital circulante neto (positivo = caja consumida).
 
-        Returns
+        Devuelve
         -------
         float
-            CFO = NI + D&A - change_in_nwc.
+            CFO = BN + Amortizaciones - variación del NOF.
         """
         return float(net_income + depreciation_amortization - change_in_nwc)
 
@@ -92,23 +92,23 @@ class FreeCashFlow:
         tax_rate: float,
         capex: float,
     ) -> float:
-        """Free cash flow to the firm starting from CFO.
+        """Flujo de caja libre para la empresa partiendo del CFO.
 
-        Parameters
+        Parámetros
         ----------
         cfo : float
-            Cash flow from operations.
+            Flujo de caja de explotación.
         interest_expense : float
-            Interest expense for the period.
+            Gastos financieros del periodo.
         tax_rate : float
-            Marginal tax rate (decimal).
+            Tipo impositivo marginal (en tanto por uno).
         capex : float
-            Capital expenditures.
+            Inversiones en capital (capex).
 
-        Returns
+        Devuelve
         -------
         float
-            FCFF = CFO + interest * (1 - tax_rate) - capex.
+            FCFF = CFO + intereses * (1 - tipo_impositivo) - capex.
         """
         return float(cfo + interest_expense * (1.0 - tax_rate) - capex)
 
@@ -120,25 +120,25 @@ class FreeCashFlow:
         change_in_nwc: float,
         capex: float,
     ) -> float:
-        """Free cash flow to the firm built from the income statement.
+        """Flujo de caja libre para la empresa construido desde la cuenta de resultados.
 
-        Parameters
+        Parámetros
         ----------
         ebit : float
-            Earnings before interest and taxes (EBITDA - D&A).
+            Beneficio antes de intereses e impuestos (EBITDA - Amortizaciones).
         tax_rate : float
-            Marginal tax rate (decimal).
+            Tipo impositivo marginal (en tanto por uno).
         depreciation_amortization : float
-            D&A added back as a non-cash charge.
+            Amortizaciones que se vuelven a sumar por no ser monetarias.
         change_in_nwc : float
-            Increase in net working capital (positive = cash consumed).
+            Aumento del capital circulante neto (positivo = caja consumida).
         capex : float
-            Capital expenditures.
+            Inversiones en capital (capex).
 
-        Returns
+        Devuelve
         -------
         float
-            FCFF = EBIT * (1 - tax_rate) + D&A - change_in_nwc - capex.
+            FCFF = EBIT * (1 - tipo_impositivo) + Amortizaciones - variación del NOF - capex.
         """
         return float(
             ebit * (1.0 - tax_rate)
@@ -149,21 +149,21 @@ class FreeCashFlow:
 
     @staticmethod
     def fcfe_from_cfo(cfo: float, capex: float, net_borrowing: float) -> float:
-        """Free cash flow to equity starting from CFO.
+        """Flujo de caja libre para el accionista partiendo del CFO.
 
-        Parameters
+        Parámetros
         ----------
         cfo : float
-            Cash flow from operations.
+            Flujo de caja de explotación.
         capex : float
-            Capital expenditures.
+            Inversiones en capital (capex).
         net_borrowing : float
-            New debt issued minus debt repaid.
+            Deuda nueva emitida menos deuda devuelta.
 
-        Returns
+        Devuelve
         -------
         float
-            FCFE = CFO - capex + net_borrowing.
+            FCFE = CFO - capex + deuda neta emitida.
         """
         return float(cfo - capex + net_borrowing)
 
@@ -174,43 +174,43 @@ class FreeCashFlow:
         tax_rate: float,
         net_borrowing: float,
     ) -> float:
-        """Free cash flow to equity derived from FCFF.
+        """Flujo de caja libre para el accionista derivado del FCFF.
 
-        Parameters
+        Parámetros
         ----------
         fcff : float
-            Free cash flow to the firm.
+            Flujo de caja libre para la empresa.
         interest_expense : float
-            Interest expense for the period.
+            Gastos financieros del periodo.
         tax_rate : float
-            Marginal tax rate (decimal).
+            Tipo impositivo marginal (en tanto por uno).
         net_borrowing : float
-            New debt issued minus debt repaid.
+            Deuda nueva emitida menos deuda devuelta.
 
-        Returns
+        Devuelve
         -------
         float
-            FCFE = FCFF - interest * (1 - tax_rate) + net_borrowing.
+            FCFE = FCFF - intereses * (1 - tipo_impositivo) + deuda neta emitida.
         """
         return float(fcff - interest_expense * (1.0 - tax_rate) + net_borrowing)
 
 
 class Profitability:
-    """Margins, ROIC, and the DuPont decomposition of ROE."""
+    """Márgenes, ROIC y descomposición DuPont del ROE."""
 
     @staticmethod
     def gross_margin(gross_profit: float, revenue: float) -> float:
-        """Gross margin = gross profit / revenue (decimal)."""
+        """Margen bruto = beneficio bruto / ingresos (en tanto por uno)."""
         return float(gross_profit / revenue)
 
     @staticmethod
     def operating_margin(ebit: float, revenue: float) -> float:
-        """Operating margin = EBIT / revenue (decimal)."""
+        """Margen operativo = EBIT / ingresos (en tanto por uno)."""
         return float(ebit / revenue)
 
     @staticmethod
     def net_margin(net_income: float, revenue: float) -> float:
-        """Net margin = net income / revenue (decimal)."""
+        """Margen neto = beneficio neto / ingresos (en tanto por uno)."""
         return float(net_income / revenue)
 
     @staticmethod
@@ -219,47 +219,47 @@ class Profitability:
         total_equity: float,
         excess_cash: float = 0.0,
     ) -> float:
-        """Invested capital from the financing side of the balance sheet.
+        """Capital invertido desde el lado de financiación del balance.
 
-        Parameters
+        Parámetros
         ----------
         total_debt : float
-            Short-term plus long-term interest-bearing debt.
+            Deuda con coste a corto y largo plazo.
         total_equity : float
-            Total shareholders' equity.
-        excess_cash : float, optional
-            Cash not required for operations. Default is 0.0.
+            Patrimonio neto total.
+        excess_cash : float, opcional
+            Caja no necesaria para la operación. Por defecto, 0,0.
 
-        Returns
+        Devuelve
         -------
         float
-            Invested capital = debt + equity - excess cash.
+            Capital invertido = deuda + patrimonio - caja excedente.
         """
         return float(total_debt + total_equity - excess_cash)
 
     @staticmethod
     def roic(nopat: float, invested_capital: float) -> float:
-        """Return on invested capital.
+        """Rentabilidad sobre el capital invertido.
 
-        Parameters
+        Parámetros
         ----------
         nopat : float
-            Net operating profit after tax.
+            Beneficio operativo después de impuestos.
         invested_capital : float
-            Invested capital (debt + equity - excess cash).
+            Capital invertido (deuda + patrimonio - caja excedente).
 
-        Returns
+        Devuelve
         -------
         float
-            ROIC = NOPAT / invested capital (decimal).
+            ROIC = NOPAT / capital invertido (en tanto por uno).
         """
         if invested_capital <= 0:
-            raise ValueError("invested_capital must be positive.")
+            raise ValueError("invested_capital debe ser positivo.")
         return float(nopat / invested_capital)
 
     @staticmethod
     def roic_spread(roic: float, wacc: float) -> float:
-        """Value-creation spread: ROIC - WACC (positive = value creating)."""
+        """Diferencial de creación de valor: ROIC - WACC (positivo = crea valor)."""
         return float(roic - wacc)
 
     @staticmethod
@@ -269,24 +269,24 @@ class Profitability:
         total_assets: float,
         total_equity: float,
     ) -> tuple[float, float, float, float]:
-        """Three-factor DuPont decomposition of ROE.
+        """Descomposición DuPont del ROE en tres factores.
 
-        Parameters
+        Parámetros
         ----------
         net_income : float
-            Net income for the period.
+            Beneficio neto del periodo.
         revenue : float
-            Total revenue for the period.
+            Ingresos totales del periodo.
         total_assets : float
-            Total assets.
+            Activo total.
         total_equity : float
-            Total shareholders' equity.
+            Patrimonio neto total.
 
-        Returns
+        Devuelve
         -------
         tuple[float, float, float, float]
-            (net_margin, asset_turnover, equity_multiplier, roe), where
-            ROE = net_margin * asset_turnover * equity_multiplier.
+            (margen_neto, rotación_del_activo, apalancamiento, roe), donde
+            ROE = margen_neto * rotación * apalancamiento.
         """
         margin = net_income / revenue
         turnover = revenue / total_assets
@@ -296,7 +296,7 @@ class Profitability:
 
 
 class EarningsQuality:
-    """Accruals ratio and cash conversion cycle diagnostics."""
+    """Diagnóstico del ratio de devengos y del ciclo de conversión de caja."""
 
     @staticmethod
     def accruals_ratio(
@@ -304,58 +304,59 @@ class EarningsQuality:
         cfo: float,
         avg_total_assets: float,
     ) -> float:
-        """Cash-flow-based accruals ratio.
+        """Ratio de devengos basado en el flujo de caja.
 
-        Parameters
+        Parámetros
         ----------
         net_income : float
-            Reported net income.
+            Beneficio neto declarado.
         cfo : float
-            Cash flow from operations.
+            Flujo de caja de explotación.
         avg_total_assets : float
-            Average total assets over the period.
+            Activo total medio del periodo.
 
-        Returns
+        Devuelve
         -------
         float
-            (net_income - cfo) / avg_total_assets. Persistently positive
-            values indicate earnings running ahead of cash (lower quality).
+            (beneficio_neto - cfo) / activo_total_medio. Valores positivos y
+            persistentes indican que el beneficio va por delante de la caja
+            (menor calidad).
         """
         if avg_total_assets <= 0:
-            raise ValueError("avg_total_assets must be positive.")
+            raise ValueError("avg_total_assets debe ser positivo.")
         return float((net_income - cfo) / avg_total_assets)
 
     @staticmethod
     def days_sales_outstanding(receivables: float, revenue: float) -> float:
-        """DSO = receivables / revenue * 365."""
+        """DSO = cuentas a cobrar / ingresos * 365."""
         return float(receivables / revenue * DAYS_PER_YEAR)
 
     @staticmethod
     def days_inventory_outstanding(inventory: float, cogs: float) -> float:
-        """DIO = inventory / COGS * 365."""
+        """DIO = existencias / coste de ventas * 365."""
         return float(inventory / cogs * DAYS_PER_YEAR)
 
     @staticmethod
     def days_payables_outstanding(payables: float, cogs: float) -> float:
-        """DPO = payables / COGS * 365."""
+        """DPO = cuentas a pagar / coste de ventas * 365."""
         return float(payables / cogs * DAYS_PER_YEAR)
 
     @staticmethod
     def cash_conversion_cycle(dso: float, dio: float, dpo: float) -> float:
-        """CCC = DSO + DIO - DPO (days).
+        """CCC = DSO + DIO - DPO (días).
 
-        A lengthening cycle consumes cash as the business grows; a negative
-        cycle means customers fund the working capital.
+        Un ciclo que se alarga consume caja a medida que el negocio crece; un
+        ciclo negativo significa que los clientes financian el capital circulante.
         """
         return float(dso + dio - dpo)
 
 
 class TaxBasis:
-    """Cost basis and embedded capital gains tax for tax-aware rebalancing."""
+    """Base de coste e impuesto latente sobre plusvalías para rebalanceo fiscal."""
 
     @staticmethod
     def unrealized_gain(market_value: float, cost_basis: float) -> float:
-        """Unrealized gain (or loss if negative) = market value - cost basis."""
+        """Plusvalía latente (o pérdida si es negativa) = valor de mercado - base de coste."""
         return float(market_value - cost_basis)
 
     @staticmethod
@@ -364,24 +365,25 @@ class TaxBasis:
         cost_basis: float,
         tax_rate: float,
     ) -> float:
-        """Tax due if the position were sold today.
+        """Impuesto que se pagaría si la posición se vendiera hoy.
 
-        Parameters
+        Parámetros
         ----------
         market_value : float
-            Current market value of the position.
+            Valor de mercado actual de la posición.
         cost_basis : float
-            Tax cost basis (purchase price adjusted for reinvested
-            distributions, return of capital, and wash sales).
+            Base de coste fiscal (precio de compra ajustado por distribuciones
+            reinvertidas, devolución de capital y reglas de pérdidas por venta y
+            recompra).
         tax_rate : float
-            Applicable capital gains rate (decimal). Top federal long-term
-            rate is 0.238 (20% LTCG + 3.8% NIIT) as of 2026.
+            Tipo aplicable a plusvalías (en tanto por uno). El tipo federal
+            máximo de largo plazo es 0,238 (20 % de plusvalía + 3,8 % de NIIT) en 2026.
 
-        Returns
+        Devuelve
         -------
         float
-            max(gain, 0) * tax_rate. Losses produce zero liability here
-            (loss harvesting is handled in the tax-efficiency skill).
+            max(plusvalía, 0) * tipo. Las pérdidas producen aquí impuesto cero
+            (la cosecha de pérdidas se trata en la skill de eficiencia fiscal).
         """
         gain = market_value - cost_basis
         return float(max(gain, 0.0) * tax_rate)
@@ -392,7 +394,7 @@ class TaxBasis:
         cost_basis: float,
         tax_rate: float,
     ) -> float:
-        """Market value net of embedded tax if fully liquidated today."""
+        """Valor de mercado neto del impuesto latente si se liquidara hoy por completo."""
         return float(
             market_value
             - TaxBasis.embedded_tax_liability(market_value, cost_basis, tax_rate)
@@ -400,13 +402,13 @@ class TaxBasis:
 
 
 def _demo() -> None:
-    """Run the demonstration calculations (bare-run default)."""
+    """Ejecuta los cálculos de demostración (comportamiento por defecto)."""
     print("=" * 65)
-    print("Financial Statements - Demo")
+    print("Análisis de estados financieros - Demo")
     print("=" * 65)
 
-    # --- Example 1: Income statement build, EBITDA, FCFF, FCFE ---
-    print("\n--- Income Statement Build ($M) ---")
+    # --- Ejemplo 1: construcción de la cuenta de resultados, EBITDA, FCFF, FCFE ---
+    print("\n--- Construcción de la cuenta de resultados (millones) ---")
     revenue, cogs, sga, dna = 500.0, 300.0, 80.0, 30.0
     interest, tax_rate = 10.0, 0.25
     gross_profit = revenue - cogs
@@ -414,157 +416,157 @@ def _demo() -> None:
     ebitda = FreeCashFlow.ebitda(ebit, dna)
     pretax = ebit - interest
     net_income = pretax * (1.0 - tax_rate)
-    print(f"Revenue: ${revenue:.0f}  Gross Profit: ${gross_profit:.0f} "
+    print(f"Ingresos: {revenue:.0f} M  Beneficio bruto: {gross_profit:.0f} M "
           f"({Profitability.gross_margin(gross_profit, revenue):.1%})")
-    print(f"EBIT: ${ebit:.0f} ({Profitability.operating_margin(ebit, revenue):.1%})"
-          f"  EBITDA: ${ebitda:.0f}")
-    print(f"Net Income: ${net_income:.0f} "
+    print(f"EBIT: {ebit:.0f} M ({Profitability.operating_margin(ebit, revenue):.1%})"
+          f"  EBITDA: {ebitda:.0f} M")
+    print(f"Beneficio neto: {net_income:.0f} M "
           f"({Profitability.net_margin(net_income, revenue):.1%})")
 
-    print("\n--- Free Cash Flow Bridges ($M) ---")
+    print("\n--- Puentes del flujo de caja libre (millones) ---")
     change_nwc, capex, net_borrowing = 15.0, 35.0, 5.0
     cfo = FreeCashFlow.cfo_indirect(net_income, dna, change_nwc)
     fcff_a = FreeCashFlow.fcff_from_cfo(cfo, interest, tax_rate, capex)
     fcff_b = FreeCashFlow.fcff_from_ebit(ebit, tax_rate, dna, change_nwc, capex)
     fcfe_a = FreeCashFlow.fcfe_from_cfo(cfo, capex, net_borrowing)
     fcfe_b = FreeCashFlow.fcfe_from_fcff(fcff_a, interest, tax_rate, net_borrowing)
-    print(f"CFO: ${cfo:.1f}")
-    print(f"FCFF (from CFO):  ${fcff_a:.1f}")
-    print(f"FCFF (from EBIT): ${fcff_b:.1f}  (routes agree)")
-    print(f"FCFE (from CFO):  ${fcfe_a:.1f}")
-    print(f"FCFE (from FCFF): ${fcfe_b:.1f}  (routes agree)")
+    print(f"CFO: {cfo:.1f} M")
+    print(f"FCFF (desde CFO):  {fcff_a:.1f} M")
+    print(f"FCFF (desde EBIT): {fcff_b:.1f} M  (las dos rutas coinciden)")
+    print(f"FCFE (desde CFO):  {fcfe_a:.1f} M")
+    print(f"FCFE (desde FCFF): {fcfe_b:.1f} M  (las dos rutas coinciden)")
 
-    # --- Example 2: ROIC vs WACC and DuPont ---
-    print("\n--- ROIC vs WACC ($M) ---")
+    # --- Ejemplo 2: ROIC frente a WACC y DuPont ---
+    print("\n--- ROIC frente a WACC (millones) ---")
     nopat = FreeCashFlow.nopat(ebit, tax_rate)
     ic = Profitability.invested_capital(
         total_debt=150.0, total_equity=300.0, excess_cash=50.0,
     )
     roic = Profitability.roic(nopat, ic)
     wacc = 0.09
-    print(f"NOPAT: ${nopat:.1f}  Invested Capital: ${ic:.0f}")
+    print(f"NOPAT: {nopat:.1f} M  Capital invertido: {ic:.0f} M")
     print(f"ROIC: {roic:.3%}  WACC: {wacc:.1%}  "
-          f"Spread: {Profitability.roic_spread(roic, wacc):+.3%}")
+          f"Diferencial: {Profitability.roic_spread(roic, wacc):+.3%}")
 
-    print("\n--- DuPont Decomposition ---")
+    print("\n--- Descomposición DuPont ---")
     margin, turnover, leverage, roe = Profitability.dupont(
         net_income=60.0, revenue=500.0, total_assets=600.0, total_equity=300.0,
     )
-    print(f"Net Margin: {margin:.1%}  Asset Turnover: {turnover:.4f}  "
-          f"Equity Multiplier: {leverage:.1f}x")
+    print(f"Margen neto: {margin:.1%}  Rotación del activo: {turnover:.4f}  "
+          f"Apalancamiento: {leverage:.1f}x")
     print(f"ROE = {margin:.1%} x {turnover:.4f} x {leverage:.1f} = {roe:.1%}")
 
-    # --- Example 3: Earnings quality ---
-    print("\n--- Accruals Ratio ---")
+    # --- Ejemplo 3: calidad del beneficio ---
+    print("\n--- Ratio de devengos ---")
     acc_x = EarningsQuality.accruals_ratio(80.0, 30.0, 500.0)
     acc_y = EarningsQuality.accruals_ratio(80.0, 95.0, 500.0)
-    print(f"Company X (NI $80M, CFO $30M): {acc_x:+.1%}  <- red flag")
-    print(f"Company Y (NI $80M, CFO $95M): {acc_y:+.1%}  <- cash-backed")
+    print(f"Empresa X (BN 80 M, CFO 30 M): {acc_x:+.1%}  <- señal de alarma")
+    print(f"Empresa Y (BN 80 M, CFO 95 M): {acc_y:+.1%}  <- respaldado por caja")
 
-    print("\n--- Cash Conversion Cycle ---")
+    print("\n--- Ciclo de conversión de caja ---")
     dso = EarningsQuality.days_sales_outstanding(75.0, 500.0)
     dio = EarningsQuality.days_inventory_outstanding(60.0, 300.0)
     dpo = EarningsQuality.days_payables_outstanding(45.0, 300.0)
     ccc = EarningsQuality.cash_conversion_cycle(dso, dio, dpo)
-    print(f"DSO: {dso:.2f} days  DIO: {dio:.2f} days  DPO: {dpo:.2f} days")
-    print(f"CCC: {ccc:.2f} days")
+    print(f"DSO: {dso:.2f} días  DIO: {dio:.2f} días  DPO: {dpo:.2f} días")
+    print(f"CCC: {ccc:.2f} días")
 
-    # --- Embedded tax for rebalancing ---
-    print("\n--- Embedded Tax (Cost Basis) ---")
+    # --- Impuesto latente para rebalancear ---
+    print("\n--- Impuesto latente (base de coste) ---")
     mv, basis, ltcg = 150_000.0, 100_000.0, 0.238
     gain = TaxBasis.unrealized_gain(mv, basis)
     tax = TaxBasis.embedded_tax_liability(mv, basis, ltcg)
     after_tax = TaxBasis.after_tax_liquidation_value(mv, basis, ltcg)
-    print(f"Market Value: ${mv:,.0f}  Cost Basis: ${basis:,.0f}")
-    print(f"Unrealized Gain: ${gain:,.0f}  Tax @ {ltcg:.1%} (as of 2026): ${tax:,.0f}")
-    print(f"After-Tax Liquidation Value: ${after_tax:,.0f}")
-    print(f"Tax cost of full sale: {tax / mv:.1%} of position value")
+    print(f"Valor de mercado: {mv:,.0f} $  Base de coste: {basis:,.0f} $")
+    print(f"Plusvalía latente: {gain:,.0f} $  Impuesto al {ltcg:.1%} (en 2026): {tax:,.0f} $")
+    print(f"Valor de liquidación después de impuestos: {after_tax:,.0f} $")
+    print(f"Coste fiscal de vender todo: {tax / mv:.1%} del valor de la posición")
 
     print("\n" + "=" * 65)
-    print("Demo complete.")
+    print("Demo completada.")
     print("=" * 65)
 
 
 def _verify() -> None:
-    """Assert demo computations against the SKILL.md worked examples."""
+    """Comprueba los cálculos de la demo contra los ejemplos de SKILL.md."""
     checks: list[tuple[str, float, float]] = []
 
-    # SKILL.md Example 1: EBITDA, FCFF, and FCFE
+    # Ejemplo 1 de SKILL.md: EBITDA, FCFF y FCFE
     revenue, cogs, sga, dna = 500.0, 300.0, 80.0, 30.0
     interest, tax_rate = 10.0, 0.25
     gross_profit = revenue - cogs
     ebit = gross_profit - sga - dna
     net_income = (ebit - interest) * (1.0 - tax_rate)
     cfo = FreeCashFlow.cfo_indirect(net_income, dna, change_in_nwc=15.0)
-    checks.append(("Example 1 EBITDA ($M)", FreeCashFlow.ebitda(ebit, dna), 120.0))
-    checks.append(("Example 1 net income ($M)", net_income, 60.0))
+    checks.append(("Ejemplo 1 EBITDA (M)", FreeCashFlow.ebitda(ebit, dna), 120.0))
+    checks.append(("Ejemplo 1 beneficio neto (M)", net_income, 60.0))
     checks.append((
-        "Example 1 gross margin",
+        "Ejemplo 1 margen bruto",
         Profitability.gross_margin(gross_profit, revenue), 0.40,
     ))
     checks.append((
-        "Example 1 operating margin",
+        "Ejemplo 1 margen operativo",
         Profitability.operating_margin(ebit, revenue), 0.18,
     ))
     checks.append((
-        "Example 1 net margin",
+        "Ejemplo 1 margen neto",
         Profitability.net_margin(net_income, revenue), 0.12,
     ))
-    checks.append(("Example 1 CFO ($M)", cfo, 75.0))
+    checks.append(("Ejemplo 1 CFO (M)", cfo, 75.0))
     checks.append((
-        "Example 1 FCFF from CFO ($M)",
+        "Ejemplo 1 FCFF desde CFO (M)",
         FreeCashFlow.fcff_from_cfo(cfo, interest, tax_rate, capex=35.0), 47.5,
     ))
     checks.append((
-        "Example 1 FCFF from EBIT ($M)",
+        "Ejemplo 1 FCFF desde EBIT (M)",
         FreeCashFlow.fcff_from_ebit(ebit, tax_rate, dna, 15.0, 35.0), 47.5,
     ))
     checks.append((
-        "Example 1 FCFE from CFO ($M)",
+        "Ejemplo 1 FCFE desde CFO (M)",
         FreeCashFlow.fcfe_from_cfo(cfo, capex=35.0, net_borrowing=5.0), 45.0,
     ))
     checks.append((
-        "Example 1 FCFE from FCFF ($M)",
+        "Ejemplo 1 FCFE desde FCFF (M)",
         FreeCashFlow.fcfe_from_fcff(47.5, interest, tax_rate, 5.0), 45.0,
     ))
 
-    # SKILL.md Example 2: ROIC vs WACC and DuPont
+    # Ejemplo 2 de SKILL.md: ROIC frente a WACC y DuPont
     nopat = FreeCashFlow.nopat(ebit, tax_rate)
     ic = Profitability.invested_capital(150.0, 300.0, 50.0)
-    checks.append(("Example 2 NOPAT ($M)", nopat, 67.5))
-    checks.append(("Example 2 invested capital ($M)", ic, 400.0))
-    checks.append(("Example 2 ROIC", Profitability.roic(nopat, ic), 0.16875))
+    checks.append(("Ejemplo 2 NOPAT (M)", nopat, 67.5))
+    checks.append(("Ejemplo 2 capital invertido (M)", ic, 400.0))
+    checks.append(("Ejemplo 2 ROIC", Profitability.roic(nopat, ic), 0.16875))
     margin, turnover, leverage, roe = Profitability.dupont(60.0, 500.0, 600.0, 300.0)
-    checks.append(("Example 2 DuPont net margin", margin, 0.12))
-    checks.append(("Example 2 DuPont asset turnover", turnover, 500.0 / 600.0))
-    checks.append(("Example 2 DuPont equity multiplier", leverage, 2.0))
-    checks.append(("Example 2 DuPont ROE", roe, 0.20))
+    checks.append(("Ejemplo 2 DuPont margen neto", margin, 0.12))
+    checks.append(("Ejemplo 2 DuPont rotación del activo", turnover, 500.0 / 600.0))
+    checks.append(("Ejemplo 2 DuPont apalancamiento", leverage, 2.0))
+    checks.append(("Ejemplo 2 DuPont ROE", roe, 0.20))
 
-    # SKILL.md Example 3: Earnings quality and embedded tax
+    # Ejemplo 3 de SKILL.md: calidad del beneficio e impuesto latente
     checks.append((
-        "Example 3 accruals ratio X",
+        "Ejemplo 3 ratio de devengos X",
         EarningsQuality.accruals_ratio(80.0, 30.0, 500.0), 0.10,
     ))
     checks.append((
-        "Example 3 accruals ratio Y",
+        "Ejemplo 3 ratio de devengos Y",
         EarningsQuality.accruals_ratio(80.0, 95.0, 500.0), -0.03,
     ))
     dso = EarningsQuality.days_sales_outstanding(75.0, 500.0)
     dio = EarningsQuality.days_inventory_outstanding(60.0, 300.0)
     dpo = EarningsQuality.days_payables_outstanding(45.0, 300.0)
-    checks.append(("Example 3 DSO (days)", dso, 54.75))
-    checks.append(("Example 3 DIO (days)", dio, 73.0))
-    checks.append(("Example 3 DPO (days)", dpo, 54.75))
+    checks.append(("Ejemplo 3 DSO (días)", dso, 54.75))
+    checks.append(("Ejemplo 3 DIO (días)", dio, 73.0))
+    checks.append(("Ejemplo 3 DPO (días)", dpo, 54.75))
     checks.append((
-        "Example 3 CCC (days)",
+        "Ejemplo 3 CCC (días)",
         EarningsQuality.cash_conversion_cycle(dso, dio, dpo), 73.0,
     ))
     checks.append((
-        "Example 3 embedded tax ($)",
+        "Ejemplo 3 impuesto latente ($)",
         TaxBasis.embedded_tax_liability(150_000.0, 100_000.0, 0.238), 11_900.0,
     ))
     checks.append((
-        "Example 3 after-tax value ($)",
+        "Ejemplo 3 valor después de impuestos ($)",
         TaxBasis.after_tax_liquidation_value(150_000.0, 100_000.0, 0.238),
         138_100.0,
     ))
@@ -572,20 +574,20 @@ def _verify() -> None:
     failures = 0
     for name, got, expected in checks:
         ok = math.isclose(got, expected, rel_tol=1e-3, abs_tol=1e-9)
-        print(f"{'PASS' if ok else 'FAIL'}: {name}: got {got:,.6g}, expected {expected:,.6g}")
+        print(f"{'OK' if ok else 'FALLO'}: {name}: real {got:,.6g}, esperado {expected:,.6g}")
         failures += 0 if ok else 1
     if failures:
-        print(f"FAIL: {failures} of {len(checks)} checks failed.")
+        print(f"FALLO: {failures} de {len(checks)} comprobaciones fallaron.")
         sys.exit(1)
-    print(f"PASS: all {len(checks)} checks passed.")
+    print(f"OK: las {len(checks)} comprobaciones pasaron.")
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="financial_statements.py",
         description=(
-            "Financial statement analysis reference implementation. Main "
-            "classes: FreeCashFlow (ebitda, nopat, cfo_indirect, "
+            "Implementación de referencia del análisis de estados financieros. Clases "
+            "principales: FreeCashFlow (ebitda, nopat, cfo_indirect, "
             "fcff_from_cfo, fcff_from_ebit, fcfe_from_cfo, fcfe_from_fcff), "
             "Profitability (gross_margin, operating_margin, net_margin, "
             "invested_capital, roic, roic_spread, dupont), EarningsQuality "
@@ -595,18 +597,19 @@ def _build_parser() -> argparse.ArgumentParser:
             "embedded_tax_liability, after_tax_liquidation_value)."
         ),
         epilog=(
-            "Primarily intended to be imported as a module: "
+            "Pensado principalmente para importarse como módulo: "
             "from financial_statements import FreeCashFlow, Profitability, "
             "EarningsQuality, TaxBasis. "
-            "Run with no arguments to print a demo."
+            "Ejecútalo sin argumentos para imprimir una demo."
         ),
     )
     parser.add_argument(
         "--verify",
         action="store_true",
         help=(
-            "run the demo computations and assert key outputs match the "
-            "SKILL.md worked examples (exits nonzero on mismatch)"
+            "ejecuta los cálculos de la demo y comprueba que las salidas clave "
+            "coinciden con los ejemplos de SKILL.md (sale con código distinto de "
+            "cero si no coinciden)"
         ),
     )
     return parser

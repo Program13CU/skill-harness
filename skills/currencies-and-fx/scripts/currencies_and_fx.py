@@ -3,12 +3,13 @@
 # requires-python = ">=3.11"
 # ///
 """
-Currencies and FX
-=================
-Covered interest rate parity, forward exchange rates, cross rate derivation,
-currency-hedged returns, and unhedged international return decomposition.
+Divisas y tipo de cambio
+========================
+Paridad cubierta de tipos de interés, tipos de cambio a plazo, deducción de
+tipos cruzados, rentabilidades cubiertas de divisa y descomposición de la
+rentabilidad internacional sin cubrir.
 
-Part of Layer 2 (Asset Classes) in the finance skills framework.
+Forma parte de la Capa 2 (clases de activo) del marco de skills financieras.
 """
 
 import argparse
@@ -16,10 +17,10 @@ import sys
 
 
 class FXForward:
-    """Forward exchange rate and interest rate parity calculations.
+    """Cálculos de tipo de cambio a plazo y paridad de tipos de interés.
 
-    All methods are static — no state is required for these arbitrage-based
-    pricing relationships.
+    Todos los métodos son estáticos: estas relaciones de precio basadas en
+    arbitraje no necesitan estado.
     """
 
     @staticmethod
@@ -29,25 +30,25 @@ class FXForward:
         foreign_rate: float,
         periods: float = 1.0,
     ) -> float:
-        """Compute the forward exchange rate using covered interest rate parity.
+        """Calcula el tipo de cambio a plazo con la paridad cubierta de tipos de interés.
 
         F = S * (1 + r_d)^t / (1 + r_f)^t
 
-        Parameters
+        Parámetros
         ----------
         spot : float
-            Spot exchange rate (domestic currency per unit of foreign currency).
+            Tipo de cambio al contado (divisa nacional por unidad de divisa extranjera).
         domestic_rate : float
-            Domestic interest rate (annualized, decimal).
+            Tipo de interés nacional (anualizado, en tanto por uno).
         foreign_rate : float
-            Foreign interest rate (annualized, decimal).
-        periods : float, optional
-            Time to maturity in years. Default is 1.0.
+            Tipo de interés extranjero (anualizado, en tanto por uno).
+        periods : float, opcional
+            Tiempo hasta el vencimiento en años. Por defecto, 1,0.
 
-        Returns
+        Devuelve
         -------
         float
-            Forward exchange rate.
+            Tipo de cambio a plazo.
         """
         return spot * ((1.0 + domestic_rate) ** periods) / ((1.0 + foreign_rate) ** periods)
 
@@ -56,21 +57,21 @@ class FXForward:
         spot: float,
         forward: float,
     ) -> float:
-        """Compute the forward premium (or discount) as a fraction of spot.
+        """Calcula la prima (o descuento) a plazo como fracción del contado.
 
-        Forward Premium = (F - S) / S
+        Prima a plazo = (F - S) / S
 
-        Parameters
+        Parámetros
         ----------
         spot : float
-            Spot exchange rate.
+            Tipo de cambio al contado.
         forward : float
-            Forward exchange rate.
+            Tipo de cambio a plazo.
 
-        Returns
+        Devuelve
         -------
         float
-            Forward premium (positive) or discount (negative) as a decimal.
+            Prima a plazo (positiva) o descuento (negativo) en tanto por uno.
         """
         return (forward - spot) / spot
 
@@ -79,21 +80,21 @@ class FXForward:
         domestic_rate: float,
         foreign_rate: float,
     ) -> float:
-        """Compute forward premium directly from interest rate differential.
+        """Calcula la prima a plazo directamente desde el diferencial de tipos.
 
-        Forward Premium = (r_d - r_f) / (1 + r_f)
+        Prima a plazo = (r_d - r_f) / (1 + r_f)
 
-        Parameters
+        Parámetros
         ----------
         domestic_rate : float
-            Domestic interest rate (annualized, decimal).
+            Tipo de interés nacional (anualizado, en tanto por uno).
         foreign_rate : float
-            Foreign interest rate (annualized, decimal).
+            Tipo de interés extranjero (anualizado, en tanto por uno).
 
-        Returns
+        Devuelve
         -------
         float
-            Forward premium (decimal).
+            Prima a plazo (en tanto por uno).
         """
         return (domestic_rate - foreign_rate) / (1.0 + foreign_rate)
 
@@ -102,60 +103,60 @@ class FXForward:
         domestic_rate: float,
         foreign_rate: float,
     ) -> float:
-        """Approximate annualized cost (or benefit) of hedging FX exposure.
+        """Aproxima el coste (o beneficio) anualizado de cubrir la exposición cambiaria.
 
-        Hedging Cost ~ r_d - r_f
+        Coste de cobertura ~ r_d - r_f
 
-        When domestic rate > foreign rate, hedging earns a positive return
-        (benefit). When domestic rate < foreign rate, hedging has a cost.
+        Cuando el tipo nacional supera al extranjero, cubrir genera una
+        rentabilidad positiva (beneficio). Cuando es menor, cubrir tiene un coste.
 
-        Parameters
+        Parámetros
         ----------
         domestic_rate : float
-            Domestic interest rate (annualized, decimal).
+            Tipo de interés nacional (anualizado, en tanto por uno).
         foreign_rate : float
-            Foreign interest rate (annualized, decimal).
+            Tipo de interés extranjero (anualizado, en tanto por uno).
 
-        Returns
+        Devuelve
         -------
         float
-            Approximate hedging cost (negative = cost, positive = benefit).
+            Coste aproximado de cobertura (negativo = coste, positivo = beneficio).
         """
         return domestic_rate - foreign_rate
 
 
 class CrossRate:
-    """Cross rate derivation from common-currency quotes."""
+    """Deducción de tipos cruzados a partir de cotizaciones frente a una divisa común."""
 
     @staticmethod
     def compute(
         rate_a_per_c: float,
         rate_b_per_c: float,
     ) -> float:
-        """Derive cross rate A/B from rates quoted against a common currency C.
+        """Deduce el tipo cruzado A/B a partir de tipos cotizados frente a una divisa común C.
 
         A/B = (A/C) / (B/C)
 
-        Parameters
+        Parámetros
         ----------
         rate_a_per_c : float
-            Exchange rate: units of currency A per unit of currency C.
+            Tipo de cambio: unidades de la divisa A por unidad de la divisa C.
         rate_b_per_c : float
-            Exchange rate: units of currency B per unit of currency C.
-            Must be positive.
+            Tipo de cambio: unidades de la divisa B por unidad de la divisa C.
+            Debe ser positivo.
 
-        Returns
+        Devuelve
         -------
         float
-            Cross rate: units of A per unit of B.
+            Tipo cruzado: unidades de A por unidad de B.
 
-        Raises
-        ------
+        Lanza
+        -----
         ValueError
-            If rate_b_per_c <= 0.
+            Si rate_b_per_c <= 0.
         """
         if rate_b_per_c <= 0:
-            raise ValueError(f"rate_b_per_c must be positive, got {rate_b_per_c}.")
+            raise ValueError(f"rate_b_per_c debe ser positivo, se recibió {rate_b_per_c}.")
         return rate_a_per_c / rate_b_per_c
 
     @staticmethod
@@ -165,25 +166,25 @@ class CrossRate:
         rate_ac: float,
         tolerance: float = 1e-6,
     ) -> dict:
-        """Check for triangular arbitrage opportunity.
+        """Comprueba si existe una oportunidad de arbitraje triangular.
 
-        If A/B * B/C != A/C (within tolerance), an arbitrage exists.
+        Si A/B * B/C != A/C (dentro de la tolerancia), existe arbitraje.
 
-        Parameters
+        Parámetros
         ----------
         rate_ab : float
-            Exchange rate A per B.
+            Tipo de cambio A por B.
         rate_bc : float
-            Exchange rate B per C.
+            Tipo de cambio B por C.
         rate_ac : float
-            Exchange rate A per C.
-        tolerance : float, optional
-            Maximum deviation before flagging arbitrage. Default is 1e-6.
+            Tipo de cambio A por C.
+        tolerance : float, opcional
+            Desviación máxima antes de señalar arbitraje. Por defecto, 1e-6.
 
-        Returns
+        Devuelve
         -------
         dict
-            Keys: 'implied_ac' (float), 'actual_ac' (float),
+            Claves: 'implied_ac' (float), 'actual_ac' (float),
             'deviation' (float), 'arbitrage_exists' (bool).
         """
         implied_ac = rate_ab * rate_bc
@@ -197,10 +198,11 @@ class CrossRate:
 
 
 class InternationalReturn:
-    """Decompose and hedge international investment returns.
+    """Descompone y cubre rentabilidades de inversiones internacionales.
 
-    An investor's return on a foreign asset comprises the local-currency
-    asset return and the currency return (change in the exchange rate).
+    La rentabilidad de un inversor en un activo extranjero combina la
+    rentabilidad del activo en divisa local y la rentabilidad de la divisa
+    (variación del tipo de cambio).
     """
 
     @staticmethod
@@ -208,22 +210,22 @@ class InternationalReturn:
         local_return: float,
         currency_return: float,
     ) -> float:
-        """Compute unhedged return on a foreign investment.
+        """Calcula la rentabilidad sin cubrir de una inversión extranjera.
 
-        R_unhedged = (1 + R_local) * (1 + R_currency) - 1
+        R_sin_cubrir = (1 + R_local) * (1 + R_divisa) - 1
 
-        Parameters
+        Parámetros
         ----------
         local_return : float
-            Asset return in local (foreign) currency (decimal).
+            Rentabilidad del activo en divisa local (extranjera), en tanto por uno.
         currency_return : float
-            Change in exchange rate — positive means the foreign currency
-            appreciated vs domestic (decimal).
+            Variación del tipo de cambio: positiva significa que la divisa
+            extranjera se apreció frente a la nacional (en tanto por uno).
 
-        Returns
+        Devuelve
         -------
         float
-            Unhedged return in domestic currency (decimal).
+            Rentabilidad sin cubrir en divisa nacional (en tanto por uno).
         """
         return (1.0 + local_return) * (1.0 + currency_return) - 1.0
 
@@ -232,26 +234,26 @@ class InternationalReturn:
         spot_begin: float,
         spot_end: float,
     ) -> float:
-        """Compute the currency return from spot rate changes.
+        """Calcula la rentabilidad de la divisa a partir de la variación del tipo al contado.
 
-        R_currency = (S_end - S_begin) / S_begin
+        R_divisa = (S_fin - S_ini) / S_ini
 
-        where S is domestic currency per foreign currency.
+        donde S es divisa nacional por divisa extranjera.
 
-        Parameters
+        Parámetros
         ----------
         spot_begin : float
-            Spot rate at start of period. Must be positive.
+            Tipo al contado al inicio del periodo. Debe ser positivo.
         spot_end : float
-            Spot rate at end of period.
+            Tipo al contado al final del periodo.
 
-        Returns
+        Devuelve
         -------
         float
-            Currency return (decimal).
+            Rentabilidad de la divisa (en tanto por uno).
         """
         if spot_begin <= 0:
-            raise ValueError(f"spot_begin must be positive, got {spot_begin}.")
+            raise ValueError(f"spot_begin debe ser positivo, se recibió {spot_begin}.")
         return (spot_end - spot_begin) / spot_begin
 
     @staticmethod
@@ -260,26 +262,26 @@ class InternationalReturn:
         domestic_rate: float,
         foreign_rate: float,
     ) -> float:
-        """Compute the hedged return on a foreign investment.
+        """Calcula la rentabilidad cubierta de una inversión extranjera.
 
-        A fully hedged investor earns the local asset return plus the
-        interest rate differential (hedging benefit/cost per CIP).
+        Un inversor totalmente cubierto gana la rentabilidad local del activo más
+        el diferencial de tipos de interés (beneficio o coste de cobertura según la CIP).
 
-        R_hedged ~ R_local + (r_d - r_f)
+        R_cubierta ~ R_local + (r_d - r_f)
 
-        Parameters
+        Parámetros
         ----------
         local_return : float
-            Asset return in local (foreign) currency (decimal).
+            Rentabilidad del activo en divisa local (extranjera), en tanto por uno.
         domestic_rate : float
-            Domestic interest rate for the hedging period (decimal).
+            Tipo de interés nacional del periodo de cobertura (en tanto por uno).
         foreign_rate : float
-            Foreign interest rate for the hedging period (decimal).
+            Tipo de interés extranjero del periodo de cobertura (en tanto por uno).
 
-        Returns
+        Devuelve
         -------
         float
-            Hedged return in domestic currency (decimal).
+            Rentabilidad cubierta en divisa nacional (en tanto por uno).
         """
         return local_return + (domestic_rate - foreign_rate)
 
@@ -288,21 +290,21 @@ class InternationalReturn:
         local_return: float,
         currency_return: float,
     ) -> dict[str, float]:
-        """Decompose unhedged international return into components.
+        """Descompone la rentabilidad internacional sin cubrir en sus componentes.
 
-        R_total = R_local + R_currency + R_local * R_currency
+        R_total = R_local + R_divisa + R_local * R_divisa
 
-        Parameters
+        Parámetros
         ----------
         local_return : float
-            Asset return in local currency (decimal).
+            Rentabilidad del activo en divisa local (en tanto por uno).
         currency_return : float
-            Currency return (decimal).
+            Rentabilidad de la divisa (en tanto por uno).
 
-        Returns
+        Devuelve
         -------
         dict[str, float]
-            Keys: 'local_return', 'currency_return', 'interaction_term',
+            Claves: 'local_return', 'currency_return', 'interaction_term',
             'total_return'.
         """
         interaction = local_return * currency_return
@@ -316,7 +318,7 @@ class InternationalReturn:
 
 
 class RealExchangeRate:
-    """Real exchange rate and purchasing power parity calculations."""
+    """Cálculos de tipo de cambio real y paridad de poder adquisitivo."""
 
     @staticmethod
     def real_rate(
@@ -324,26 +326,26 @@ class RealExchangeRate:
         foreign_price_level: float,
         domestic_price_level: float,
     ) -> float:
-        """Compute the real exchange rate.
+        """Calcula el tipo de cambio real.
 
         q = e * (P* / P)
 
-        Parameters
+        Parámetros
         ----------
         nominal_rate : float
-            Nominal exchange rate (domestic per foreign).
+            Tipo de cambio nominal (nacional por extranjera).
         foreign_price_level : float
-            Foreign price level index. Must be positive.
+            Índice de precios extranjero. Debe ser positivo.
         domestic_price_level : float
-            Domestic price level index. Must be positive.
+            Índice de precios nacional. Debe ser positivo.
 
-        Returns
+        Devuelve
         -------
         float
-            Real exchange rate.
+            Tipo de cambio real.
         """
         if foreign_price_level <= 0 or domestic_price_level <= 0:
-            raise ValueError("Price levels must be positive.")
+            raise ValueError("Los niveles de precios deben ser positivos.")
         return nominal_rate * (foreign_price_level / domestic_price_level)
 
     @staticmethod
@@ -351,54 +353,54 @@ class RealExchangeRate:
         domestic_price_level: float,
         foreign_price_level: float,
     ) -> float:
-        """Compute the PPP-implied exchange rate.
+        """Calcula el tipo de cambio implícito por la PPA.
 
-        S_ppp = P_domestic / P_foreign
+        S_ppa = P_nacional / P_extranjero
 
-        Parameters
+        Parámetros
         ----------
         domestic_price_level : float
-            Domestic price level. Must be positive.
+            Nivel de precios nacional. Debe ser positivo.
         foreign_price_level : float
-            Foreign price level. Must be positive.
+            Nivel de precios extranjero. Debe ser positivo.
 
-        Returns
+        Devuelve
         -------
         float
-            PPP-implied exchange rate (domestic per foreign).
+            Tipo de cambio implícito por la PPA (nacional por extranjera).
         """
         if foreign_price_level <= 0 or domestic_price_level <= 0:
-            raise ValueError("Price levels must be positive.")
+            raise ValueError("Los niveles de precios deben ser positivos.")
         return domestic_price_level / foreign_price_level
 
 
 def _demo() -> None:
     # ----------------------------------------------------------------
-    # Demo: Currency and FX calculations
+    # Demo: cálculos de divisas y tipos de cambio
     # ----------------------------------------------------------------
     print("=" * 60)
-    print("Currencies and FX - Demo")
+    print("Divisas y tipo de cambio - Demo")
     print("=" * 60)
 
-    # --- Forward Rate (USD/JPY example from SKILL.md) ---
-    print("\n--- Forward Rate Calculation ---")
+    # --- Tipo a plazo (ejemplo USD/JPY de SKILL.md) ---
+    print("\n--- Cálculo del tipo a plazo ---")
     spot_usdjpy = 150.0
     us_rate = 0.05
     jp_rate = 0.005
 
-    # Note: USD/JPY means yen per dollar. The domestic currency is JPY
-    # when computing F in JPY terms.
+    # Nota: USD/JPY significa yenes por dólar. La divisa nacional es el JPY
+    # al calcular F en términos de yenes.
     fwd = FXForward.forward_rate(
         spot=spot_usdjpy, domestic_rate=jp_rate, foreign_rate=us_rate, periods=1.0
     )
-    print(f"USD/JPY spot: {spot_usdjpy:.2f}")
-    print(f"US 1-year rate: {us_rate:.2%}, Japan 1-year rate: {jp_rate:.2%}")
-    print(f"1-year forward: {fwd:.2f} JPY/USD")
+    print(f"USD/JPY al contado: {spot_usdjpy:.2f}")
+    print(f"Tipo a 1 año en EE. UU.: {us_rate:.2%}, en Japón: {jp_rate:.2%}")
+    print(f"Plazo a 1 año: {fwd:.2f} JPY/USD")
     prem = FXForward.forward_premium(spot=spot_usdjpy, forward=fwd)
-    print(f"Forward premium (JPY): {prem:.4f} ({prem*100:.2f}%)")
+    print(f"Prima a plazo (JPY): {prem:.4f} ({prem*100:.2f}%)")
 
-    # --- EUR investor hedging example from SKILL.md ---
-    print("\n--- Hedging Cost/Benefit ---")
+    # --- Ejemplo de cobertura de un inversor en euros de SKILL.md ---
+    print("\n--- Coste o beneficio de la cobertura ---")
     spot_eurusd = 1.10
     eur_rate = 0.03
     usd_rate = 0.05
@@ -406,113 +408,114 @@ def _demo() -> None:
     fwd_eurusd = FXForward.forward_rate(
         spot=spot_eurusd, domestic_rate=eur_rate, foreign_rate=usd_rate
     )
-    print(f"EUR/USD spot: {spot_eurusd:.4f}")
-    print(f"EUR/USD forward: {fwd_eurusd:.4f}")
+    print(f"EUR/USD al contado: {spot_eurusd:.4f}")
+    print(f"EUR/USD a plazo: {fwd_eurusd:.4f}")
     hedge_cost = FXForward.hedging_cost(
         domestic_rate=eur_rate, foreign_rate=usd_rate
     )
-    print(f"Hedging cost for EUR investor: {hedge_cost:.4f} ({hedge_cost*100:.2f}%)")
+    print(f"Coste de cobertura para el inversor en euros: {hedge_cost:.4f} ({hedge_cost*100:.2f}%)")
     hedge_benefit = (spot_eurusd - fwd_eurusd) / spot_eurusd
-    print(f"Hedging benefit (from forward): {hedge_benefit:.4f} ({hedge_benefit*100:.2f}%)")
+    print(f"Beneficio de la cobertura (desde el plazo): {hedge_benefit:.4f} ({hedge_benefit*100:.2f}%)")
 
-    # --- Cross Rate ---
-    print("\n--- Cross Rate Derivation ---")
+    # --- Tipo cruzado ---
+    print("\n--- Deducción del tipo cruzado ---")
     eur_usd = 1.10
     gbp_usd = 1.27
     eur_gbp = CrossRate.compute(rate_a_per_c=eur_usd, rate_b_per_c=gbp_usd)
     print(f"EUR/USD = {eur_usd}, GBP/USD = {gbp_usd}")
     print(f"EUR/GBP = {eur_gbp:.4f}")
 
-    # Triangular arbitrage check
+    # Comprobación de arbitraje triangular
     arb = CrossRate.triangular_arbitrage_check(
         rate_ab=eur_usd, rate_bc=1.0 / gbp_usd, rate_ac=eur_gbp
     )
-    print(f"Triangular arbitrage check: deviation = {arb['deviation']:.8f}, "
-          f"arbitrage = {arb['arbitrage_exists']}")
+    print(f"Arbitraje triangular: desviación = {arb['deviation']:.8f}, "
+          f"arbitraje = {arb['arbitrage_exists']}")
 
-    # --- Unhedged International Return ---
-    print("\n--- International Return Decomposition ---")
-    local_ret = 0.08  # 8% local equity return
-    fx_ret = -0.03    # Foreign currency depreciated 3%
+    # --- Rentabilidad internacional sin cubrir ---
+    print("\n--- Descomposición de la rentabilidad internacional ---")
+    local_ret = 0.08  # 8 % de rentabilidad local en renta variable
+    fx_ret = -0.03    # la divisa extranjera se depreció un 3 %
 
     decomp = InternationalReturn.return_decomposition(
         local_return=local_ret, currency_return=fx_ret
     )
-    print(f"Local return:      {decomp['local_return']:.4f} ({decomp['local_return']*100:.2f}%)")
-    print(f"Currency return:   {decomp['currency_return']:.4f} ({decomp['currency_return']*100:.2f}%)")
-    print(f"Interaction term:  {decomp['interaction_term']:.4f} ({decomp['interaction_term']*100:.2f}%)")
-    print(f"Total (unhedged):  {decomp['total_return']:.4f} ({decomp['total_return']*100:.2f}%)")
+    print(f"Rentabilidad local:      {decomp['local_return']:.4f} ({decomp['local_return']*100:.2f}%)")
+    print(f"Rentabilidad de divisa:  {decomp['currency_return']:.4f} ({decomp['currency_return']*100:.2f}%)")
+    print(f"Término de interacción:  {decomp['interaction_term']:.4f} ({decomp['interaction_term']*100:.2f}%)")
+    print(f"Total (sin cubrir):      {decomp['total_return']:.4f} ({decomp['total_return']*100:.2f}%)")
 
     hedged = InternationalReturn.hedged_return(
         local_return=local_ret, domestic_rate=0.05, foreign_rate=0.03
     )
-    print(f"Hedged return:     {hedged:.4f} ({hedged*100:.2f}%)")
+    print(f"Rentabilidad cubierta:   {hedged:.4f} ({hedged*100:.2f}%)")
 
-    # --- Real Exchange Rate ---
-    print("\n--- Real Exchange Rate ---")
+    # --- Tipo de cambio real ---
+    print("\n--- Tipo de cambio real ---")
     nominal = 1.10  # EUR/USD nominal
     us_cpi = 310.0
-    eu_cpi = 125.0  # Eurozone HICP
+    eu_cpi = 125.0  # IPCA de la eurozona
     real = RealExchangeRate.real_rate(
         nominal_rate=nominal, foreign_price_level=us_cpi, domestic_price_level=eu_cpi
     )
-    print(f"Nominal EUR/USD: {nominal:.2f}")
-    print(f"Real EUR/USD:    {real:.4f}")
+    print(f"EUR/USD nominal: {nominal:.2f}")
+    print(f"EUR/USD real:    {real:.4f}")
 
     ppp = RealExchangeRate.ppp_implied_rate(
         domestic_price_level=eu_cpi, foreign_price_level=us_cpi
     )
-    print(f"PPP-implied EUR/USD: {ppp:.4f}")
-    print(f"Actual vs PPP deviation: {((nominal / ppp) - 1)*100:.1f}%")
+    print(f"EUR/USD implícito por la PPA: {ppp:.4f}")
+    print(f"Desviación real frente a la PPA: {((nominal / ppp) - 1)*100:.1f}%")
 
     print("\n" + "=" * 60)
-    print("Demo complete.")
+    print("Demo completada.")
     print("=" * 60)
 
 def _check(failures: list, name: str, actual: float, expected: float, tol: float) -> None:
-    """Record a verification check result."""
+    """Registra el resultado de una comprobación de verificación."""
     ok = abs(actual - expected) <= tol
-    status = "PASS" if ok else "FAIL"
-    print(f"  [{status}] {name}: actual={actual:.6g}, expected={expected:.6g}, tol={tol:.2g}")
+    status = "OK" if ok else "FALLO"
+    print(f"  [{status}] {name}: real={actual:.6g}, esperado={expected:.6g}, tol={tol:.2g}")
     if not ok:
         failures.append(name)
 
 def _verify() -> None:
-    """Verify key outputs against the SKILL.md worked examples."""
+    """Comprueba las salidas clave contra los ejemplos de SKILL.md."""
     failures: list = []
 
-    # SKILL.md Example 1: USD/JPY 1-year forward
+    # Ejemplo 1 de SKILL.md: plazo a 1 año USD/JPY
     fwd = FXForward.forward_rate(spot=150.0, domestic_rate=0.005, foreign_rate=0.05)
-    _check(failures, "Ex1 1y forward JPY/USD", fwd, 143.5714, 0.01)
+    _check(failures, "Ej1 plazo 1 año JPY/USD", fwd, 143.5714, 0.01)
 
-    # SKILL.md Example 2: EUR investor hedging USD
+    # Ejemplo 2 de SKILL.md: inversor en euros que cubre dólares
     fwd_eur = FXForward.forward_rate(spot=1.10, domestic_rate=0.03, foreign_rate=0.05)
-    _check(failures, "Ex2 EUR/USD forward", fwd_eur, 1.0790, 1e-3)
+    _check(failures, "Ej2 EUR/USD a plazo", fwd_eur, 1.0790, 1e-3)
     benefit = (1.10 - fwd_eur) / 1.10
-    _check(failures, "Ex2 hedging benefit", benefit, 0.019048, 1e-4)
+    _check(failures, "Ej2 beneficio de la cobertura", benefit, 0.019048, 1e-4)
 
-    # Core concept: cross rate EUR/GBP
-    _check(failures, "cross rate EUR/GBP", CrossRate.compute(1.10, 1.27), 0.8661, 1e-4)
+    # Concepto básico: tipo cruzado EUR/GBP
+    _check(failures, "tipo cruzado EUR/GBP", CrossRate.compute(1.10, 1.27), 0.8661, 1e-4)
 
     if failures:
-        print(f"\n{len(failures)} check(s) FAILED: {', '.join(failures)}")
+        print(f"\n{len(failures)} comprobación(es) FALLIDA(S): {', '.join(failures)}")
         sys.exit(1)
-    print("\nAll checks passed.")
+    print("\nTodas las comprobaciones pasaron.")
 
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__.strip().splitlines()[2] if __doc__ else "",
         epilog=(
-            "Provides: FXForward, CrossRate, InternationalReturn, RealExchangeRate. "
-            "For programmatic use, import this module (currencies_and_fx) instead of running it. "
-            "Bare run executes a demo whose printed values match the SKILL.md worked examples; "
-            "--verify asserts those values and exits nonzero on mismatch."
+            "Proporciona: FXForward, CrossRate, InternationalReturn, RealExchangeRate. "
+            "Para uso programático, importa este módulo (currencies_and_fx) en lugar de ejecutarlo. "
+            "La ejecución sin argumentos lanza una demo cuyos valores impresos coinciden con los "
+            "ejemplos de SKILL.md; --verify comprueba esos valores y sale con código distinto de "
+            "cero si no coinciden."
         ),
     )
     parser.add_argument(
         "--verify",
         action="store_true",
-        help="run the verification checks against the SKILL.md worked-example values",
+        help="ejecuta las comprobaciones contra los valores de los ejemplos de SKILL.md",
     )
     args = parser.parse_args()
     if args.verify:

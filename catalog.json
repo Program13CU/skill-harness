@@ -235,6 +235,64 @@
         "SKILL.md",
         "scripts/time_value_of_money.py"
       ]
+    },
+    {
+      "id": "plugin-web-github",
+      "name": {
+        "es": "Servicio de host de GitHub"
+      },
+      "summary": {
+        "es": "Configuración y diagnóstico del servicio de host ctx.github: proveedor, credencial GITHUB_TOKEN, límites de peticiones, intermediario TLS y tabla de códigos de error."
+      },
+      "category": "data-tech",
+      "tags": [
+        "github",
+        "host",
+        "credenciales",
+        "diagnóstico",
+        "errores"
+      ],
+      "version": "0.1.2",
+      "author": "dsh-plugin-github",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/plugin-web-github",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "plugin-tool-github",
+      "name": {
+        "es": "Herramientas de GitHub"
+      },
+      "summary": {
+        "es": "Guía de github_search y github_get: buscar repositorios e issues, leer metadatos, cuerpos de issues y archivos, con sintaxis de búsqueda, parámetros y códigos de error."
+      },
+      "category": "data-tech",
+      "tags": [
+        "github",
+        "búsqueda",
+        "issues",
+        "archivos",
+        "api"
+      ],
+      "version": "0.1.2",
+      "author": "dsh-plugin-github",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/plugin-tool-github",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
     }
   ]
 }
