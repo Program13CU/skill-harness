@@ -355,6 +355,68 @@
         "SKILL.md",
         "scripts/diversification.py"
       ]
+    },
+    {
+      "id": "rebalancing",
+      "name": {
+        "es": "Rebalanceo de cartera"
+      },
+      "summary": {
+        "es": "Mantiene la asignación objetivo en el tiempo: rebalanceo por calendario y por umbrales, bandas óptimas de Leland, prima de rebalanceo, costes de transacción, rebalanceo con flujos de caja y coordinación con la cosecha de pérdidas."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "rebalanceo",
+        "bandas",
+        "costes de transacción",
+        "flujos de caja",
+        "wash sale",
+        "prima de rebalanceo"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/rebalancing",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/rebalancing.py"
+      ]
+    },
+    {
+      "id": "tax-efficiency",
+      "name": {
+        "es": "Inversión fiscalmente eficiente"
+      },
+      "summary": {
+        "es": "Maximiza la rentabilidad después de impuestos: localización de activos, arrastre fiscal, selección de lotes (HIFO/FIFO), conversiones a Roth, RMD, secuencia de retiradas y donaciones benéficas."
+      },
+      "category": "invest-trading",
+      "tags": [
+        "impuestos",
+        "localización de activos",
+        "Roth",
+        "RMD",
+        "lotes fiscales",
+        "TLH"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/tax-efficiency",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/tax_efficiency.py"
+      ]
     }
   ]
 }
