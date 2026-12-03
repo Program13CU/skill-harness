@@ -114,6 +114,216 @@
   ],
   "skills": [
     {
+      "id": "advertising-compliance",
+      "name": {
+        "es": "Cumplimiento publicitario de inversiones"
+      },
+      "summary": {
+        "es": "Garantiza que los anuncios y materiales de marketing de inversiones cumplan la Regla de Marketing de la SEC y la Regla 2210 de FINRA: las siete prohibiciones generales, la presentación de rentabilidad bruta y neta con igual prominencia, los periodos estandarizados de 1/5/10 años, la rentabilidad hipotética y extraída, los testimonios y avales, las calificaciones de terceros, las redes sociales y la conservación de registros publicitarios. Incluye tres ejemplos resueltos de infracciones típicas, una lista de errores frecuentes y las tendencias de aplicación normativa de la SEC."
+      },
+      "category": "consumer-protection",
+      "tags": [
+        "publicidad de inversiones",
+        "Regla de Marketing de la SEC",
+        "Regla 2210 de FINRA",
+        "testimonios y avales",
+        "redes sociales",
+        "conservación de registros"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/advertising-compliance",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "advice-standards",
+      "name": {
+        "es": "Estándares del asesoramiento de inversión"
+      },
+      "summary": {
+        "es": "Determina cuándo un producto, una plataforma o una comunicación dejan de ser educación financiera y pasan a ser asesoramiento de inversión que exige el registro como asesor: el test de tres condiciones de la Sección 202(a)(11) de la Advisers Act, el criterio funcional de sustancia sobre forma, la exclusión de lo solely incidental de los bróker-dealers, la exclusión del editor para publicaciones de circulación general, los puertos seguros de educación del Boletín Interpretativo 96-1 del DOL, el asesoramiento algorítmico y el contenido generado por IA, y los detonantes del registro federal y estatal con sus exenciones. Incluye ejemplos resueltos de una app fintech sin registro, de una plataforma educativa que cruza la línea y de un bróker-dealer que trata los resultados de su IA como recomendaciones."
+      },
+      "category": "consumer-protection",
+      "tags": [
+        "asesoramiento de inversión",
+        "registro de asesores",
+        "Advisers Act",
+        "exclusión del editor",
+        "robo-advisers",
+        "educación frente a asesoramiento"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/advice-standards",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "client-disclosures",
+      "name": {
+        "es": "Revelación de información al cliente"
+      },
+      "summary": {
+        "es": "Guía qué documentos de revelación al cliente deben existir, qué debe contener cada uno y cuándo y cómo entregarlos a los clientes de asesores de inversión y casas de bolsa: Formulario ADV Partes 1, 2A y 2B, Formulario CRS, entrega de prospectos y de la SAI, avisos de privacidad y notificación de brechas de la Reg S-P, confirmaciones de operaciones de la Regla 10b-10, estados de cuenta de la Regla 2231 de FINRA, revelación de la votación por poderes, entrega electrónica frente a papel, con un resumen del momento de entrega de cada documento, tres ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "consumer-protection",
+      "tags": [
+        "revelación al cliente",
+        "Formulario ADV",
+        "Formulario CRS",
+        "Reg S-P",
+        "confirmaciones de operaciones",
+        "entrega electrónica"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/client-disclosures",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "fee-disclosure",
+      "name": {
+        "es": "Revelación de comisiones"
+      },
+      "summary": {
+        "es": "Evalúa si el contenido sustantivo de las revelaciones de comisiones y costes es completo, exacto y no engañoso: contenido del Punto 5 del Formulario ADV, sección de comisiones del Formulario CRS, obligación de revelación de costes de la Reg BI, tabla de comisiones del folleto, transparencia de las comisiones 12b-1, acuerdos de reparto de ingresos y espacio en las listas, relación coste-eficacia de los programas de comisión global («wrap fee»), revelación de comisiones de las Secciones 408(b)(2) y 404a-5 de ERISA, y comisiones ocultas dentro del coste total de propiedad, con tres ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "consumer-protection",
+      "tags": [
+        "revelación de comisiones",
+        "Formulario ADV",
+        "comisiones 12b-1",
+        "reparto de ingresos",
+        "ERISA",
+        "coste total"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/fee-disclosure",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "investment-suitability",
+      "name": {
+        "es": "Idoneidad de las inversiones"
+      },
+      "summary": {
+        "es": "Analiza las obligaciones de idoneidad de las inversiones conforme a las Reglas 2111 y 2090 de FINRA en sus tres vertientes —base razonable, específica del cliente y cuantitativa—, incluidas las preocupaciones específicas de producto (productos complejos, ETF apalancados e inversos, rentas vitalicias variables, opciones y alternativos), la idoneidad a nivel de hogar, la recomendación de mantener y la exención institucional, con tres ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "consumer-protection",
+      "tags": [
+        "idoneidad de las inversiones",
+        "FINRA 2111",
+        "Reg BI",
+        "productos complejos",
+        "recomendación de mantener",
+        "riesgo de concentración"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/investment-suitability",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "reg-bi",
+      "name": {
+        "es": "Regulation Best Interest (Reg BI) de la SEC"
+      },
+      "summary": {
+        "es": "Analiza el estándar de conducta de los bróker-dealers conforme a las cuatro obligaciones de la Reg BI (Revelación, Cuidado, Conflictos de Interés y Cumplimiento): qué activa una recomendación, la comparación canónica con la idoneidad de FINRA y el deber fiduciario de los asesores de inversión, las recomendaciones de traspaso y de tipo de cuenta, el doble registro y las prioridades de examen de la SEC. Incluye tablas comparativas, tres ejemplos resueltos y los errores de cumplimiento más frecuentes."
+      },
+      "category": "consumer-protection",
+      "tags": [
+        "Reg BI",
+        "interés superior",
+        "bróker-dealer",
+        "idoneidad FINRA",
+        "conflictos de interés",
+        "traspasos (rollover)"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/reg-bi",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "sales-practices",
+      "name": {
+        "es": "Prácticas de venta"
+      },
+      "summary": {
+        "es": "Identifica y previene las infracciones en materia de prácticas de venta conforme a las reglas de FINRA y de la SEC sobre la conducta de los bróker-dealers: churning y negociación excesiva con las métricas de ratio de rotación y ratio de coste sobre patrimonio, abuso de breakpoints en fondos de inversión, selling away y transacciones privadas de valores, actividades empresariales externas, negociación no autorizada, marcar el cierre y otras manipulaciones, requisitos de supervisión, protecciones para el inversor sénior con la persona de contacto de confianza, rentas vitalicias variables (Regla 2330) y opciones (Regla 2360), con tres ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "consumer-protection",
+      "tags": [
+        "prácticas de venta",
+        "FINRA",
+        "churning",
+        "selling away",
+        "supervisión",
+        "protección del inversor sénior"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/sales-practices",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "data-quality",
       "name": {
         "es": "Calidad de los datos"
@@ -141,6 +351,68 @@
       },
       "files": [
         "SKILL.md"
+      ]
+    },
+    {
+      "id": "integration-patterns",
+      "name": {
+        "es": "Patrones de integración"
+      },
+      "summary": {
+        "es": "Diseña e implementa arquitecturas de integración entre sistemas financieros: API REST y streaming, protocolo FIX, mensajería ISO 20022 y migración de SWIFT, patrones orientados a eventos (Kafka, CQRS, event sourcing), intercambio de ficheros por lotes con custodios, idempotencia y semántica exactly-once, reintentos e interruptores automáticos, colas de mensajes muertos, mapeo de datos entre esquemas y seguridad de las integraciones (mTLS, PII, SOC 2). Incluye tres ejemplos resueltos: arquitectura multi-custodio para un RIA, notificación de operaciones con Kafka y canalización resiliente de lotes de liquidación de fin de día."
+      },
+      "category": "data-tech",
+      "tags": [
+        "integración de sistemas",
+        "FIX",
+        "ISO 20022",
+        "idempotencia",
+        "procesamiento por lotes",
+        "orientado a eventos"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/integration-patterns",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "market-data",
+      "name": {
+        "es": "Datos de mercado"
+      },
+      "summary": {
+        "es": "Diseña y gestiona la infraestructura de datos de mercado: flujos en tiempo real y diferidos, profundidad de nivel 1/2/3, cinta consolidada frente a flujos directos, selección de proveedores, licencias y derechos de uso de las bolsas, y arquitectura de distribución. Incluye la calidad de los datos (obsolescencia, huecos, ticks erróneos, conmutación por error), los datos históricos y tres ejemplos resueltos: un RIA de tamaño medio, una plataforma de negociación electrónica y una auditoría de bolsas."
+      },
+      "category": "data-tech",
+      "tags": [
+        "datos de mercado",
+        "cotizaciones en tiempo real",
+        "profundidad del libro",
+        "NBBO",
+        "licencias de datos",
+        "planta de cotizaciones"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/market-data",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
       ]
     },
     {
@@ -195,6 +467,36 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/plugin-web-github",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "reference-data",
+      "name": {
+        "es": "Datos de referencia"
+      },
+      "summary": {
+        "es": "Diseña y gobierna los datos de referencia de una firma: el maestro de valores, el maestro de clientes y el maestro de cuentas, los sistemas de identificadores (CUSIP, ISIN, SEDOL, FIGI) y su mapeo, las jerarquías de fuentes de precios con respaldo automático y la designación de fuentes autorizadas (golden source). Incluye los patrones de MDM, la distribución de los datos maestros, la gestión de proveedores y tres ejemplos resueltos: un maestro de valores multicustodio, la gestión de precios con validación y excepciones, y la gobernanza del maestro de clientes para FinCEN."
+      },
+      "category": "data-tech",
+      "tags": [
+        "datos de referencia",
+        "maestro de valores",
+        "mapeo de identificadores",
+        "fuente autorizada",
+        "gobernanza de datos",
+        "MDM"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/reference-data",
         "ref": "main"
       },
       "files": [

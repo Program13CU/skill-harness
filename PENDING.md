@@ -1,14 +1,14 @@
 # Estado de la traducción
 
-Actualizado por `tools/inventory.mjs`. Traducidas y publicadas: **54**.
+Actualizado por `tools/inventory.mjs`. Traducidas y publicadas: **64**.
 
-## Catálogo financiero (52/171)
+## Catálogo financiero (62/171)
 
 | Categoría | Total | Pendientes |
 |---|---:|---:|
 | compliance-legal | 21 | 8 |
-| consumer-protection | 12 | 12 |
-| data-tech | 18 | 16 |
+| consumer-protection | 12 | 5 |
+| data-tech | 18 | 13 |
 | invest-trading | 18 | 6 |
 | office-design | 23 | 23 |
 | other | 19 | 19 |
