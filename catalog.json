@@ -1,7 +1,7 @@
 {
   "format": "skill-harness/1",
   "id": "skill-harness",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "title": {
     "es": "Skill Harness"
   },
@@ -597,6 +597,127 @@
       ]
     },
     {
+      "id": "performance-reporting",
+      "name": {
+        "es": "Informes de rendimiento"
+      },
+      "summary": {
+        "es": "Genera informes de rendimiento claros y precisos para carteras de inversión con comparación frente al índice de referencia, atribución, paneles de riesgo y seguimiento del avance hacia los objetivos, además de buenas prácticas de visualización, comunicación en lenguaje llano, errores frecuentes y ejemplos resueltos."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "informes de rendimiento",
+        "índice de referencia",
+        "atribución",
+        "panel de riesgo",
+        "GIPS",
+        "objetivos de inversión"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/performance-reporting",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "qualitative-valuation",
+      "name": {
+        "es": "Valoración cualitativa"
+      },
+      "summary": {
+        "es": "Evalúa la calidad del negocio, el posicionamiento competitivo y la sostenibilidad de la creación de valor más allá de los modelos financieros: fuentes y anchura de los fosos económicos, rúbrica de evidencia para las afirmaciones cualitativas, calibración de la tasa de descuento y de los supuestos terminales, señales de alarma de gobernanza y contabilidad, con dos ejemplos resueltos."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "valoración cualitativa",
+        "foso económico",
+        "ventajas competitivas",
+        "calidad de la dirección",
+        "gobernanza",
+        "señales de alarma"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/qualitative-valuation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "quantitative-valuation",
+      "name": {
+        "es": "Valoración cuantitativa"
+      },
+      "summary": {
+        "es": "Estima el valor intrínseco de acciones y empresas con flujos de caja descontados (DCF) y valor terminal, WACC y CAPM, modelos de descuento de dividendos, renta residual y múltiplos comparables, incluida la suma de las partes y el análisis de sensibilidad, con dos ejemplos resueltos."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "valoración cuantitativa",
+        "DCF",
+        "WACC",
+        "valor terminal",
+        "múltiplos comparables",
+        "renta residual"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/quantitative-valuation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "real-assets",
+      "name": {
+        "es": "Activos reales"
+      },
+      "summary": {
+        "es": "Analiza inversiones inmobiliarias y en infraestructuras —REIT, valoración directa de inmuebles y activos de infraestructuras— con las métricas de ingresos y rentabilidad (NOI, cap rate, cash-on-cash, GRM), las métricas específicas de REIT (FFO, AFFO, P/FFO, prima o descuento sobre el NAV), el apalancamiento (LTV y DSCR) y una lista de comprobación para elegir entre propiedad directa y REIT, con fórmulas clave y ejemplos resueltos."
+      },
+      "category": "research-analysis",
+      "tags": [
+        "activos reales",
+        "REIT",
+        "inmuebles",
+        "cap rate",
+        "infraestructuras",
+        "apalancamiento"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/real-assets",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/real_assets.py"
+      ]
+    },
+    {
       "id": "return-calculations",
       "name": {
         "es": "Cálculo de rentabilidades"
@@ -656,6 +777,153 @@
       "files": [
         "SKILL.md",
         "scripts/time_value_of_money.py"
+      ]
+    },
+    {
+      "id": "counterparty-risk",
+      "name": {
+        "es": "Riesgo de contraparte"
+      },
+      "summary": {
+        "es": "Guía la medición y la gestión del riesgo de crédito de contraparte en la negociación de OTC y de valores mediante tres flujos de trabajo: evaluar a una nueva contraparte, responder a un evento de deterioro crediticio y ejecutar un cierre por incumplimiento. Cubre la exposición actual y potencial futura (CE, PFE, EE/EPE, EAD, SA-CCR, CVA), la compensación y su exigibilidad, los umbrales y garantías de la CSA, el margen inicial y de variación bajo las normas de margen no compensado, el SIMM, la compensación central y las cascadas de incumplimiento de las CCP, la monitorización de la solvencia y el riesgo en la misma dirección, con ejemplos resueltos de marcos de límites de crédito y de gestión de garantías."
+      },
+      "category": "risk-management",
+      "tags": [
+        "riesgo de contraparte",
+        "riesgo de crédito",
+        "compensación (netting)",
+        "garantías CSA",
+        "margen no compensado",
+        "compensación central"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/counterparty-risk",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "forward-risk",
+      "name": {
+        "es": "Análisis de riesgo prospectivo"
+      },
+      "summary": {
+        "es": "Estima las pérdidas potenciales futuras de una cartera con VaR paramétrico y de Monte Carlo, VaR condicional (CVaR o déficit esperado), VaR por componentes y marginal, análisis de escenarios, pruebas de estrés y descomposición del riesgo por factores, con fórmulas clave, ejemplos resueltos y errores frecuentes."
+      },
+      "category": "risk-management",
+      "tags": [
+        "riesgo prospectivo",
+        "VaR",
+        "CVaR",
+        "déficit esperado",
+        "pruebas de estrés",
+        "Monte Carlo"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/forward-risk",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/forward_risk.py"
+      ]
+    },
+    {
+      "id": "historical-risk",
+      "name": {
+        "es": "Análisis de riesgo histórico"
+      },
+      "summary": {
+        "es": "Cuantifica el riesgo realizado a partir de series históricas de rentabilidades con estimadores de volatilidad (cierre a cierre, Parkinson, Yang-Zhang), análisis de caídas con caída máxima, duración y tiempo de recuperación, VaR histórico, desviación a la baja, semivarianza y error de seguimiento, e incluye fórmulas, errores frecuentes y ejemplos resueltos."
+      },
+      "category": "risk-management",
+      "tags": [
+        "riesgo histórico",
+        "volatilidad",
+        "caída máxima",
+        "VaR histórico",
+        "desviación a la baja",
+        "error de seguimiento"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/historical-risk",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/historical_risk.py"
+      ]
+    },
+    {
+      "id": "operational-risk",
+      "name": {
+        "es": "Riesgo operacional"
+      },
+      "summary": {
+        "es": "Guía la identificación, la medición y la gestión del riesgo operacional en operaciones de negociación y corretaje. Úsala al diseñar procedimientos de detección y corrección de errores de negociación ('trade errors'), investigar roturas de operaciones ('trade breaks') y fallos de conciliación, clasificar eventos de pérd"
+      },
+      "category": "risk-management",
+      "tags": [],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/operational-risk",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "volatility-modeling",
+      "name": {
+        "es": "Modelización de la volatilidad"
+      },
+      "summary": {
+        "es": "Modela, pronostica e interpreta la volatilidad con EWMA y GARCH(1,1), volatilidad implícita, superficies y estructura temporal, la prima de riesgo de volatilidad y el índice VIX, con fórmulas, ejemplos resueltos y errores frecuentes."
+      },
+      "category": "risk-management",
+      "tags": [
+        "volatilidad",
+        "GARCH",
+        "EWMA",
+        "volatilidad implícita",
+        "VIX",
+        "gestión de riesgos"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/volatility-modeling",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
       ]
     },
     {

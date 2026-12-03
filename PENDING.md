@@ -1,8 +1,8 @@
 # Estado de la traducción
 
-Actualizado por `tools/inventory.mjs`. Traducidas y publicadas: **30**.
+Actualizado por `tools/inventory.mjs`. Traducidas y publicadas: **39**.
 
-## Catálogo financiero (28/171)
+## Catálogo financiero (37/171)
 
 | Categoría | Total | Pendientes |
 |---|---:|---:|
@@ -13,8 +13,8 @@ Actualizado por `tools/inventory.mjs`. Traducidas y publicadas: **30**.
 | office-design | 23 | 23 |
 | other | 19 | 19 |
 | product-business | 28 | 28 |
-| research-analysis | 26 | 10 |
-| risk-management | 6 | 6 |
+| research-analysis | 26 | 6 |
+| risk-management | 6 | 1 |
 
 ## Skills de otros plugins
 

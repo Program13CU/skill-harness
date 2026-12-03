@@ -20,6 +20,26 @@ const metaById = new Map(batch.map((entry) => [entry.id, entry]));
 
 const additionsDir = join(root, 'catalog-additions');
 const fragments = existsSync(additionsDir) ? readdirSync(additionsDir).filter((f) => f.endsWith('.json')) : [];
+/** Skills traducidas que no llegaron a escribir su fragmento: metadatos derivados del SKILL.md. */
+const translatedDirs = existsSync(join(root, 'skills'))
+  ? readdirSync(join(root, 'skills'), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && existsSync(join(root, 'skills', entry.name, 'SKILL.md')))
+      .map((entry) => entry.name)
+  : [];
+const derived = [];
+for (const id of translatedDirs) {
+  if (fragments.includes(`${id}.json`)) continue;
+  if (catalog.skills.some((skill) => skill.id === id)) continue;
+  const markdown = readFileSync(join(root, 'skills', id, 'SKILL.md'), 'utf8');
+  const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? id;
+  const description = markdown.match(/^description:\s*"?([\s\S]*?)"?\s*$/m)?.[1]?.replace(/\\n/g, ' ').trim() ?? '';
+  const summary = description.split(/(?<=\.)\s+/).slice(0, 2).join(' ').slice(0, 320) || title;
+  const fragment = { id, name: { es: title }, summary: { es: summary }, tags: [], files: ['SKILL.md'] };
+  writeFileSync(join(additionsDir, `${id}.json`), JSON.stringify(fragment, null, 2));
+  fragments.push(`${id}.json`);
+  derived.push(id);
+}
+if (derived.length) console.log(`fragmentos derivados del SKILL.md: ${derived.join(', ')}`);
 
 const problems = [];
 let merged = 0;
