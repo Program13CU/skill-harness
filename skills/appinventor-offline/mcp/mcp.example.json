@@ -1,0 +1,93 @@
+{
+  "_comment": "Ejemplos de registro del servidor MCP appinventor-offline en distintos clientes. Usa SOLO el bloque correspondiente a tu cliente y sustituye las rutas por las tuyas. En JSON las barras invertidas se duplican.",
+
+  "claude_desktop": {
+    "_ruta_del_fichero": "%APPDATA%\\Claude\\claude_desktop_config.json",
+    "mcpServers": {
+      "appinventor-offline": {
+        "command": "node",
+        "args": [
+          "C:\\Users\\<tu-usuario>\\AppData\\Local\\dsh\\skills\\appinventor-offline\\mcp\\dist\\index.js"
+        ],
+        "env": {
+          "AI2_PROJECTS_DIR": "C:\\Users\\<tu-usuario>\\AppInventor",
+          "AI2_INSTALL_DIR": "C:\\AI2Offline7.8",
+          "AI2_ALLOW_WRITE": "0"
+        }
+      }
+    }
+  },
+
+  "cursor": {
+    "_ruta_del_fichero": ".cursor/mcp.json (en el proyecto) o ~/.cursor/mcp.json (global)",
+    "mcpServers": {
+      "appinventor-offline": {
+        "command": "node",
+        "args": [
+          "C:\\Users\\<tu-usuario>\\AppData\\Local\\dsh\\skills\\appinventor-offline\\mcp\\dist\\index.js"
+        ],
+        "env": {
+          "AI2_PROJECTS_DIR": "C:\\Users\\<tu-usuario>\\AppInventor",
+          "AI2_INSTALL_DIR": "C:\\AI2Offline7.8",
+          "AI2_ALLOW_WRITE": "0"
+        }
+      }
+    }
+  },
+
+  "vscode": {
+    "_ruta_del_fichero": ".vscode/mcp.json (en el proyecto)",
+    "servers": {
+      "appinventor-offline": {
+        "type": "stdio",
+        "command": "node",
+        "args": [
+          "C:\\Users\\<tu-usuario>\\AppData\\Local\\dsh\\skills\\appinventor-offline\\mcp\\dist\\index.js"
+        ],
+        "env": {
+          "AI2_PROJECTS_DIR": "C:\\Users\\<tu-usuario>\\AppInventor",
+          "AI2_INSTALL_DIR": "C:\\AI2Offline7.8",
+          "AI2_ALLOW_WRITE": "0"
+        }
+      }
+    }
+  },
+
+  "variantes": {
+    "_comment": "Alternativas cuando el cliente no resuelve el comando directamente.",
+    "sin_compilar_con_tsx": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "tsx",
+        "C:\\Users\\<tu-usuario>\\AppData\\Local\\dsh\\skills\\appinventor-offline\\mcp\\src\\index.ts"
+      ]
+    },
+    "windows_con_cmd": {
+      "_comment": "Node no lanza .bat/.cmd sin terminal; si npx falla con ENOENT, envuélvelo en cmd /c.",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "tsx",
+        "C:\\Users\\<tu-usuario>\\...\\mcp\\src\\index.ts"
+      ]
+    },
+    "solo_lectura_estricta": {
+      "_comment": "Modo recomendado para explorar sin riesgo.",
+      "env": {
+        "AI2_PROJECTS_DIR": "C:\\Users\\<tu-usuario>\\AppInventor",
+        "AI2_ALLOW_WRITE": "0"
+      }
+    },
+    "escritura_habilitada": {
+      "_comment": "Actívalo solo en la sesión en la que vayas a editar proyectos.",
+      "env": {
+        "AI2_PROJECTS_DIR": "C:\\Users\\<tu-usuario>\\AppInventor",
+        "AI2_INSTALL_DIR": "C:\\AI2Offline7.8",
+        "AI2_ALLOW_WRITE": "1"
+      }
+    }
+  }
+}
