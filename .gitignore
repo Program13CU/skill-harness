@@ -9,3 +9,6 @@ sources/
 work/
 catalog-additions/
 
+node_modules/
+*.log
+
