@@ -2699,29 +2699,6 @@
         "SKILL.md",
         "references/examples.md"
       ]
-    },
-    {
-      "id": "b4a-expert",
-      "name": {
-        "es": "B4A Expert"
-      },
-      "summary": {
-        "es": "Experto en desarrollo de aplicaciones Android nativas con Basic4Android (B4A). Cubre desde la creación de apps básicas hasta arquitecturas complejas con B4XPages, SQLite, HTTP asíncrono, Firebase, diseño moderno (B4XDaisyUIKit, B4XYogaLayout, CSS-like), creación de librerías (.b4xlib y .jar/.xml), y uso del servidor MC"
-      },
-      "category": "other",
-      "tags": [],
-      "version": "1.0.0",
-      "author": "",
-      "license": "",
-      "source": {
-        "type": "harness",
-        "repo": "Program13CU/skill-harness",
-        "path": "skills/b4a-expert",
-        "ref": "main"
-      },
-      "files": [
-        "SKILL.md"
-      ]
     }
   ]
 }
