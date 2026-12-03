@@ -2857,6 +2857,211 @@
       "files": [
         "SKILL.md"
       ]
+    },
+    {
+      "id": "equity-compensation",
+      "name": {
+        "es": "Retribución en acciones"
+      },
+      "summary": {
+        "es": "Guía la planificación de la retribución en acciones de los clientes de gestión patrimonial: la consolidación de RSU y el déficit de retención de salarios complementarios, la fiscalidad del ejercicio de NSO e ISO, el AMT sobre el diferencial de las ISO y su crédito, las transmisiones cualificadas frente a las no cualificadas, las elecciones del artículo 83(b), los ESPP de la Sección 423 y la gestión de acciones concentradas del empleador (diversificación escalonada, fondos de intercambio, collares protectores, estrategias benéficas, planes Rule 10b5-1 y restricciones de la Sección 16), con fórmulas clave y tres ejemplos resueltos."
+      },
+      "category": "other",
+      "tags": [
+        "retribución en acciones",
+        "RSU",
+        "opciones sobre acciones",
+        "AMT",
+        "ESPP",
+        "acciones concentradas"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/equity-compensation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "estate-gifting",
+      "name": {
+        "es": "Planificación de patrimonio y donaciones"
+      },
+      "summary": {
+        "es": "Diseña la arquitectura de patrimonio y donaciones de un cliente: el marco unificado de sucesiones, donaciones y GST con la exención vitalicia de 15 millones de dólares y la exclusión anual de 19.000 dólares, la portabilidad de la DSUE frente al agujero del GST, el incremento de base frente a la base trasladada, la taxonomía de fideicomisos (revocable, ILIT, GRAT, SLAT, IDGT, CRT/CLT), los impuestos estatales sobre sucesiones y herencias, la planificación de beneficiarios de cuentas de jubilación bajo la regla de 10 años de la SECURE Act y los planes de liquidez para patrimonios ilíquidos. Incluye tres ejemplos resueltos, una lista de errores frecuentes y las referencias cruzadas con el resto de la biblioteca."
+      },
+      "category": "other",
+      "tags": [
+        "planificación sucesoria",
+        "exención vitalicia",
+        "donaciones anuales",
+        "fideicomisos",
+        "portabilidad de la DSUE",
+        "beneficiarios de IRA"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/estate-gifting",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "insurance-planning",
+      "name": {
+        "es": "Planificación de seguros"
+      },
+      "summary": {
+        "es": "Integra los seguros en el plan financiero: decide qué riesgos retener y cuáles transferir, dimensiona el seguro de vida con el análisis basado en necesidades y el valor de la vida humana, y evalúa las coberturas de incapacidad, cuidados de larga duración, rentas vitalicias y responsabilidad civil con póliza paraguas. Incluye el análisis de la fiscalidad de las prestaciones, las obligaciones normativas de la Reg BI y la Regla 2330 de FINRA, tres ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "other",
+      "tags": [
+        "seguro de vida",
+        "transferencia de riesgo",
+        "seguro de incapacidad",
+        "cuidados de larga duración",
+        "rentas vitalicias",
+        "responsabilidad civil"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/insurance-planning",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "lending",
+      "name": {
+        "es": "Análisis de préstamos e hipotecas"
+      },
+      "summary": {
+        "es": "Analiza productos de préstamo —hipotecas de tipo fijo y variable (ARM), HELOC y préstamos personales— con el cálculo de la cuota mensual, los cuadros de amortización, el impacto de los pagos extra, el punto de equilibrio de los puntos hipotecarios, la comparación entre APR y tipo de interés, los criterios de cualificación (FICO, DTI, LTV, reservas) y los costes del PMI. Incluye fórmulas clave, ejemplos resueltos y errores frecuentes."
+      },
+      "category": "other",
+      "tags": [
+        "préstamos",
+        "hipotecas",
+        "amortización",
+        "tipo fijo y variable",
+        "HELOC",
+        "PMI"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/lending",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/lending.py"
+      ]
+    },
+    {
+      "id": "liquidity-management",
+      "name": {
+        "es": "Gestión de liquidez"
+      },
+      "summary": {
+        "es": "Planifica el flujo de caja y la estructura de liquidez de un hogar o una cartera: previsiones a 12 meses, niveles de liquidez, escaleras de CD, de bonos y de letras del Tesoro, alisado de ingresos para perceptores con ingresos variables y métricas de suficiencia. Incluye las fórmulas clave, dos ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "other",
+      "tags": [
+        "liquidez",
+        "flujo de caja",
+        "escalera de CD",
+        "reserva de efectivo",
+        "ingresos variables",
+        "letras del Tesoro"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/liquidity-management",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "retirement-decumulation",
+      "name": {
+        "es": "Desacumulación para la jubilación"
+      },
+      "summary": {
+        "es": "Convierte una cartera de jubilación en una renta vitalicia sostenible: riesgo de secuencia de rentabilidades, la regla del 4% y sus supuestos, las salvaguardas (guardrails) al estilo Guyton-Klinger, el cálculo de las RMD a partir de la Tabla Uniforme de Esperanza de Vida, la aritmética de la reclamación del Seguro Soci"
+      },
+      "category": "other",
+      "tags": [],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/retirement-decumulation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "savings-goals",
+      "name": {
+        "es": "Objetivos de ahorro"
+      },
+      "summary": {
+        "es": "Planifica y hace seguimiento del ahorro para objetivos financieros concretos —jubilación, educación y compra de vivienda—: el ahorro mensual necesario (fórmula del fondo de amortización), el ajuste por inflación de los objetivos, los planes 529 y su impacto en la ayuda financiera, el patrimonio objetivo de jubilación a partir de la tasa de retirada segura, el ahorro para la entrada de una vivienda, el marco de priorización de objetivos y las referencias de tasa de ahorro. Incluye fórmulas clave, dos ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "other",
+      "tags": [
+        "ahorro por objetivos",
+        "planes 529",
+        "acumulación para la jubilación",
+        "tasa de retirada segura",
+        "entrada de vivienda",
+        "tasa de ahorro"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/savings-goals",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/savings_goals.py"
+      ]
     }
   ]
 }
