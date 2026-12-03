@@ -1,0 +1,15 @@
+# Elementos obligatorios de una presentación conforme con GIPS (GIPS Report)
+
+Según la edición de 2020 de los estándares GIPS. Verifica contra el manual GIPS vigente del CFA Institute antes de finalizar un informe.
+
+1. **Descripción del composite** — una descripción general de la estrategia de inversión, incluidos el tipo de valores, el enfoque de inversión y el benchmark utilizado.
+2. **Descripción y rentabilidades del benchmark** — el benchmark debe ser apropiado para la estrategia del composite. Las rentabilidades del benchmark deben presentarse para los mismos periodos que las rentabilidades del composite. Si no existe un benchmark apropiado, la firma debe revelarlo y explicar por qué.
+3. **Número de portfolios del composite** — se informa a cierre de cada periodo anual. Si el composite contiene cinco portfolios o menos, la firma puede optar por no revelar el número exacto (para proteger la confidencialidad del cliente), pero debe indicar que el número es cinco o menos.
+4. **Activos del composite y activos totales de la firma** — se informan a cierre de cada periodo anual. Esto permite a los clientes potenciales evaluar el tamaño y la importancia del composite en relación con la firma.
+5. **Dispersión interna** — una medida de la dispersión de las rentabilidades de los portfolios individuales dentro del composite (por ejemplo, rango máximo-mínimo, desviación estándar de las rentabilidades de los portfolios). Obligatoria cuando el composite contiene seis o más portfolios durante el año completo.
+6. **Desviación estándar ex-post anualizada a tres años** — calculada utilizando 36 rentabilidades mensuales, tanto para el composite como para el benchmark. Obligatoria a cierre de cada periodo anual. Si la firma considera que la desviación estándar no es apropiada (por ejemplo, para capital privado o estrategias ilíquidas), puede presentarse una medida de riesgo alternativa con su justificación.
+7. **Rentabilidades anuales** — rentabilidades del composite y del benchmark para cada año, con un mínimo de cinco años de rentabilidad anual (o desde el inicio del composite si este existe desde hace menos de cinco años), ampliando hasta un mínimo de 10 años a medida que el composite envejece.
+8. **Fecha de creación del composite** — la fecha en que se estableció el composite (que puede diferir de la fecha de inicio del composite, que es la fecha de la primera rentabilidad de un portfolio en el composite).
+9. **Tabla de comisiones** — la tabla de comisiones de asesoramiento vigente aplicable a la estrategia del composite.
+10. **Declaración de cumplimiento** — la declaración de cumplimiento de GIPS específica: «[Nombre de la firma] claims compliance with the Global Investment Performance Standards (GIPS) and has prepared and presented this report in compliance with the GIPS standards. [Nombre de la firma] has not been independently verified.» (Si está verificada, la declaración se modifica en consecuencia.)
+11. **Disponibilidad de la lista de composites** — una declaración de que la lista y descripción completas de los composites de la firma están disponibles a solicitud.

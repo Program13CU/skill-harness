@@ -114,6 +114,36 @@
   ],
   "skills": [
     {
+      "id": "data-quality",
+      "name": {
+        "es": "Calidad de los datos"
+      },
+      "summary": {
+        "es": "Diseña y opera programas de calidad de datos para datos financieros: las seis dimensiones (exactitud, completitud, puntualidad, consistencia, validez y unicidad), la arquitectura de fuente autorizada, el linaje y la procedencia, las reglas de validación a nivel de campo, entre campos, entre registros, entre sistemas y temporal, el perfilado y la monitorización con umbrales de alerta, la gestión de excepciones y la gobernanza, todo ello con ejemplos resueltos de validación de precios, monitorización en una plataforma de gestión patrimonial y preparación de informes regulatorios (BCBS 239, MiFID II, GIPS, SEC, FinCEN)."
+      },
+      "category": "data-tech",
+      "tags": [
+        "calidad de datos",
+        "linaje de datos",
+        "reglas de validación",
+        "gestión de excepciones",
+        "gobernanza de datos",
+        "BCBS 239"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/data-quality",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "plugin-tool-github",
       "name": {
         "es": "Herramientas de GitHub"
@@ -169,6 +199,37 @@
       },
       "files": [
         "SKILL.md"
+      ]
+    },
+    {
+      "id": "statistics-fundamentals",
+      "name": {
+        "es": "Fundamentos de estadística"
+      },
+      "summary": {
+        "es": "Aplica métodos estadísticos a datos financieros: estadística descriptiva, estimación de covarianzas con contracción de Ledoit-Wolf, regresión CAPM y de factores, contraste de normalidad de Jarque-Bera e intervalos de confianza por bootstrap, con ejemplos resueltos y errores frecuentes."
+      },
+      "category": "data-tech",
+      "tags": [
+        "estadística",
+        "covarianza",
+        "regresión CAPM",
+        "contraste de hipótesis",
+        "bootstrap",
+        "Ledoit-Wolf"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/statistics-fundamentals",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/statistics_fundamentals.py"
       ]
     },
     {
@@ -777,6 +838,404 @@
       "files": [
         "SKILL.md",
         "scripts/time_value_of_money.py"
+      ]
+    },
+    {
+      "id": "anti-money-laundering",
+      "name": {
+        "es": "Prevención del blanqueo de capitales"
+      },
+      "summary": {
+        "es": "Guía el diseño de programas de cumplimiento de BSA/AML, la monitorización continua de transacciones y los reportes a FinCEN para casas de bolsa, bancos y asesores de inversión: los cuatro pilares de la Regla 3310 de FINRA, los umbrales y plazos de los CTR y los SAR, el cribado de las listas de la OFAC, las señales de alerta del blanqueo de capitales, la calificación de riesgo del cliente, la conservación de registros y las tendencias sancionadoras de FinCEN. Incluye ejemplos resueltos de estructuración en múltiples cuentas, estratificación mediante movimientos rápidos de fondos y gestión de una coincidencia en la lista SDN durante el alta."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "blanqueo de capitales",
+        "BSA/AML",
+        "OFAC",
+        "SAR",
+        "FinCEN",
+        "cumplimiento normativo"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/anti-money-laundering",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "books-and-records",
+      "name": {
+        "es": "Libros y registros"
+      },
+      "summary": {
+        "es": "Guía el diseño y el mantenimiento de programas de conservación de registros conforme a las Reglas 17a-3, 17a-4 y 204-2 de la SEC y a las reglas de FINRA: calendarios de conservación por tipo de documento, estándar WORM y alternativa de pista de auditoría, archivado de comunicaciones electrónicas (correo, mensajería, WhatsApp, BYOD), captura y supervisión de redes sociales, agente de acceso tercero y ejemplos resueltos de lagunas de archivado, ausencia de registros de recomendaciones y comunicaciones por canales no autorizados."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "libros y registros",
+        "conservación documental",
+        "archivado de comunicaciones",
+        "WORM",
+        "cumplimiento normativo",
+        "FINRA/SEC"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/books-and-records",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/retention-schedule.md"
+      ]
+    },
+    {
+      "id": "conflicts-of-interest",
+      "name": {
+        "es": "Conflictos de interés"
+      },
+      "summary": {
+        "es": "Identifica, revela y mitiga los conflictos de interés en las relaciones de asesoramiento y corretaje conforme a la Obligación de Conflictos de Interés de la Reg BI y al deber fiduciario de lealtad de los asesores de inversión: conflictos derivados de la remuneración (comisiones frente a honorarios, reparto de ingresos, comisiones 12b-1, pagos diferenciales), productos propios, negociación como principal bajo la Sección 206(3), soft dollars y la Sección 28(e), pay-to-play y la Regla 206(4)-5, límites de regalos y atenciones, negociación personal y código de ética, conflictos de asignación y cherry-picking, y actividades empresariales externas, con la jerarquía de mitigación (eliminar, mitigar, revelar), tres ejemplos resueltos numéricamente y los errores más frecuentes."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "conflictos de interés",
+        "Reg BI",
+        "deber fiduciario",
+        "soft dollars",
+        "pay-to-play",
+        "regalos y atenciones"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/conflicts-of-interest",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "examination-readiness",
+      "name": {
+        "es": "Preparación para exámenes regulatorios"
+      },
+      "summary": {
+        "es": "Prepara y gestiona la respuesta a los exámenes regulatorios de la SEC y FINRA a lo largo de todo su ciclo: selección basada en el riesgo, exámenes rutinarios, por causa y de barrido, prioridades anuales de examen, producción de documentación e IDR, deficiencias más frecuentes, respuesta a cartas de deficiencias y remediación, programas de exámenes simulados y la revisión anual de cumplimiento de la Regla 206(4)-7."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "exámenes regulatorios",
+        "SEC",
+        "FINRA",
+        "respuesta a deficiencias",
+        "exámenes simulados",
+        "cumplimiento normativo"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/examination-readiness",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "fiduciary-standards",
+      "name": {
+        "es": "Estándares fiduciarios"
+      },
+      "summary": {
+        "es": "Explica el deber fiduciario del asesor de inversiones y todo su marco regulatorio: la Sección 206 de la IA Act y la Interpretación de 2019 de la SEC (deber de cuidado y deber de lealtad), el estándar de la Sección 404 de ERISA con la regla del experto prudente y la regla del beneficio exclusivo, la regla fiduciaria del DOL y la PTE 2020-02 para recomendaciones de traspaso, los estándares estatales de Massachusetts y Nevada, los estándares de conducta del CFA Institute, la comparación con la Reg BI y las implicaciones prácticas de cumplimiento, con tres ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "deber fiduciario",
+        "ERISA",
+        "PTE 2020-02",
+        "Reg BI",
+        "regla fiduciaria del DOL",
+        "asesor de inversiones"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/fiduciary-standards",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "finskills",
+      "name": {
+        "es": "Generador de informes de idoneidad de la inversión"
+      },
+      "summary": {
+        "es": "Genera informes institucionales de idoneidad de la inversión para el mercado chino que documentan la justificación de la recomendación, la revelación de los factores de riesgo, la evaluación de la idoneidad del cliente, los supuestos y limitaciones clave y el aviso legal conforme al marco de la CSRC/SAC. Incluye los umbrales de inversor cualificado del STAR Market, la Bolsa de Pekín, ChiNext, el margen, los fondos privados y el Stock Connect de Hong Kong, los riesgos propios de las acciones A, un marco de clasificación de riesgos y una plantilla de informe estructurada."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "idoneidad",
+        "informes de cumplimiento",
+        "revelación de riesgos",
+        "acciones A",
+        "CSRC",
+        "documentación de inversión"
+      ],
+      "version": "1.0.0",
+      "author": "Geeksfino",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/finskills",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/output-template.md",
+        "references/report-framework.md"
+      ]
+    },
+    {
+      "id": "gips-compliance",
+      "name": {
+        "es": "Cumplimiento de GIPS"
+      },
+      "summary": {
+        "es": "Detalla los Global Investment Performance Standards (GIPS) del CFA Institute para firmas que declaran su cumplimiento: definición de la firma y aplicabilidad, construcción de composites (inclusión, exclusión, portfolios terminados y cambios), cálculo de la rentabilidad con TWR, Modified Dietz y rentabilidades brutas y netas de comisiones, elementos obligatorios de las presentaciones e informes, verificación a escala de toda la firma y examen de rentabilidad, corrección de errores con umbrales de materialidad, comisiones empaquetadas y programas wrap/SMA, fondos colectivos y directrices de publicidad, con tres ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "GIPS",
+        "composites",
+        "rentabilidad ponderada por tiempo",
+        "verificación",
+        "corrección de errores",
+        "presentación de rentabilidad"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/gips-compliance",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/presentation-elements.md"
+      ]
+    },
+    {
+      "id": "know-your-customer",
+      "name": {
+        "es": "Conocimiento del cliente (KYC)"
+      },
+      "summary": {
+        "es": "Guía la identificación del cliente en el alta, la diligencia debida y el mantenimiento del perfil conforme a la Regla 2090 de FINRA, el CIP y la Regla de CDD de FinCEN: verificación documental y no documental, titularidad real y personas de control, diligencia debida reforzada para PEP y clientes de alto riesgo, calificación inicial de riesgo, disparadores de actualización del KYC y conservación de registros. Incluye ejemplos resueltos de una cuenta de fideicomiso sin identificar a los titulares reales, la falta de actualización del KYC tras la jubilación y el alta de una entidad extranjera de alto riesgo."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "conocimiento del cliente",
+        "KYC",
+        "CIP",
+        "diligencia debida",
+        "titularidad real",
+        "FINRA"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/know-your-customer",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "post-trade-compliance",
+      "name": {
+        "es": "Cumplimiento posterior a la operación"
+      },
+      "summary": {
+        "es": "Diseña la monitorización del cumplimiento posterior a la operación y los sistemas de vigilancia de operaciones: lógica de alertas frente al churning, el front-running, el cherry-picking, el layering, el spoofing, el wash trading y el marking the close, revisión de la mejor ejecución con referencias y detección de valores atípicos, equidad en la asignación a prorrata y análisis de dispersión, monitorización basada en excepciones con priorización y escalado, vigilancia de la negociación personal y disparadores de reporte de SAR, blue sheet y CAT. Incluye ejemplos resueltos sobre la creación de un programa de vigilancia para una casa de bolsa de tamaño medio y la monitorización de la equidad en la asignación para un RIA con carteras modelo."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "vigilancia de operaciones",
+        "cumplimiento posterior a la operación",
+        "mejor ejecución",
+        "equidad en la asignación",
+        "uso de información privilegiada",
+        "gestión de casos"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/post-trade-compliance",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "pre-trade-compliance",
+      "name": {
+        "es": "Cumplimiento previo a la negociación"
+      },
+      "summary": {
+        "es": "Guía el diseño y la implementación de sistemas automatizados de cumplimiento previo a la negociación que validan las órdenes antes de su ejecución: motor de reglas secuencial, paralelo o híbrido, bloqueos duros y blandos, listas de valores restringidos y de vigilancia con propagación por emisor, límites de concentración y de posición, reglas regulatorias (wash sale, free-riding, patrón de day trader, Regulación SHO, ERISA) y restricciones específicas del cliente, además del flujo de overrides con autorización, documentación y auditoría, la configuración y el backtesting de reglas y su control de versiones."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "cumplimiento previo a la negociación",
+        "listas de restricción",
+        "límites de concentración",
+        "bloqueos duros y blandos",
+        "wash sale",
+        "overrides de cumplimiento"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/pre-trade-compliance",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "privacy-data-security",
+      "name": {
+        "es": "Privacidad y seguridad de los datos"
+      },
+      "summary": {
+        "es": "Guía el diseño y la operación de programas de privacidad y seguridad de datos para firmas registradas ante la SEC conforme a la Reg S-P, la Reg S-ID y las expectativas de ciberseguridad de la SEC: avisos de privacidad y oposición, Regla de Salvaguardas, Programa de Prevención del Robo de Identidad, respuesta a incidentes y notificación de brechas en 30 días, gestión de proveedores y riesgo de nube, gobernanza y clasificación de datos, DLP, cifrado y leyes estatales de privacidad (CCPA/CPRA, 23 NYCRR 500, 201 CMR 17.00), con tres ejemplos resueltos y errores frecuentes."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "privacidad de datos",
+        "seguridad de la información",
+        "ciberseguridad",
+        "notificación de brechas",
+        "Regla de Salvaguardas",
+        "cumplimiento normativo"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/privacy-data-security",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "private-placements",
+      "name": {
+        "es": "Colocaciones privadas y ofertas exentas"
+      },
+      "summary": {
+        "es": "Guía el cumplimiento de las colocaciones privadas y las ofertas exentas conforme a la Regulación D, las exclusiones de fondos de la Investment Company Act y las reglas de FINRA: la distinción entre 506(b) y 506(c), la definición de inversor acreditado y de comprador cualificado, la mecánica del Formulario D, la inhabilitación por mala conducta, la integración, las restricciones de reventa de la Regla 144 y las obligaciones de las Reglas 5123 y 5122, con la capa de la Reg BI y del deber fiduciario al recomendar alternativos ilíquidos. Incluye ejemplos resueltos de una venta a una clienta no acreditada, de contaminación por solicitud general en una captación del 506(b) y de una carencia de comprador cualificado en un fondo del 3(c)(7)."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "colocaciones privadas",
+        "Regulación D",
+        "inversor acreditado",
+        "solicitud general",
+        "Formulario D",
+        "ofertas exentas"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/private-placements",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "regulatory-reporting",
+      "name": {
+        "es": "Reporte regulatorio"
+      },
+      "summary": {
+        "es": "Explica la mecánica de presentación de informes regulatorios y sus plazos para asesores de inversión, casas de bolsa y grandes operadores: enmiendas al formulario ADV por IARD, umbrales y reporte corriente del formulario PF, presentaciones 13F y 13H, informes FOCUS de capital neto, solicitudes de blue sheet, reporte a CAT con sincronización de relojes y datos CAIS, así como los reportes de posiciones cortas, TRACE y Regla 4530 de FINRA. Incluye un calendario consolidado de presentaciones y ejemplos resueltos sobre la activación del formulario PF, una deficiencia de capital neto y errores sistemáticos en el reporte a CAT."
+      },
+      "category": "compliance-legal",
+      "tags": [
+        "reporte regulatorio",
+        "SEC",
+        "FINRA",
+        "formulario ADV",
+        "CAT",
+        "cumplimiento normativo"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/regulatory-reporting",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/filing-calendar.md"
       ]
     },
     {
