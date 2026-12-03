@@ -2120,6 +2120,129 @@
       ]
     },
     {
+      "id": "account-maintenance",
+      "name": {
+        "es": "Mantenimiento de cuentas"
+      },
+      "summary": {
+        "es": "Tramita el mantenimiento de cuentas a lo largo de todo su ciclo de vida: cambios de dirección y contacto con verificación de identidad y señales de alerta de explotación financiera de personas mayores, designaciones de beneficiarios y su revisión tras acontecimientos vitales (matrimonio, divorcio, nacimiento, fallecimiento) conforme a la Ley SECURE, nuevo registro y cambio de titularidad a fideicomisos o entidades, gestión de la base de coste y de los lotes fiscales, restricciones y bloqueos (fallecimiento, divorcio, legales, de cumplimiento, Reg T, OFAC, embargos), instrucciones permanentes, tramitación de acontecimientos vitales (patrimonios, QDRO, poderes notariales, tutelas) y cierre de cuentas con reversión de bienes abandonados al Estado. Incluye ejemplos resueltos, errores frecuentes y referencias cruzadas."
+      },
+      "category": "product-business",
+      "tags": [
+        "mantenimiento de cuentas",
+        "beneficiarios",
+        "nuevo registro",
+        "base de coste",
+        "bloqueos de cuenta",
+        "cierre de cuentas"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/account-maintenance",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "account-opening-compliance",
+      "name": {
+        "es": "Cumplimiento en la apertura de cuentas"
+      },
+      "summary": {
+        "es": "Incorpora los controles de cumplimiento en la apertura de cuentas y verifica la preparación regulatoria: verificación de identidad del CIP/KYC, cribado de la OFAC y de sanciones, certificación de titularidad real, requisitos fiscales FATCA/CRS, evaluación de idoneidad, niveles de revisión en función del riesgo, protecciones del inversor sénior y automatización con pista de auditoría. Incluye los disparadores de monitorización continua que se fijan en la apertura, los errores frecuentes y las referencias cruzadas con el resto del ecosistema de cumplimiento."
+      },
+      "category": "product-business",
+      "tags": [
+        "apertura de cuentas",
+        "verificación de identidad CIP",
+        "cribado de la OFAC",
+        "titularidad real",
+        "inversor sénior",
+        "automatización del cumplimiento"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/account-opening-compliance",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "account-opening-workflow",
+      "name": {
+        "es": "Flujo de trabajo de apertura de cuentas"
+      },
+      "summary": {
+        "es": "Diseña y opera la apertura de cuentas de back office, desde la recepción de la solicitud hasta el envío al custodio y la activación: matriz de tipos de registro (individuales, conjuntas, fideicomisos, entidades, IRA, patrimonio y custodia de menores), matriz de requisitos documentales, tramitación por etapas con validación de datos y revisión de supervisión, gestión de rechazos NIGO con su prevención y reporte, bloqueos regulatorios y puertas de aprobación, automatización y STP, operaciones multicustodio y actividades posteriores a la apertura. Incluye tres ejemplos resueltos, los errores frecuentes y las referencias cruzadas con las skills del resto de la biblioteca."
+      },
+      "category": "product-business",
+      "tags": [
+        "apertura de cuentas",
+        "custodios",
+        "rechazos NIGO",
+        "requisitos documentales",
+        "STP",
+        "operaciones multicustodio"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/account-opening-workflow",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "account-transfers",
+      "name": {
+        "es": "Transferencias de cuentas"
+      },
+      "summary": {
+        "es": "Procesa y gestiona transferencias de cuentas entre entidades financieras y dentro de una misma firma: transferencias ACAT totales y parciales, transferencias no ACAT (Fund/SERV, entrega libre de DTC y certificados físicos), asientos internos de diario, traspasos de jubilación y conversiones a Roth, transmisión de la base de coste y transferencias por causa de fallecimiento con ajuste al alza de la base, además del seguimiento, la conciliación de residuales y los requisitos de la Regla 11870 de FINRA y de la Sección 6045A del IRC. Incluye códigos de rechazo ACAT, errores frecuentes, tres ejemplos resueltos y las referencias cruzadas con el resto de la biblioteca."
+      },
+      "category": "product-business",
+      "tags": [
+        "transferencias ACAT",
+        "traspasos de jubilación",
+        "base de coste",
+        "transferencias parciales",
+        "sucesiones",
+        "conciliación"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/account-transfers",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
       "id": "advisor-dashboards",
       "name": {
         "es": "Paneles de control del asesor"
@@ -2239,6 +2362,37 @@
       },
       "files": [
         "SKILL.md"
+      ]
+    },
+    {
+      "id": "corporate-actions",
+      "name": {
+        "es": "Acciones societarias"
+      },
+      "summary": {
+        "es": "Tramita las acciones societarias desde el anuncio hasta la liquidación: dividendos, splits y contrasplits, fusiones, escisiones, ofertas públicas de adquisición y ofertas de derechos. Cubre la mecánica de la fecha de registro y la fecha ex bajo liquidación T+1, la recogida y el envío de elecciones a DTC o al custodio, el prorrateo y las acciones fraccionarias, los ajustes de base de coste y de lotes fiscales, la conciliación de derechos y los controles frente a eventos omitidos o mal tramitados."
+      },
+      "category": "product-business",
+      "tags": [
+        "acciones societarias",
+        "dividendos",
+        "splits y fusiones",
+        "ofertas públicas de adquisición",
+        "base de coste",
+        "fecha ex y fecha de registro"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/corporate-actions",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
       ]
     },
     {
@@ -2386,6 +2540,183 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/financial-planning-workflow",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "next-best-action",
+      "name": {
+        "es": "Siguiente mejor acción"
+      },
+      "summary": {
+        "es": "Diseña e implanta motores de siguiente mejor acción (next-best-action) que detectan eventos de cartera, de vida, de mercado y de cumplimiento normativo, los convierten en acciones recomendadas, las priorizan y enrutan al miembro del equipo adecuado y miden su aceptación y su impacto. Cubre las cinco categorías de disparadores, la biblioteca y las plantillas de acciones, la fórmula de puntuación compuesta, la gestión de la cola para evitar la fatiga de acciones, los canales de entrega y el diseño de avisos, el contexto y la personalización del cliente, la integración con el CRM y los flujos de ejecución, las acciones de cumplimiento no descartables con su pista de auditoría, y la medición y mejora continua. Incluye tres ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "product-business",
+      "tags": [
+        "recomendaciones proactivas",
+        "disparadores basados en eventos",
+        "priorización de acciones",
+        "productividad del asesor",
+        "cola de acciones",
+        "cumplimiento normativo"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/next-best-action",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "order-management-advisor",
+      "name": {
+        "es": "Gestión de órdenes — Asesor"
+      },
+      "summary": {
+        "es": "Guía el ciclo de vida completo de las operaciones en un despacho de asesoramiento, desde la entrada de la orden hasta la liquidación: negociación por bloques y asignación equitativa, cumplimiento previo a la negociación con bloqueos duros y blandos, encaminamiento a custodios mediante FIX o API, negociación basada en modelos a gran escala, gestión del efectivo, corrección de errores con cuenta de errores y pista de auditoría conforme a las Reglas 17a-3/17a-4 y 204-2 de la SEC. Incluye tres ejemplos resueltos de extremo a extremo y una lista de errores frecuentes."
+      },
+      "category": "product-business",
+      "tags": [
+        "gestión de órdenes",
+        "negociación por bloques",
+        "asignación de operaciones",
+        "cumplimiento previo a la negociación",
+        "custodios",
+        "pista de auditoría"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/order-management-advisor",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "portfolio-management-systems",
+      "name": {
+        "es": "Sistemas de gestión de carteras"
+      },
+      "summary": {
+        "es": "Selecciona, configura y opera sistemas de gestión de carteras (PMS) para firmas de asesoramiento: arquitectura e IBOR/OBOR, carteras modelo y su gobernanza, gestión UMA y por sleeves con reglas de cascada de efectivo, monitorización de la desviación y rebalanceo con criterio fiscal, agregación de activos en custodia externa, contabilidad de cartera y conciliación con el custodio, integración con OMS y flujos de datos de custodios, motor de cálculo de rentabilidad, facturación y comisiones. Incluye ejemplos resueltos de una migración de PMS en un RIA, una implementación de UMA para clientes de patrimonio alto y la investigación de un descuadre de conciliación, además de diez errores frecuentes."
+      },
+      "category": "product-business",
+      "tags": [
+        "sistemas de gestión de carteras",
+        "PMS",
+        "carteras modelo",
+        "UMA y sleeves",
+        "rebalanceo",
+        "conciliación con custodios"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/portfolio-management-systems",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "proposal-generation",
+      "name": {
+        "es": "Generación de propuestas de inversión"
+      },
+      "summary": {
+        "es": "Cubre el flujo completo de una propuesta de inversión: perfilado de riesgo y asignación a la cartera modelo, ilustración de comisiones con tramos y gastos de fondos, análisis de la cartera actual frente a la propuesta, proyecciones Monte Carlo y de escenarios, revelaciones de la Regla de Marketing de la SEC y revisión de cumplimiento e idoneidad. Incluye además la tecnología de plataformas, la gestión de plantillas y la firma electrónica del contrato de asesoramiento."
+      },
+      "category": "product-business",
+      "tags": [
+        "propuestas de inversión",
+        "perfilado de riesgo",
+        "carteras modelo",
+        "ilustración de comisiones",
+        "Regla de Marketing de la SEC",
+        "análisis de la cartera actual"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/proposal-generation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "reconciliation",
+      "name": {
+        "es": "Conciliación"
+      },
+      "summary": {
+        "es": "Diseña y opera procesos de conciliación diarios entre los registros internos de la firma (IBOR), los custodios y las firmas de compensación: conciliación de posiciones, efectivo, operaciones, valor de mercado, rentas devengadas y base de coste, umbrales de tolerancia, categorización y gravedad de los descuadres, flujos de investigación con antigüedad y escalado, resolución automática y procesamiento basado en excepciones. Cubre la conciliación a tres bandas, la conciliación multicustodio y de activos mantenidos fuera, la conciliación de acciones societarias y los requisitos regulatorios y fiduciarios (Regla 204-2 de la SEC, ERISA, informes al cliente y SOC 1/SOC 2)."
+      },
+      "category": "product-business",
+      "tags": [
+        "conciliación de carteras",
+        "descuadres",
+        "custodios",
+        "conciliación a tres bandas",
+        "base de coste",
+        "SOC 2"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/reconciliation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "b4a-expert",
+      "name": {
+        "es": "B4A Expert"
+      },
+      "summary": {
+        "es": "Experto en desarrollo de aplicaciones Android nativas con Basic4Android (B4A). Cubre desde la creación de apps básicas hasta arquitecturas complejas con B4XPages, SQLite, HTTP asíncrono, Firebase, diseño moderno (B4XDaisyUIKit, B4XYogaLayout, CSS-like), creación de librerías (.b4xlib y .jar/.xml), y uso del servidor MC"
+      },
+      "category": "other",
+      "tags": [],
+      "version": "1.0.0",
+      "author": "",
+      "license": "",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/b4a-expert",
         "ref": "main"
       },
       "files": [
