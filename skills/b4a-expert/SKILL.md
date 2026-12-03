@@ -1,6 +1,6 @@
 ---
 name: b4a-expert
-description: "Experto en desarrollo de apps Android nativas con B4A (Basic4Android) y el ecosistema B4X. Cubre la instalación y configuración del entorno (OpenJDK 19, Android SDK y recursos, B4A-Bridge), la anatomía de un proyecto B4A (.b4a, módulos Main/Starter/Class, layouts .bal, carpeta Files, Manifest Editor), la arquitectura moderna con B4XPages, la asincronía con Wait For, el acceso a red con OkHttpUtils2/HttpJob y JSONParser, la persistencia con SQLite y KeyValueStore, Firebase (Auth, Firestore, FCM) y servicios en segundo plano, el diseño de interfaces modernas con enfoque CSS sin WebView (B4XYogaLayout/Flexbox, B4XDaisyUIKit inspirado en DaisyUI y Tailwind, iconos y componentes Material 3), la creación y el consumo de librerías (.b4xlib y .jar/.xml) y Custom Views con #DesignerProperty y #Event, los flujos asistidos por IA con el servidor MCP-B4A, y la firma y publicación de APK/AAB en Google Play. Actívala cuando el usuario pida crear, ampliar, depurar, rediseñar, empaquetar o publicar una app Android con B4A, migrar Activities a B4XPages, conectar APIs REST, usar SQLite o Firebase, crear librerías/Custom Views, o automatizar B4A con MCP."
+description: "Experto en desarrollo de apps Android nativas con B4A (Basic4Android) y el ecosistema B4X. Cubre la instalación y configuración del entorno (OpenJDK 19, Android SDK y recursos, B4A-Bridge), la anatomía de un proyecto B4A (.b4a, módulos Main/Starter/Class, layouts .bal, carpeta Files, Manifest Editor), la arquitectura moderna con B4XPages, la asincronía con Wait For, el acceso a red con OkHttpUtils2/HttpJob y JSONParser, la persistencia con SQLite y KeyValueStore, Firebase (Auth, Firestore, FCM) y servicios en segundo plano, la detección de SMS entrantes con receivers estáticos y permisos en tiempo de ejecución, la supervivencia al reinicio del dispositivo (BOOT_COMPLETED, servicios en primer plano con tipo declarado y optimización de batería), el diseño de interfaces modernas con enfoque CSS sin WebView (B4XYogaLayout/Flexbox, B4XDaisyUIKit inspirado en DaisyUI y Tailwind, iconos y componentes Material 3), la creación y el consumo de librerías (.b4xlib y .jar/.xml) y Custom Views con #DesignerProperty y #Event, los flujos asistidos por IA con el servidor MCP-B4A, y la firma y publicación de APK/AAB en Google Play. Actívala cuando el usuario pida crear, ampliar, depurar, rediseñar, empaquetar o publicar una app Android con B4A, migrar Activities a B4XPages, conectar APIs REST, usar SQLite o Firebase, crear librerías/Custom Views, interceptar SMS entrantes, hacer que la app arranque tras un reinicio, o automatizar B4A con MCP."
 ---
 
 # Experto en B4A (Basic4Android)
@@ -23,6 +23,8 @@ Actívala cuando el usuario:
 - Pida **crear o consumir una librería**: `.b4xlib`, `.jar` + `.xml`, wrappers Java, **Custom Views**.
 - Mencione **MCP-B4A** o quiera **automatizar** compilación, despliegue y verificación visual con un agente de IA.
 - Tenga que **migrar** un proyecto de Activities sueltas a **B4XPages** o poner orden arquitectónico.
+- Necesite **reaccionar a SMS entrantes** o **arrancar tras un reinicio** del dispositivo.
+- Luche con **trabajo en segundo plano**: servicios que mueren, Doze, permisos en tiempo de ejecución.
 - Vaya a **publicar**: firma, App Bundle, permisos del Manifest, requisitos de Google Play.
 
 No la uses para desarrollo Android con Kotlin/Java nativo ni para apps híbridas basadas solo en WebView: aquí el objetivo es UI nativa con B4X.
@@ -301,7 +303,141 @@ b4a_set_config(key="additionalLibrariesPath", value="C:\\B4A\\SharedLibs")
 - **`Canvas.DrawText` interpreta el tamaño de fuente en `dp`, no en píxeles**, así que mezclar contenedores en píxeles fijos con fuentes que escalan por DPI desborda texto en pantallas de baja densidad. Regla: **toda dimensión de UI proporcional a `100%x` / `100%y`**, nunca `Dim btnW As Int = 200`【20†DrawText】.
 - `b4a_build` solo acepta rutas a `.b4a` existentes, todas las escrituras dejan `.bak`, y las contraseñas de firma nunca se exponen【20†security】. El transporte es **stdio**: no abre puertos de red【20†dev】.
 
-### 2.11 Publicación
+### 2.11 Detección de SMS entrantes
+
+Para escuchar SMS se usa un **receptor estático** declarado en el manifiesto, no un servicio ni un receptor dinámico. El tutorial de referencia de Erel abre con la advertencia "Old tutorial. Don't use services. Use receivers."【34†intro】
+
+La diferencia importa【34†static vs dynamic】:
+
+- Los **receptores dinámicos** —la librería `BroadcastReceiver` y los objetos `PhoneEvents` y `SmsInterceptor` de la librería `Phone`— escuchan **solo mientras el proceso está vivo**: si Android mata la app, dejan de recibir.
+- Los **receptores estáticos** "siempre funcionan": si el proceso no está corriendo, el sistema **lo crea** para entregar el intent.
+
+Desde **B4A 12.2** el IDE tiene un tipo de módulo propio, **Receiver** (el *static Broadcast Receiver* de Java), con este esqueleto【35†código por defecto】:
+
+```b4x
+Sub Process_Globals
+
+End Sub
+
+'Called when an intent is received.
+'Do not assume that anything else, including the starter service, has run before this method.
+Private Sub Receiver_Receive (FirstTime As Boolean, StartingIntent As Intent)
+
+End Sub
+```
+
+**Manifiesto**: permiso + filtro de intención【34†manifiesto】:
+
+```b4x
+AddPermission(android.permission.RECEIVE_SMS)
+AddReceiverText(SmsReceiver,
+<intent-filter>
+    <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+</intent-filter>)
+```
+
+Donde `SmsReceiver` es el nombre del módulo Receiver. Con eso, el componente se inicia **cada vez que llega un SMS, esté o no la app en ejecución**【34†manifiesto】.
+
+**Permiso en tiempo de ejecución** (Android 6 / API 23+). `RECEIVE_SMS` es un permiso *peligroso*: se concede en ejecución y solo se puede pedir si está declarado en el manifiesto【37†reglas】. El patrón `rp.CheckAndRequest(rp.PERMISSION_RECEIVE_SMS)` es exactamente el que usa el ejemplo oficial de verificación por SMS【41†código】:
+
+```b4x
+Private Sub PedirPermisoSms
+    rp.CheckAndRequest(rp.PERMISSION_RECEIVE_SMS)
+    ' En B4XPages: B4XPage_PermissionResult ; en un proyecto clásico: Activity_PermissionResult
+    Wait For B4XPage_PermissionResult (Permission As String, Result As Boolean)
+    If Result Then
+        Log("permiso de SMS concedido")
+    End If
+End Sub
+```
+
+Notas de la documentación oficial: `CheckAndRequest` **solo se puede llamar desde una Activity**; `Check` consulta desde cualquier módulo, pero lo recomendable es llamar siempre a `CheckAndRequest`. Los permisos peligrosos aparecen con `*` en el botón **List Permissions** de la pestaña Logs, y **pedir un permiso que no está en el manifiesto no funciona**【37†CheckAndRequest】.
+
+**Decodificar los mensajes**: el intent trae los PDU y se leen con `Reflector`【34†ParseSmsIntent】:
+
+```b4x
+Public Sub ParseSmsIntent (in As Intent) As List
+    Dim res As List
+    res.Initialize
+    If in.HasExtra("pdus") = False Then Return res
+    Dim pdus() As Object = in.GetExtra("pdus")
+    Dim r As Reflector
+    For i = 0 To pdus.Length - 1
+        r.Target = r.RunStaticMethod("android.telephony.SmsMessage", "createFromPdu", _
+            Array As Object(pdus(i)), Array As String("[B"))
+        res.Add(CreateMap("address": r.RunMethod("getOriginatingAddress"), _
+                          "body": r.RunMethod("getMessageBody")))
+    Next
+    Return res
+End Sub
+```
+
+Reglas prácticas:
+
+- **No asumas que el Starter service ya corrió**: el receiver puede ser lo primero que arranca, también tras un reinicio【35†notes】. Inicializa dentro del receiver lo mínimo (por ejemplo la base de datos) o comprueba si ya está listo.
+- Un SMS largo llega como **varios PDU en el mismo intent**: agrupa por remitente y ordena antes de mostrarlo.
+- **No hagas trabajo largo dentro del receiver**: los receptores se ejecutan "un rato corto" y no tienen equivalente a un servicio en primer plano【35†Q&A】; delega en el flujo de §2.12.
+- **Google Play trata los permisos de SMS como sensibles**: una app que declara `RECEIVE_SMS` debe justificar el uso y encajar en una categoría admitida (gestor de SMS por defecto u otras); la ficha pasa por revisión adicional y puede ser rechazada. La política cambia: revísala en Play Console → *Política* → *Contenido de la app* antes de cada release. Si solo necesitas avisar al usuario, `FCM`/push evita el permiso por completo.
+
+### 2.12 Supervivencia a reinicios y trabajo en segundo plano
+
+**Regla de oro**: para "hacer algo cuando el teléfono arranca" se usa un **Receiver** con `BOOT_COMPLETED`; los servicios solo sirven para **continuar** un trabajo mientras la app pasa a segundo plano (música, navegación)【35†intro】.
+
+Manifiesto para arrancar al reiniciar【35†manifiesto】:
+
+```b4x
+AddPermission(android.permission.RECEIVE_BOOT_COMPLETED)
+AddReceiverText(BootReceiver,
+<intent-filter>
+<action android:name="android.intent.action.BOOT_COMPLETED"/>
+</intent-filter>)
+```
+
+**Por qué no un servicio**: arrancar un servicio desde segundo plano hace **crashear la app en Android 12+** con `ForegroundServiceStartNotAllowedException` ("startForegroundService() not allowed...")【35†Q&A】.
+
+**El atributo clásico `#StartAtBoot`**: los módulos Service llevan un bloque de atributos donde `#StartAtBoot: False` es el valor por defecto【19†Starter.bas】; ponerlo a `True` hace que el servicio arranque con el dispositivo. En Android moderno no basta por sí solo y puede chocar con las restricciones anteriores, así que si el arranque en pantalla apagada provoca el crash por falta de tipo de servicio en primer plano, la corrección documentada es declarar el tipo y atender `Service_Timeout`【40†snippet】:
+
+```b4x
+'Manifest Editor
+SetServiceAttribute(Starter, android:foregroundServiceType, shortService)
+
+'En el módulo Starter
+Private Sub Service_Timeout(Params As Map)
+    Service.StopForeground(51042) 'id de la notificación automática de primer plano
+End Sub
+```
+
+**Servicios en primer plano** cuando de verdad necesitas seguir trabajando: desde **Android 14 (API 34)** todo servicio en primer plano debe declarar un **tipo** en el manifiesto【36†tipos】:
+
+```b4x
+AddPermission(android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK)
+SetServiceAttribute(MyMusicService, android:foregroundServiceType, "mediaPlayback")
+```
+
+- Estos permisos **no son peligrosos**: no se piden en ejecución【36†permisos】.
+- El tipo **`shortService`** concede unos **3 minutos** de trabajo en segundo plano; al agotarse llega `Service_Timeout` y, si no llamas a `Service.StopForeground`, **la app crashea**【36†short service】.
+- El tipo **`specialUse`** es flexible pero **necesita aprobación del revisor de Google Play**【36†special use】.
+- La idoneidad del tipo puede revisarla el equipo de Play (irrelevante si distribuyes fuera de Play)【36†tipos】.
+
+**Tareas programadas**: `StartReceiverAt` es **inexacto** a propósito para que el sistema pueda optimizar. Para una hora exacta hacen falta permiso y comprobación en ejecución【39†pasos】:
+
+```b4x
+AddPermission(android.permission.SCHEDULE_EXACT_ALARM)
+' ...
+StartServiceAtExact(ScheduledReceiver, DateTime.Now + 10 * DateTime.TicksPerSecond, True)
+```
+
+El método se llama `StartServiceAtExact` aunque reciba un **receiver**; antes hay que comprobar `canScheduleExactAlarms` y, si es `False`, abrir `android.settings.REQUEST_SCHEDULE_EXACT_ALARM`【39†código】. `CancelScheduledService` también cancela lo programado con `StartReceiverAt`【35†notes】.
+
+**Batería y Doze**: si la app debe sobrevivir con la pantalla apagada, el sistema puede aplazarla. Se puede pedir la exclusión de optimizaciones (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` + `isIgnoringBatteryOptimizations`), pero Erel advierte que **es probable que Google Play no acepte la app con esa petición**: sirve sobre todo para distribución propia o empresarial【38†intro】:
+
+```b4x
+AddPermission(android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+' ... Intent("android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", "package:" & Application.PackageName)
+```
+
+**Nota de campo** (no cubierta por la documentación oficial): además de Doze, varios fabricantes (Xiaomi/MIUI, Huawei/EMUI, Samsung, Oppo/Vivo) aplican gestores de "autostart" propios que matan la app aunque esté en la lista blanca de Android. No hay API estándar: hay que guiar al usuario a activar el arranque automático en los ajustes del fabricante y probarlo en un dispositivo real por cada marca objetivo.
+### 2.13 Publicación
 
 **Firma.** La clave se configura en `Tools > Private Sign Key`, o por código con `#SignKeyFile`, `#SignKeyPassword` y `#SignKeyAlgorithm`【27†firma】. Bloque típico para el App Bundle, tomado del tutorial oficial de AAB (la clave debe ser **RSA**, requisito de Google Play para apps nuevas)【28†pasos】:
 
@@ -325,6 +461,7 @@ keytool -genkey -v -keystore my-release-key.jks -keyalg RSA -keysize 2048 -valid
 
 - **Nivel de API objetivo**: desde el **31-08-2025** las actualizaciones deben apuntar a **API 35** (Android 15) o superior; antes de esa fecha bastaba API 34【30†requisito】. B4A v13.7 ya soporta `targetSdkVersion=36`【31†v13.7】.
 - **Alineación a páginas de 16 KB**: Play avisa de librerías nativas no alineadas. El diagnóstico se hace en Play Console → *Test and release* → *View bundle* → *Memory page size* → *Show details*, que lista los `.so` culpables (por ejemplo `libsqlcipher.so`)【29†procedimiento】.
+- **Verificación de desarrollador (2026)**: para las apps nuevas hay que crear el archivo `adi-registration.properties` en la carpeta Assets (`B4A/Files`) con el identificador único que entrega Google, o el APK de revisión no se puede generar【42†cambio principal】.
 - **Permisos**: añadir solo los necesarios en el Manifest Editor; `INTERNET` para red y `usesCleartextTraffic` solo si de verdad hay endpoints HTTP en claro【32†Manifest Editor】.
 
 ---
@@ -561,6 +698,61 @@ B4A.DependsOn=XUI, OkHttpUtils2, JSON
 
 ---
 
+### 3.10 Receptor de SMS entrante
+
+```b4x
+' ===== Módulo Receiver: SmsReceiver =====
+Sub Process_Globals
+
+End Sub
+
+Private Sub Receiver_Receive (FirstTime As Boolean, StartingIntent As Intent)
+    If StartingIntent.Action <> "android.provider.Telephony.SMS_RECEIVED" Then Return
+    Dim msgs As List = ParseSmsIntent(StartingIntent)
+    If msgs.Size = 0 Then Return
+    ' El receiver puede ser lo primero en arrancar: abre aquí lo que necesites
+    For Each m As Map In msgs
+        Log("SMS de " & m.Get("address") & ": " & m.Get("body"))
+    Next
+End Sub
+
+Private Sub ParseSmsIntent (in As Intent) As List
+    Dim res As List
+    res.Initialize
+    If in.HasExtra("pdus") = False Then Return res
+    Dim pdus() As Object = in.GetExtra("pdus")
+    Dim r As Reflector
+    For i = 0 To pdus.Length - 1
+        r.Target = r.RunStaticMethod("android.telephony.SmsMessage", "createFromPdu", _
+            Array As Object(pdus(i)), Array As String("[B"))
+        res.Add(CreateMap("address": r.RunMethod("getOriginatingAddress"), _
+                          "body": r.RunMethod("getMessageBody")))
+    Next
+    Return res
+End Sub
+```
+
+### 3.11 Receptor de arranque (BOOT_COMPLETED)
+
+```b4x
+' ===== Módulo Receiver: BootReceiver =====
+Sub Process_Globals
+
+End Sub
+
+Private Sub Receiver_Receive (FirstTime As Boolean, StartingIntent As Intent)
+    If StartingIntent.Action <> "android.intent.action.BOOT_COMPLETED" Then Return
+
+    ' Autosuficiente: no dependas del Starter service ni de una Activity
+    Dim xui As XUI
+    Dim kvs As KeyValueStore
+    kvs.Initialize(xui.DefaultFolder, "config.dat")
+    kvs.Put("ultimo_arranque", DateTime.Now)
+
+    ' Si además quieres una comprobación periódica, programa el propio receiver:
+    ' StartReceiverAt(BootReceiver, DateTime.Now + 60 * DateTime.TicksPerSecond, False)
+End Sub
+```
 ## 4. Buenas prácticas y errores comunes
 
 | Haz esto | Evita esto | Por qué |
@@ -580,6 +772,11 @@ B4A.DependsOn=XUI, OkHttpUtils2, JSON
 | Fijar `targetSdkVersion` actualizado (API 35+; B4A 13.7 permite 36)【30†requisito】【31†v13.7】 | Publicar con un nivel de API viejo | Play rechaza las actualizaciones desde el 31-08-2025【30†requisito】 |
 | Firmar con keystore **RSA** y guardar copia de seguridad de la clave【27†intro】【28†pasos】 | Perder la clave o usar algoritmos antiguos | Sin la clave no se puede actualizar la app; Play exige RSA en apps nuevas【28†pasos】 |
 | Revisar la alineación a 16 KB antes de subir【29†procedimiento】 | Ignorar los avisos de Play Console | Librerías `.so` sin alinear bloquean la publicación【29†procedimiento】 |
+| Escuchar SMS con un módulo **Receiver** estático【34†manifiesto】 | Usar `PhoneEvents`/`SmsInterceptor` para algo que debe servir en segundo plano | Los receptores dinámicos dejan de escuchar cuando el proceso muere【34†static vs dynamic】 |
+| Pedir `RECEIVE_SMS` en ejecución con `rp.CheckAndRequest`【37†CheckAndRequest】 | Suponer que el permiso se concede al instalar | Android 6+ concede los permisos peligrosos en tiempo de ejecución【37†intro】 |
+| Inicializar dentro del receiver lo que necesites【35†notes】 | Asumir que el Starter ya corrió | El receiver puede ser lo primero que arranca【35†notes】 |
+| Declarar `foregroundServiceType` y atender `Service_Timeout`【36†tipos】【40†snippet】 | Arrancar servicios "a la antigua" desde segundo plano | `ForegroundServiceStartNotAllowedException` en Android 12+【35†Q&A】 |
+| Arrancar tras reinicio con `BOOT_COMPLETED` en un Receiver【35†manifiesto】 | Confiar solo en `#StartAtBoot` del servicio | El arranque de servicios desde background está restringido【19†Starter.bas】【35†Q&A】 |
 
 ---
 
@@ -665,3 +862,12 @@ Cada número corresponde a una fuente consultada durante la elaboración de esta
 31. **B4A Change Log / notas de versión** (v13.7: `targetSdkVersion=36` y EdgeToEdge; snippet de retorno a edge-to-edge en 13.4) — <https://github.com/AnywhereSoftware/B4X_Forum_Resources/tree/main/B4A/Tutorials/B4A%20Change%20Log%20(versions%20history)> · <https://www.b4x.com/android/forum/threads/171756/>
 32. **Manifest Editor** (API y reglas de escape) — <https://www.b4x.com/android/forum/threads/13818/>
 33. **Notas de la versión B4A v14.2 / v14.20** — <https://www.b4x.com/android/forum/threads/172285/>
+34. **Intent Filters – Intercepting SMS messages in the background** (Erel; receptores estáticos y decodificación de PDU) — <https://www.b4x.com/android/forum/threads/20103/>
+35. **Receivers and Services in 2023+** (Erel; módulo Receiver, `BOOT_COMPLETED` y límites de Android 12+) — <https://www.b4x.com/android/forum/threads/145370/>
+36. **Android 14 / targetSdkVersion 34 and Services** (Erel; tipos de servicio en primer plano, `shortService`, `specialUse`) — <https://www.b4x.com/android/forum/threads/162140/>
+37. **Runtime Permissions (Android 6.0+ Permissions)** (Erel) — <https://www.b4x.com/android/forum/threads/67689/>
+38. **Request ignore battery optimizations** (Erel; Doze y el riesgo con Google Play) — <https://www.b4x.com/android/forum/threads/167008/>
+39. **Start receiver at exact time** (Erel; `StartServiceAtExact` y `SCHEDULE_EXACT_ALARM`) — <https://www.b4x.com/android/forum/threads/148185/>
+40. **Starter service and the missing foreground service type crash** (Erel) — <https://www.b4x.com/android/forum/threads/167999/>
+41. **Self SMS Verification** (Hamied Abou Hulaikah; uso real de `rp.CheckAndRequest(rp.PERMISSION_RECEIVE_SMS)`) — <https://www.b4x.com/android/forum/threads/129350/>
+42. **Requirements for New Apps on the Play Store** (asales, 2026; verificación de desarrollador y `adi-registration.properties`) — <https://www.b4x.com/android/forum/threads/170837/>
