@@ -102,6 +102,7 @@ const categoryOrder = [
   'risk-management',
   'invest-trading',
   'product-business',
+  'desarrollo-movil',
   'other',
 ];
 catalog.skills.sort((a, b) => {

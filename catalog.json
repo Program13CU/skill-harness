@@ -103,6 +103,15 @@
       }
     },
     {
+      "id": "desarrollo-movil",
+      "title": {
+        "es": "Desarrollo móvil"
+      },
+      "description": {
+        "es": "Apps Android nativas con B4A/B4X: entorno, arquitectura, interfaz, datos, librerías y publicación."
+      }
+    },
+    {
       "id": "other",
       "title": {
         "es": "Otros"
@@ -2698,6 +2707,155 @@
       "files": [
         "SKILL.md",
         "references/examples.md"
+      ]
+    },
+    {
+      "id": "stp-automation",
+      "name": {
+        "es": "STP y automatización"
+      },
+      "summary": {
+        "es": "Mide y eleva las tasas de procesamiento directo (STP) en las operaciones de valores mediante un procesamiento sin intervención manual y basado en excepciones: cálculo de la tasa de STP y referencias del sector, arquitectura de cinco capas (estandarización de datos, reglas de validación, encaminamiento, tratamiento de excepciones y seguimiento de estados), colas y priorización de excepciones, reglas de resolución automática, patrones de automatización (reglas, plantillas, flujos de trabajo, RPA, API y aprendizaje automático), patrones de integración entre sistemas, minería de procesos, análisis de causa raíz, cuadros de mando y ciclos de mejora continua, y controles y gobernanza de la automatización en entornos regulados."
+      },
+      "category": "product-business",
+      "tags": [
+        "procesamiento directo (STP)",
+        "automatización de procesos",
+        "excepciones",
+        "RPA",
+        "minería de procesos",
+        "operaciones de valores"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/stp-automation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "workflow-automation",
+      "name": {
+        "es": "Automatización de flujos de trabajo"
+      },
+      "summary": {
+        "es": "Diseña la orquestación de flujos de trabajo con intervención humana para operaciones de valores: enrutamiento y asignación de tareas (por rol, capacidades, turno rotatorio o carga de trabajo), cadenas de aprobación multinivel con matrices de delegación de autoridad y umbrales en dólares, principio de cuatro ojos (maker-checker), reglas de escalado y monitorización de SLA con umbrales de envejecimiento, patrones de orquestación (secuencial, paralelo, condicional, subprocesos, eventos, temporizadores y puertas humanas), selección de motores BPM y de flujos de trabajo, rastros de auditoría inmutables conformes a las Reglas 17a-3/17a-4 y 3110, y métricas de eficacia (tiempo de ciclo, rendimiento, cola, cumplimiento de SLA, retrabajo, automatización y resolución en el primer contacto). Incluye ejemplos resueltos, errores frecuentes y referencias cruzadas."
+      },
+      "category": "product-business",
+      "tags": [
+        "flujos de trabajo",
+        "cadenas de aprobación",
+        "SLA y escalado",
+        "cuatro ojos",
+        "BPM y máquinas de estados",
+        "rastro de auditoría"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/workflow-automation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "b4a-expert",
+      "name": {
+        "es": "Experto en B4A (Basic4Android)"
+      },
+      "summary": {
+        "es": "Desarrollo Android nativo con B4A: desde apps básicas hasta arquitecturas B4XPages, diseño moderno CSS-like, librerías y MCP-B4A."
+      },
+      "category": "desarrollo-movil",
+      "tags": [
+        "b4a",
+        "android",
+        "basic4android",
+        "b4xpages",
+        "mcp",
+        "librerías",
+        "ui",
+        "sqlite",
+        "http"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/b4a-expert",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "debt-management",
+      "name": {
+        "es": "Gestión de deudas"
+      },
+      "summary": {
+        "es": "Proporciona marcos para gestionar y liquidar deudas personales: comparación entre avalancha y bola de nieve con simulación mes a mes, ratios deuda-ingresos (DTI front-end y back-end), análisis del punto de equilibrio de una refinanciación, consolidación y transferencia de saldo, deuda buena frente a deuda mala, coste de oportunidad de liquidar deuda frente a invertir y calendario de liquidación con pagos extra. Incluye fórmulas clave, ejemplos resueltos y errores frecuentes."
+      },
+      "category": "other",
+      "tags": [
+        "gestión de deudas",
+        "avalancha y bola de nieve",
+        "refinanciación",
+        "ratio deuda-ingresos",
+        "consolidación de deuda",
+        "coste de oportunidad"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/debt-management",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/debt_management.py"
+      ]
+    },
+    {
+      "id": "emergency-fund",
+      "name": {
+        "es": "Planificación del fondo de emergencia"
+      },
+      "summary": {
+        "es": "Dimensiona y estructura un fondo de emergencia según las circunstancias individuales, la estabilidad de los ingresos y el perfil de gastos. Úsala cuando pregunten por el tamaño del fondo de emergencia, cuántos meses de gastos ahorrar, dónde mantener los ahorros de emergencia o por estructuras de fondo por niveles."
+      },
+      "category": "other",
+      "tags": [],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/emergency-fund",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
       ]
     }
   ]
