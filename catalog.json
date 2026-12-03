@@ -535,6 +535,68 @@
       ]
     },
     {
+      "id": "ui-ux-pro-max-skill",
+      "name": {
+        "es": "UI/UX Pro Max — inteligencia de diseño"
+      },
+      "summary": {
+        "es": "Guía local consultable de diseño UI/UX para web, móvil y escritorio: 80 estilos, 194 paletas de producto con perfiles de razonamiento, 74 combinaciones tipográficas, 141 directrices UX, 105 iconos, 20 preajustes de GSAP, 25 tipos de gráfico y directrices para 23 stacks. Incluye búsqueda en Python, sistema de diseño persistente con patrón maestro y anulaciones, exportación de tokens DTCG/CSS, diales de varianza, movimiento y densidad, y listas de comprobación canónicas previas a la entrega para UI web y de apps nativas."
+      },
+      "category": "data-tech",
+      "tags": [
+        "diseño de interfaz",
+        "experiencia de usuario",
+        "accesibilidad",
+        "sistema de diseño",
+        "tipografía y color",
+        "maquetación adaptable"
+      ],
+      "version": "1.0.0",
+      "author": "Next Level Builder",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/ui-ux-pro-max-skill",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/pro-rules.md",
+        "references/quick-reference.md",
+        "scripts/core.py",
+        "scripts/design_system.py",
+        "scripts/preview.py",
+        "scripts/reasoning_contract.py",
+        "scripts/search.py",
+        "scripts/tests/fixtures/relevance-baseline.json",
+        "scripts/tests/fixtures/relevance-cases.json",
+        "scripts/tests/test_ambient_motion.py",
+        "scripts/tests/test_ansi_display_width.py",
+        "scripts/tests/test_catalog_refresh.py",
+        "scripts/tests/test_core_data_quality.py",
+        "scripts/tests/test_core.py",
+        "scripts/tests/test_data_contracts.py",
+        "scripts/tests/test_design_system_mode.py",
+        "scripts/tests/test_design_system_preview.py",
+        "scripts/tests/test_design_system_stack.py",
+        "scripts/tests/test_design_system_tokens.py",
+        "scripts/tests/test_detect_page_type.py",
+        "scripts/tests/test_form_error_handling.py",
+        "scripts/tests/test_ime_composition.py",
+        "scripts/tests/test_map_guidance.py",
+        "scripts/tests/test_map_product_types.py",
+        "scripts/tests/test_relevance_evaluator.py",
+        "scripts/tests/test_rtl_support.py",
+        "scripts/tests/test_search_cli_options.py",
+        "scripts/tests/test_skill_script_paths.py",
+        "scripts/tests/test_style_taxonomy.py",
+        "scripts/tests/test_text_layout_resilience.py",
+        "scripts/tests/test_web_stack_freshness.py",
+        "scripts/validate_data.py"
+      ]
+    },
+    {
       "id": "alternatives",
       "name": {
         "es": "Inversiones alternativas"
@@ -2055,6 +2117,279 @@
       "files": [
         "SKILL.md",
         "references/examples.md"
+      ]
+    },
+    {
+      "id": "advisor-dashboards",
+      "name": {
+        "es": "Paneles de control del asesor"
+      },
+      "summary": {
+        "es": "Diseña, construye y optimiza paneles de control para la gestión de la práctica de un RIA: KPI a nivel de práctica (AUM, ingresos, tasa efectiva de comisión, crecimiento orgánico, retención, referencias y rentabilidad), paneles de AUM e ingresos con descomposición del crecimiento y seguimiento de flujos y pipeline, analítica de flujos de clientes (embudo de captación, pérdida de clientes, dinero en movimiento, consolidación de activos y transferencia generacional), paneles de excepciones y alertas (cumplimiento, operativas, desviación de rebalanceo, facturación y NIGO), métricas de productividad del asesor, principios de diseño por rol con profundización, frescura de datos y móvil primero, y comparación con la competencia y objetivos. Incluye tres ejemplos resueltos y una lista de errores frecuentes."
+      },
+      "category": "product-business",
+      "tags": [
+        "paneles de control",
+        "KPI de la práctica",
+        "AUM y flujos netos",
+        "crecimiento orgánico",
+        "excepciones operativas",
+        "productividad del asesor"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/advisor-dashboards",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "client-onboarding",
+      "name": {
+        "es": "Alta de clientes"
+      },
+      "summary": {
+        "es": "Diseña e implanta flujos de alta de clientes de extremo a extremo, desde la captación del cliente potencial hasta la cuenta financiada: verificación de identidad CIP/KYC, cribado de la OFAC, recopilación de datos de idoneidad, selección y configuración del tipo de cuenta, generación de documentos, firma electrónica, envío al custodio, gestión de rechazos NIGO y financiación. Incluye las puertas de cumplimiento, el flujo de datos entre CRM, PMS y custodio, las métricas del alta y ejemplos resueltos de un flujo digital, una cuenta de fideicomiso irrevocable y la reducción de una tasa de NIGO del 35 %."
+      },
+      "category": "product-business",
+      "tags": [
+        "alta de clientes",
+        "apertura de cuentas",
+        "KYC",
+        "firma electrónica",
+        "custodio",
+        "NIGO"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/client-onboarding",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "client-reporting-delivery",
+      "name": {
+        "es": "Informes y entrega para clientes"
+      },
+      "summary": {
+        "es": "Diseña, genera y entrega informes de rendimiento para clientes en todos los canales: informes trimestrales, informes fiscales y de cierre de año, integración con el portal del cliente, consentimiento de entrega electrónica, cumplimiento normativo (Regla de Marketing de la SEC, FINRA 2210, GIPS, conservación de registros) y control de calidad del ciclo de informes."
+      },
+      "category": "product-business",
+      "tags": [
+        "informes para clientes",
+        "entrega de informes",
+        "portal del cliente",
+        "informes fiscales",
+        "cumplimiento normativo",
+        "control de calidad"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/client-reporting-delivery",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "client-review-prep",
+      "name": {
+        "es": "Preparación de la revisión con clientes"
+      },
+      "summary": {
+        "es": "Prepara a los asesores para las reuniones de revisión con clientes ensamblando el paquete de contexto del hogar, el resumen de rendimiento, el análisis de desviación de la asignación, los puntos de conversación, las recomendaciones proactivas con impacto estimado y la orden del día cronometrada, con una comprobación previa de cumplimiento y tres ejemplos resueltos (revisión anual de un matrimonio jubilado, revisión trimestral de una directiva con alto patrimonio y revisión activada por un acontecimiento vital)."
+      },
+      "category": "product-business",
+      "tags": [
+        "revisión con clientes",
+        "preparación de reuniones",
+        "puntos de conversación",
+        "desviación de la asignación",
+        "recomendaciones proactivas",
+        "comprobación de cumplimiento"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/client-review-prep",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "crm-client-lifecycle",
+      "name": {
+        "es": "CRM y ciclo de vida del cliente"
+      },
+      "summary": {
+        "es": "Diseña y optimiza sistemas CRM y flujos del ciclo de vida del cliente en firmas de asesoramiento: segmentación de clientes por AUM, ingresos, multifactor y conducta, niveles de servicio con sus SLA y menús por nivel, gestión de hogares y relaciones multigeneracionales, programación y documentación de revisiones, etapas desde el cliente potencial hasta la sucesión patrimonial, modelo de datos e integración con el PMS, el depositario y las herramientas de planificación, y analítica de implicación con puntuación del riesgo de retención, NPS y análisis de la cuota de cartera."
+      },
+      "category": "product-business",
+      "tags": [
+        "CRM",
+        "ciclo de vida del cliente",
+        "segmentación de clientes",
+        "niveles de servicio",
+        "retención de clientes",
+        "gestión de hogares"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/crm-client-lifecycle",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "fee-billing",
+      "name": {
+        "es": "Facturación de comisiones de asesoramiento"
+      },
+      "summary": {
+        "es": "Diseña y opera la facturación de comisiones de asesoramiento: programas de comisiones fijos, por AUM, por tramos o con umbrales de saldo, valoración del AUM, ciclos y prorrateos, motor de cálculo en diez pasos, adeudo directo frente a factura, ajustes y devoluciones, reconocimiento de ingresos conforme a GAAP y revelación del Formulario ADV Parte 2A, la Reg BI y ERISA 408(b)(2). Incluye tres ejemplos resueltos y los errores más frecuentes."
+      },
+      "category": "product-business",
+      "tags": [
+        "facturación de comisiones",
+        "programa de comisiones por tramos",
+        "adeudo directo",
+        "reconocimiento de ingresos",
+        "revelación de comisiones",
+        "prorrateo"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/fee-billing",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/examples.md"
+      ]
+    },
+    {
+      "id": "finance-psychology",
+      "name": {
+        "es": "Psicología financiera"
+      },
+      "summary": {
+        "es": "Reconoce y mitiga los sesgos cognitivos que deterioran las decisiones financieras y acompaña a los clientes hacia una vida financiera guiada por sus valores: principios de coaching, guiones invisibles sobre el dinero, los cuatro tipos de relación con el dinero, una tabla de sesgos con sus mitigaciones, marcos de conversación en pareja, la planificación de gasto por valores y cuatro ejemplos resueltos."
+      },
+      "category": "product-business",
+      "tags": [
+        "psicología del dinero",
+        "sesgos cognitivos",
+        "finanzas del comportamiento",
+        "aversión a las pérdidas",
+        "coaching financiero",
+        "dinero y pareja"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/finance-psychology",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "financial-planning-integration",
+      "name": {
+        "es": "Integración de la planificación financiera"
+      },
+      "summary": {
+        "es": "Integra los motores de planificación financiera con el resto del stack tecnológico del asesor: flujos de datos entre la herramienta de planificación, el CRM, el PMS, los custodios y las plataformas de agregación, con gobernanza y sincronización de los supuestos de mercado de capitales (CMA) y de los parámetros fiscales de referencia. Cubre la vinculación plan-IPS-modelo, la cadencia y los disparadores de actualización del plan, y los retos de integración como la reintroducción manual de datos y las actualizaciones bidireccionales, con dos ejemplos resueltos."
+      },
+      "category": "product-business",
+      "tags": [
+        "planificación financiera",
+        "integración de sistemas",
+        "supuestos de mercado de capitales",
+        "plan-IPS-modelo",
+        "sincronización de supuestos",
+        "gobernanza de datos"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/financial-planning-integration",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "financial-planning-workflow",
+      "name": {
+        "es": "Flujo de trabajo de planificación financiera"
+      },
+      "summary": {
+        "es": "Orquesta el flujo de trabajo del asesor para ensamblar y entregar un plan financiero integral: recopilación de datos del cliente, análisis del flujo de caja, modelización de la jubilación con Monte Carlo, estrategia de conversión a Roth y de secuenciación de retiradas, optimización de la reclamación del Seguro Social, financiación de la educación, integración de la planificación patrimonial, revisión del riesgo, modelización de escenarios y recomendaciones priorizadas. Cubre también la presentación del plan al cliente, los disparadores de actualización y tres ejemplos resueltos (matrimonio con objetivos de jubilación y educación, profesional soltera próxima a la jubilación y reajuste financiero tras un divorcio)."
+      },
+      "category": "product-business",
+      "tags": [
+        "planificación financiera",
+        "jubilación",
+        "Monte Carlo",
+        "conversión a Roth",
+        "Seguro Social",
+        "recomendaciones priorizadas"
+      ],
+      "version": "1.0.0",
+      "author": "Joel Lewis",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/financial-planning-workflow",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
       ]
     }
   ]
