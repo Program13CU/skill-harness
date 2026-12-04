@@ -1,7 +1,7 @@
 {
   "format": "skill-harness/1",
   "id": "skill-harness",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "title": {
     "es": "Skill Harness"
   },
@@ -122,6 +122,96 @@
     }
   ],
   "skills": [
+    {
+      "id": "guiones-reels",
+      "name": {
+        "es": "Guiones para reels y vídeo vertical"
+      },
+      "summary": {
+        "es": "Escribe guiones verticales de 15-60 s para reels, shorts y TikTok: gancho en el primer segundo, ritmo de corte, texto en pantalla, subtítulos, zona segura y una sola llamada a la acción."
+      },
+      "category": "video",
+      "tags": [
+        "reels",
+        "shorts",
+        "vertical",
+        "gancho",
+        "subtítulos",
+        "redes sociales"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/guiones-reels",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "guiones-video",
+      "name": {
+        "es": "Guiones para vídeo"
+      },
+      "summary": {
+        "es": "Escribe guiones de vídeo con promesa, gancho, seis movimientos narrativos, escaleta, guion a dos columnas y ritmo medido, con plantilla, ejemplos y checklist de entrega."
+      },
+      "category": "video",
+      "tags": [
+        "guion",
+        "vídeo",
+        "escaleta",
+        "narración",
+        "storytelling",
+        "voz en off"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/guiones-video",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "usar-hyperframes",
+      "name": {
+        "es": "Usar HyperFrames"
+      },
+      "summary": {
+        "es": "Guía para encargar y operar el plugin HyperFrames: datos del encargo, bucle de trabajo (story, SPEC, check, snapshot, render), contrato en 12 puntos, diagnóstico de fallos y reglas de convivencia."
+      },
+      "category": "video",
+      "tags": [
+        "hyperframes",
+        "vídeo",
+        "render",
+        "diagnóstico",
+        "encargo",
+        "composición"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/usar-hyperframes",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
     {
       "id": "advertising-compliance",
       "name": {
