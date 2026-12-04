@@ -137,7 +137,10 @@ Se activan con el botón de encendido en cuanto se cumpla su requisito:
 | `virustotal` | Token **VTAI** (registro gratuito). Sin él, el servidor sale con error. | https://www.virustotal.com/ → cuenta → generar credencial VTAI y poner `VTAI_TOKEN` en `env` |
 | `ssh` | Datos de tu VPS (host, puerto, usuario y clave). | Configúralo en el panel; los parámetros son `--host`, `--port`, `--username` y `--private-key` |
 | `dbhub` | **MySQL en marcha** y credenciales reales. El DSN registrado es `mysql://root@127.0.0.1:3306/mysql` (sin contraseña). | Arranca MySQL desde Laragon y edita el DSN en el panel |
-| `aftereffects` | Adobe After Effects instalado (el MCP lanza `AfterFX.exe`). | https://www.adobe.com/products/aftereffects.html |
+
+`aftereffects` sí quedó **conectado** (13 herramientas), pero para que sirva de algo necesitas
+Adobe After Effects instalado, porque el servidor lanza `AfterFX.exe`:
+https://www.adobe.com/products/aftereffects.html
 
 > No se ha descargado ninguna de estas aplicaciones: solo se indica de dónde obtenerlas, tal
 > como pediste.
