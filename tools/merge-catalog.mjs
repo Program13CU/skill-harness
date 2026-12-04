@@ -55,12 +55,16 @@ for (const file of fragments) {
   const meta = metaById.get(id) ?? {};
   const skillDir = join(root, 'skills', id);
   const filesOnDisk = [];
+  // Directorios que nunca forman parte de una skill instalable: dependencias,
+  // basura de herramientas y metadatos de control de versiones. Sin este filtro
+  // un `node_modules/` colado en la carpeta de la skill infla `files` hasta
+  // superar el límite del plugin Panel Central (200), que descarta la skill en
+  // silencio.
+  const SKIP_DIRS = new Set(['node_modules', '.git', '__pycache__', '.trash', '.dsh-reef']);
   const walk = (dir, prefix) => {
     if (!existsSync(dir)) return;
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === 'scripts' && entry.isDirectory()) {
-        // scripts/ se copia tal cual: se recorre también
-      }
+      if (entry.isDirectory() && (SKIP_DIRS.has(entry.name) || entry.name.startsWith('.'))) continue;
       const full = join(dir, entry.name);
       const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
       if (entry.isDirectory()) walk(full, rel);

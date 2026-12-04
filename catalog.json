@@ -286,6 +286,68 @@
       ]
     },
     {
+      "id": "auditoria-seo",
+      "name": {
+        "es": "Auditoria SEO tecnica"
+      },
+      "summary": {
+        "es": "Audita el SEO tecnico de una web: rastreo, indexacion, canonicas, redirecciones, datos estructurados, Core Web Vitals y enlaces rotos, con hallazgos priorizados por impacto. Usala antes de una campana, tras una migracion o cuando el trafico organico cae."
+      },
+      "category": "marketing",
+      "tags": [
+        "seo",
+        "tecnico",
+        "rastreo",
+        "indexacion",
+        "core web vitals",
+        "schema",
+        "sitemap"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/auditoria-seo",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "auditoria-web-seguridad",
+      "name": {
+        "es": "Auditoria de seguridad web"
+      },
+      "summary": {
+        "es": "Audita la seguridad de una pagina web con autorizacion: cabeceras, TLS, cookies, exposicion de ficheros, OWASP Top 10 y configuracion del servidor, con hallazgos priorizados. Usala para revisar el sitio propio o uno concertado antes de publicar o tras un incidente."
+      },
+      "category": "seguridad",
+      "tags": [
+        "web",
+        "auditoria",
+        "owasp",
+        "tls",
+        "cabeceras",
+        "nuclei",
+        "pentest web"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/auditoria-web-seguridad",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "automatizacion-navegadores",
       "name": {
         "es": "Automatizacion de tareas con navegador"
@@ -309,6 +371,37 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/automatizacion-navegadores",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "automatizacion-procesos",
+      "name": {
+        "es": "Automatizacion de procesos"
+      },
+      "summary": {
+        "es": "Automatiza procesos de trabajo de punta a punta: mapear el proceso, disenar el flujo, orquestar pasos, manejar errores y medir el ahorro. Usala al querer eliminar tareas manuales repetitivas, conectar sistemas entre si o montar un flujo con colas y reintentos."
+      },
+      "category": "datos",
+      "tags": [
+        "automatizacion",
+        "rpa",
+        "n8n",
+        "orquestacion",
+        "colas",
+        "webhooks",
+        "procesos"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/automatizacion-procesos",
         "ref": "main"
       },
       "files": [
@@ -432,6 +525,67 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/ciberseguridad",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "comparador-antivirus",
+      "name": {
+        "es": "Comparador de antivirus"
+      },
+      "summary": {
+        "es": "Compara y rankea dos o mas antivirus instalados en un mismo PC: estado real, detecciones, impacto en rendimiento y configuracion, con una puntuacion reproducible. Usala cuando hay varios antivirus conviviendo y hay que decidir cual mantener."
+      },
+      "category": "seguridad",
+      "tags": [
+        "antivirus",
+        "comparativa",
+        "rendimiento",
+        "defender",
+        "benchmark",
+        "windows"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/comparador-antivirus",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "compras-tiendas-online",
+      "name": {
+        "es": "Busqueda de productos en tiendas online"
+      },
+      "summary": {
+        "es": "Encuentra productos por especificaciones en Alibaba, AliExpress, Temu y Shein: normaliza la ficha tecnica, construye la busqueda, compara precio real con envio y MOQ, y evalua muestras y proveedor. Usala cuando haya que localizar un articulo concreto al mejor coste total."
+      },
+      "category": "negocios",
+      "tags": [
+        "alibaba",
+        "aliexpress",
+        "temu",
+        "shein",
+        "sourcing",
+        "compras",
+        "importacion"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/compras-tiendas-online",
         "ref": "main"
       },
       "files": [
@@ -653,6 +807,37 @@
       ]
     },
     {
+      "id": "gestion-seo",
+      "name": {
+        "es": "Gestion SEO continua"
+      },
+      "summary": {
+        "es": "Gestiona el SEO de forma continua: investigacion de palabras clave, plan de contenidos, enlazado interno, seguimiento de posiciones y reporting con Search Console. Usala para decidir que contenido crear, medir resultados y priorizar esfuerzo mes a mes."
+      },
+      "category": "marketing",
+      "tags": [
+        "seo",
+        "keywords",
+        "contenido",
+        "search console",
+        "posiciones",
+        "backlinks",
+        "reporting"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/gestion-seo",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "gui-escritorio",
       "name": {
         "es": "Interfaces de escritorio para programas de PC"
@@ -835,6 +1020,37 @@
       ]
     },
     {
+      "id": "java-profesional",
+      "name": {
+        "es": "Java profesional (17 / 21 LTS)"
+      },
+      "summary": {
+        "es": "Desarrolla y revisa Java moderno (17/21 LTS) con Maven o Gradle, tipos y records, streams, concurrencia y pruebas con JUnit 5. Usala para estructurar un proyecto Java, diagnosticar problemas de memoria o hilos, o modernizar codigo de Java 8."
+      },
+      "category": "programacion",
+      "tags": [
+        "java",
+        "jdk21",
+        "maven",
+        "gradle",
+        "junit",
+        "spring",
+        "concurrencia"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/java-profesional",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "lottie-pro",
       "name": {
         "es": "Lottie profesional"
@@ -858,6 +1074,98 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/lottie-pro",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "migracion-lenguajes",
+      "name": {
+        "es": "Migracion de un lenguaje a otro"
+      },
+      "summary": {
+        "es": "Porta programas de un lenguaje a otro (C++ a C, Java a C#, Python a Go...) con metodo: inventario de dependencias, equivalencias, orden de traduccion, pruebas de equivalencia y criterios de parada. Usala cuando haya que reescribir codigo existente en otro lenguaje sin perder comportamiento."
+      },
+      "category": "programacion",
+      "tags": [
+        "migracion",
+        "porting",
+        "c++",
+        "c",
+        "refactor",
+        "equivalencia",
+        "transpilacion"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/migracion-lenguajes",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "modelos-ia-entrenamiento",
+      "name": {
+        "es": "Entrenamiento y creacion de modelos de IA"
+      },
+      "summary": {
+        "es": "Disena, entrena y evalua modelos de IA bajo parametros concretos: preparar dataset, elegir entre prompt, RAG y fine-tuning, fijar hiperparametros, medir y evitar sobreajuste. Usala al crear un modelo propio, ajustar uno existente o decidir si de verdad hace falta entrenar."
+      },
+      "category": "datos",
+      "tags": [
+        "ia",
+        "entrenamiento",
+        "fine-tuning",
+        "dataset",
+        "rag",
+        "evaluacion",
+        "hiperparametros"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/modelos-ia-entrenamiento",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "net-profesional",
+      "name": {
+        "es": ".NET profesional (C# 12/13, .NET 8/9)"
+      },
+      "summary": {
+        "es": "Desarrolla aplicaciones .NET modernas (8/9) con C# y la CLI de dotnet: soluciones, ASP.NET Core, EF Core, pruebas y publicacion. Usala para montar un proyecto .NET, revisar C# idiomatico o diagnosticar problemas de rendimiento y despliegue."
+      },
+      "category": "programacion",
+      "tags": [
+        "dotnet",
+        "c#",
+        "aspnet",
+        "entity framework",
+        "nuget",
+        "cli"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/net-profesional",
         "ref": "main"
       },
       "files": [
@@ -951,6 +1259,37 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/python-profesional",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "redes-apis-no-oficiales",
+      "name": {
+        "es": "Redes sociales con APIs no oficiales"
+      },
+      "summary": {
+        "es": "Automatiza redes sociales con APIs e integraciones no oficiales (scraping, librerias de terceros, endpoints privados) entendiendo el riesgo real: limites, bloqueos, legalidad y cuando conviene la via oficial. Usala al necesitar datos o publicaciones que la API oficial no permite."
+      },
+      "category": "marketing",
+      "tags": [
+        "scraping",
+        "instagram",
+        "tiktok",
+        "api no oficial",
+        "automatizacion",
+        "riesgo",
+        "proxy"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/redes-apis-no-oficiales",
         "ref": "main"
       },
       "files": [
