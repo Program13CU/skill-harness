@@ -91,6 +91,23 @@ El plugin combina ambas fuentes: las categorías declaradas **más** las que usa
 
 Las cuatro provienen de **Joel Lewis** (`JoelLewis/finance_skills`, MIT) y se distribuyen aquí traducidas al español; el texto original sigue siendo suyo.
 
+## Packs temáticos propios
+
+Además del catálogo financiero, el repositorio incluye **27 skills propias** (autoría `Program13CU`, MIT) que cubren oficios técnicos completos. Están escritas en español, pensadas para el entorno de este equipo (Windows, con Node y Python locales en `C:\laragon\bin`) y **ninguna depende de Docker**.
+
+| Categoría | Skills | Contenido |
+|---|---|---|
+| `programacion` | 4 | C, C++, Python y PHP con sus toolchains, pruebas y convenciones |
+| `diseno` | 6 | GUI de escritorio, UI/UX web, iconos e imágenes, Lottie, After Effects, vídeo |
+| `seguridad` | 5 | APK con apktool, Frida, ingeniería inversa, ciberseguridad, auditoría antivirus |
+| `datos` | 3 | Bases de datos, integración de APIs, automatización de navegadores |
+| `infraestructura` | 2 | VPS con Ubuntu, ESP32 |
+| `negocios` | 3 | Economía y gestión, construir un ERP, pasarelas de pago |
+| `web3-cripto` | 2 | Criptomonedas, web3 y tokens |
+| `marketing` | 2 | Redes sociales, automatización de publicación |
+
+Cada skill sigue el mismo contrato que las financieras: `skills/<id>/SKILL.md` con frontmatter (`name`, `description`, `category`, `tags`) y su entrada en `catalog.json`.
+
 ## Licencia
 
 MIT — ver [LICENSE](LICENSE). Las skills conservan la licencia y la autoría de su autor original, indicadas en el catálogo.
