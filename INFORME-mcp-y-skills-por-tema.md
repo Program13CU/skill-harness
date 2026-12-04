@@ -108,9 +108,43 @@ En **erp-builder**, **economía/negocios**, **redes sociales** y **páginas de p
 disponibles añaden poco frente a tener el criterio por escrito: ahí la skill hace el trabajo, y
 el MCP queda como apoyo. Es una decisión deliberada, no un hueco.
 
+## Segunda tanda: 11 temas añadidos
+
+| # | Tema | MCP | Estado | Skill |
+|---|---|---|---|---|
+| 28 | Redes con APIs **no oficiales** | — (riesgo de bloqueo; se documenta en la skill) | no se instala a propósito | `redes-apis-no-oficiales` |
+| 29 | Comparador de antivirus | — (se resuelve con PowerShell + informes AV-TEST) | no aplica | `comparador-antivirus` |
+| 30 | Compras en Alibaba/AliExpress/Temu/Shein | — (búsqueda por especificaciones; Playwright ayuda) | cubierto por `playwright` | `compras-tiendas-online` |
+| 31 | Programar en Java | Serena (LSP Java) | pendiente de `uv` | `java-profesional` |
+| 32 | Entrenar/crear modelos de IA | HuggingFace MCP (remoto) | por decidir tras investigación | `modelos-ia-entrenamiento` |
+| 33 | Auditoría de seguridad web | **pentest** (ya instalado) + nuclei/ZAP locales | conectado | `auditoria-web-seguridad` |
+| 34 | Auditoría SEO web | — (Screaming Frog / Search Console) | no aplica | `auditoria-seo` |
+| 35 | Gestión SEO | — (Search Console) | no aplica | `gestion-seo` |
+| 36 | Automatización de procesos | n8n MCP | por decidir tras investigación | `automatizacion-procesos` |
+| 37 | Programar en .NET | — (CLI `dotnet` + skill) | no aplica | `net-profesional` |
+| 38 | Migrar programas entre lenguajes | — (metodología y pruebas de equivalencia) | no aplica | `migracion-lenguajes` |
+
+## Servidores que requieren un paso previo
+
+Estos tres quedaron **registrados pero desactivados** para no llenar el panel de errores.
+Se activan con el botón de encendido en cuanto se cumpla su requisito:
+
+| Servidor | Requisito | Cómo obtenerlo |
+|---|---|---|
+| `ghidra` | Tener **Ghidra** instalado (y JDK 21+). Sin él, `pyghidra-lite` no arranca. | https://ghidra-sre.org/ — descarga el ZIP oficial, descomprímelo y apunta la variable `GHIDRA_INSTALL_DIR` a `ghidra_<versión>_PUBLIC` |
+| `frida` | La primera ejecución de `uvx --with mcp==1.30.0 --from frida-mcp frida-mcp` debe terminar **una vez** (tarda varios minutos con esta conexión). Después arranca al instante. | `%USERPROFILE%\.local\bin\uvx.exe --with mcp==1.30.0 --from frida-mcp frida-mcp` |
+| `accounting` | Igual: precalentar `uvx accounting-ai-mcp`. | `%USERPROFILE%\.local\bin\uvx.exe accounting-ai-mcp` |
+| `virustotal` | Token **VTAI** (registro gratuito). Sin él, el servidor sale con error. | https://www.virustotal.com/ → cuenta → generar credencial VTAI y poner `VTAI_TOKEN` en `env` |
+| `ssh` | Datos de tu VPS (host, puerto, usuario y clave). | Configúralo en el panel; los parámetros son `--host`, `--port`, `--username` y `--private-key` |
+| `dbhub` | **MySQL en marcha** y credenciales reales. El DSN registrado es `mysql://root@127.0.0.1:3306/mysql` (sin contraseña). | Arranca MySQL desde Laragon y edita el DSN en el panel |
+| `aftereffects` | Adobe After Effects instalado (el MCP lanza `AfterFX.exe`). | https://www.adobe.com/products/aftereffects.html |
+
+> No se ha descargado ninguna de estas aplicaciones: solo se indica de dónde obtenerlas, tal
+> como pediste.
+
 ## Skills publicadas
 
-Las 27 skills viven en `skills/<id>/SKILL.md` con frontmatter (`name`, `description`, `category`,
+Las **38 skills** viven en `skills/<id>/SKILL.md` con frontmatter (`name`, `description`, `category`,
 `tags`), están declaradas en `catalog.json` y se distribuyen bajo licencia MIT. Se agrupan en 8
 categorías nuevas: `programacion`, `diseno`, `seguridad`, `datos`, `infraestructura`, `negocios`,
 `web3-cripto` y `marketing`.
