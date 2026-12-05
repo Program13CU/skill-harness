@@ -5,6 +5,7 @@ Biblioteca de **skills en español** para DeepSeek Harness. Un repositorio, un c
 - **Catálogo**: `catalog.json` — declara categorías y skills (metadatos y lista de archivos).
 - **Contenido**: `skills/<id>/` — el `SKILL.md` que lee el agente y los scripts que puede ejecutar.
 - **Consumo**: el plugin **Panel Central** (`dsh-panel-central`) lee este catálogo, muestra las skills por categoría y las instala en `<DSH_HOME>/skills/`.
+- **Catálogo de MCP**: `mcp-catalog.json` — la lista de servidores MCP que instala la pestaña **MCP** del mismo plugin. Vive aquí porque este repositorio es público y el del plugin es privado (`raw.githubusercontent` no sirve archivos privados, así que una URL hacia allí daría siempre 404).
 
 No hay dependencias entre plugins: este repositorio es la única fuente y el plugin no necesita nada más para funcionar (incluye una copia del catálogo para arrancar sin red).
 

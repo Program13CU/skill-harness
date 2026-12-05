@@ -114,7 +114,7 @@ SELECT * FROM events WHERE payload->'$.user_id' = 123;
 
 ## Seguridad, mantenimiento y configuración
 
-- Usa contraseñas fuertes y SSL/TLS, aplica mínimo privilegio y usos acotados, usa sentencias preparadas contra inyección SQL y audita las operaciones sensibles: `CREATE USER 'app_user'@'%' IDENTIFIED BY 'secure_password'; GRANT SELECT, INSERT, UPDATE, DELETE ON mydb.* TO 'app_user'@'%'; FLUSH PRIVILEGES; ALTER USER 'app_user'@'%' REQUIRE SSL; SHOW GRANTS FOR 'app_user'@'%';`
+- Usa contraseñas fuertes y SSL/TLS, aplica el principio de mínimo privilegio, usa sentencias preparadas contra inyección SQL y audita las operaciones sensibles: `CREATE USER 'app_user'@'%' IDENTIFIED BY 'secure_password'; GRANT SELECT, INSERT, UPDATE, DELETE ON mydb.* TO 'app_user'@'%'; FLUSH PRIVILEGES; ALTER USER 'app_user'@'%' REQUIRE SSL; SHOW GRANTS FOR 'app_user'@'%';`
 - Mantenimiento y diagnóstico: `ANALYZE TABLE orders, customers, products;` · `OPTIMIZE TABLE orders;` (reclama espacio y desfragmenta) · `CHECK TABLE orders;` (integridad) · `SELECT * FROM mysql.slow_log ORDER BY query_time DESC LIMIT 10;` · `SHOW FULL PROCESSLIST;` · `SHOW ENGINE INNODB STATUS;` · tamaño de las tablas: `SELECT table_name, ROUND(data_length/1024/1024, 2) AS data_mb, ROUND(index_length/1024/1024, 2) AS index_mb, table_rows FROM information_schema.TABLES WHERE table_schema = 'your_database' ORDER BY data_length DESC;`
 
 ```ini

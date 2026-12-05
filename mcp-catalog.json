@@ -1,0 +1,1688 @@
+{
+  "format": "panel-central-mcp/1",
+  "id": "panel-central-mcp",
+  "updated": "2026-12-05",
+  "title": {
+    "es": "Catálogo de servidores MCP"
+  },
+  "description": {
+    "es": "Servidores MCP verificados para instalar desde Panel Central en un clic. Cada entrada declara su transporte, sus requisitos y de dónde obtener el software que necesite. Ninguno exige Docker."
+  },
+  "categories": [
+    {
+      "id": "documentacion",
+      "title": {
+        "es": "Documentación y conocimiento"
+      },
+      "description": {
+        "es": "Acceso a documentación técnica, wikis de repositorios y documentación oficial de plataformas."
+      },
+      "count": 3
+    },
+    {
+      "id": "navegador",
+      "title": {
+        "es": "Navegador y web"
+      },
+      "description": {
+        "es": "Control de un navegador real: scraping, formularios, descargas y pruebas de interfaz."
+      },
+      "count": 1
+    },
+    {
+      "id": "diseno",
+      "title": {
+        "es": "Diseño e imágenes"
+      },
+      "description": {
+        "es": "Iconos, logos, animaciones Lottie, interfaces de escritorio y diseño de producto."
+      },
+      "count": 5
+    },
+    {
+      "id": "video",
+      "title": {
+        "es": "Vídeo y motion"
+      },
+      "description": {
+        "es": "Edición, render y automatización de piezas audiovisuales."
+      },
+      "count": 2
+    },
+    {
+      "id": "seguridad",
+      "title": {
+        "es": "Seguridad e ingeniería inversa"
+      },
+      "description": {
+        "es": "Pentest autorizado, instrumentación dinámica, análisis de binarios y de muestras."
+      },
+      "count": 7
+    },
+    {
+      "id": "datos",
+      "title": {
+        "es": "Datos y APIs"
+      },
+      "description": {
+        "es": "Bases de datos, especificaciones OpenAPI y clientes de APIs."
+      },
+      "count": 5
+    },
+    {
+      "id": "web3",
+      "title": {
+        "es": "Web3 y cripto"
+      },
+      "description": {
+        "es": "Mercados de criptomonedas, contratos inteligentes y calidad de Solidity."
+      },
+      "count": 3
+    },
+    {
+      "id": "negocios",
+      "title": {
+        "es": "Negocio y pagos"
+      },
+      "description": {
+        "es": "Contabilidad, facturación y pasarelas de pago."
+      },
+      "count": 4
+    },
+    {
+      "id": "automatizacion",
+      "title": {
+        "es": "Automatización"
+      },
+      "description": {
+        "es": "Orquestación de procesos y flujos de trabajo."
+      },
+      "count": 1
+    },
+    {
+      "id": "infraestructura",
+      "title": {
+        "es": "Infraestructura"
+      },
+      "description": {
+        "es": "Servidores remotos y operación de sistemas."
+      },
+      "count": 2
+    },
+    {
+      "id": "web",
+      "title": {
+        "es": "Desarrollo web"
+      },
+      "description": {
+        "es": "Componentes, accesibilidad y herramientas para construir interfaces y aplicaciones web."
+      },
+      "count": 2
+    },
+    {
+      "id": "ia",
+      "title": {
+        "es": "Inteligencia artificial"
+      },
+      "description": {
+        "es": "Modelos, datasets, entrenamiento e inferencia."
+      },
+      "count": 1
+    },
+    {
+      "id": "programacion",
+      "title": {
+        "es": "Programación"
+      },
+      "description": {
+        "es": "Asistentes de código, análisis estático y entornos de ejecución."
+      },
+      "count": 4
+    }
+  ],
+  "servers": [
+    {
+      "id": "context7",
+      "name": {
+        "es": "Context7"
+      },
+      "summary": {
+        "es": "Documentación y ejemplos actualizados de miles de librerías, sin depender de la versión que el modelo memorizó."
+      },
+      "category": "documentacion",
+      "tags": [
+        "documentación",
+        "librerías",
+        "api"
+      ],
+      "version": "1.0.0",
+      "author": "Upstash",
+      "license": "MIT",
+      "homepage": "https://github.com/upstash/context7",
+      "transport": {
+        "type": "http",
+        "url": "https://mcp.context7.com/mcp",
+        "authMode": "none"
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Remoto y gratuito. No requiere instalación local."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "deepwiki",
+      "name": {
+        "es": "DeepWiki"
+      },
+      "summary": {
+        "es": "Pregunta sobre el código de cualquier repositorio de GitHub y responde con su documentación generada."
+      },
+      "category": "documentacion",
+      "tags": [
+        "github",
+        "repositorios",
+        "documentación"
+      ],
+      "version": "1.0.0",
+      "author": "Cognition",
+      "license": "MIT",
+      "homepage": "https://deepwiki.com",
+      "transport": {
+        "type": "http",
+        "url": "https://mcp.deepwiki.com/mcp",
+        "authMode": "none"
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Remoto y gratuito."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "mslearn",
+      "name": {
+        "es": "Microsoft Learn"
+      },
+      "summary": {
+        "es": "Busca y lee la documentación oficial de Microsoft y Azure, con fragmentos de código de ejemplo."
+      },
+      "category": "documentacion",
+      "tags": [
+        "microsoft",
+        "azure",
+        "dotnet",
+        "documentación"
+      ],
+      "version": "1.0.0",
+      "author": "Microsoft",
+      "license": "MIT",
+      "homepage": "https://learn.microsoft.com",
+      "transport": {
+        "type": "http",
+        "url": "https://learn.microsoft.com/api/mcp",
+        "authMode": "none"
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Remoto y gratuito."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "playwright",
+      "name": {
+        "es": "Playwright (Microsoft)"
+      },
+      "summary": {
+        "es": "Controla un navegador real: navegar, rellenar formularios, descargar ficheros, hacer capturas y automatizar flujos web."
+      },
+      "category": "navegador",
+      "tags": [
+        "navegador",
+        "scraping",
+        "automatización",
+        "e2e"
+      ],
+      "version": "1.0.0",
+      "author": "Microsoft",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/microsoft/playwright-mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@playwright/mcp"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "Navegador Chromium (se descarga solo la primera vez)",
+            "url": "https://playwright.dev/docs/browsers"
+          }
+        ],
+        "notes": "La primera ejecución descarga el navegador; puede tardar unos minutos."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "figma",
+      "name": {
+        "es": "Figma (Framelink)"
+      },
+      "summary": {
+        "es": "Da al agente el layout, los estilos y los tokens reales de un archivo de Figma para implementarlo en código."
+      },
+      "category": "diseno",
+      "tags": [
+        "figma",
+        "ui",
+        "design system"
+      ],
+      "version": "1.0.0",
+      "author": "GLips",
+      "license": "MIT",
+      "homepage": "https://github.com/GLips/Figma-Context-MCP",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "figma-developer-mcp",
+          "--stdio"
+        ]
+      },
+      "requirements": {
+        "keys": [
+          {
+            "name": "FIGMA_API_KEY",
+            "url": "https://www.figma.com/developers/api#access-tokens"
+          }
+        ],
+        "software": [],
+        "notes": "Sin token de Figma no arranca. El token se guarda en el estado del panel: trátalo como secreto."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "iconify",
+      "name": {
+        "es": "Iconify"
+      },
+      "summary": {
+        "es": "Busca y devuelve SVG de cientos de miles de iconos de todas las colecciones abiertas."
+      },
+      "category": "diseno",
+      "tags": [
+        "iconos",
+        "svg",
+        "diseño"
+      ],
+      "version": "1.0.0",
+      "author": "Pipeworx",
+      "license": "MIT",
+      "homepage": "https://github.com/pipeworx-io/mcp-iconify",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@pipeworx/mcp-iconify"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Sin clave: 50 llamadas al día. Con clave gratuita, 200."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "logoloom",
+      "name": {
+        "es": "LogoLoom"
+      },
+      "summary": {
+        "es": "Convierte un SVG de logo en un kit de marca completo: PNG en varias resoluciones, ICO, WebP, imagen OG y guía de marca."
+      },
+      "category": "diseno",
+      "tags": [
+        "logo",
+        "marca",
+        "iconos",
+        "imágenes"
+      ],
+      "version": "1.0.0",
+      "author": "MCPWare",
+      "license": "MIT",
+      "homepage": "https://www.npmjs.com/package/@mcpware/logoloom",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@mcpware/logoloom"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Trabaja en local; no sube tu logo a ningún sitio."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "lottiefiles",
+      "name": {
+        "es": "LottieFiles"
+      },
+      "summary": {
+        "es": "Busca animaciones Lottie, consulta su detalle y trae el JSON listo para usar."
+      },
+      "category": "diseno",
+      "tags": [
+        "lottie",
+        "animación",
+        "diseño"
+      ],
+      "version": "1.0.0",
+      "author": "junmer",
+      "license": "MIT",
+      "homepage": "https://github.com/junmer/mcp-server-lottiefiles",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "mcp-server-lottiefiles"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Solo lectura del catálogo público."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "tkinter",
+      "name": {
+        "es": "Tkinter MCP"
+      },
+      "summary": {
+        "es": "Inspecciona y controla interfaces Tkinter reales: árbol de widgets, capturas, clics y escritura."
+      },
+      "category": "diseno",
+      "tags": [
+        "gui",
+        "escritorio",
+        "python",
+        "tkinter"
+      ],
+      "version": "1.0.0",
+      "author": "tctibbs",
+      "license": "MIT",
+      "homepage": "https://github.com/tctibbs/tkinter-mcp-server",
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "tkinter-mcp-server"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "uv (necesario para uvx)",
+            "url": "https://docs.astral.sh/uv/getting-started/installation/"
+          }
+        ],
+        "notes": "Requiere uv instalado. Si no lo tienes, el panel te mostrará el problema antes de instalar."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "aftereffects",
+      "name": {
+        "es": "After Effects MCP"
+      },
+      "summary": {
+        "es": "Automatiza After Effects: crear composiciones, ajustar capas y renderizar sin tocar la interfaz."
+      },
+      "category": "video",
+      "tags": [
+        "after effects",
+        "motion",
+        "vídeo"
+      ],
+      "version": "1.0.0",
+      "author": "Immersive Media Technologies",
+      "license": "MIT",
+      "homepage": "https://www.npmjs.com/package/@immersive-media-technologies/aftereffects-mcp-imt",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@immersive-media-technologies/aftereffects-mcp-imt"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "Adobe After Effects",
+            "url": "https://www.adobe.com/products/aftereffects.html"
+          }
+        ],
+        "notes": "El servidor arranca sin After Effects, pero las herramientas fallan hasta que esté instalado."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "ffmpeg",
+      "name": {
+        "es": "FFmpeg MCP Lite"
+      },
+      "summary": {
+        "es": "Corta, convierte, comprime y extrae audio de vídeo con FFmpeg desde el agente."
+      },
+      "category": "video",
+      "tags": [
+        "ffmpeg",
+        "vídeo",
+        "render"
+      ],
+      "version": "1.0.0",
+      "author": "egoist",
+      "license": "MIT",
+      "homepage": "https://github.com/egoist/ffmpeg-mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "ffmpeg-mcp-lite"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "FFmpeg en el PATH",
+            "url": "https://ffmpeg.org/download.html"
+          }
+        ],
+        "notes": "Sin el ejecutable ffmpeg no hace nada. En Windows: winget install FFmpeg."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "apktool-mcp",
+      "name": {
+        "es": "apktool-mcp-server"
+      },
+      "summary": {
+        "es": "Ciclo completo de APK: decompilar con apktool, editar smali y recursos, recompilar y limpiar el proyecto."
+      },
+      "category": "seguridad",
+      "tags": [
+        "apk",
+        "apktool",
+        "smali",
+        "android"
+      ],
+      "version": "1.0.0",
+      "author": "zinja-coder",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/zinja-coder/apktool-mcp-server",
+      "transport": {
+        "type": "stdio",
+        "command": "uv",
+        "args": [
+          "--directory",
+          "C:\\tools\\apktool-mcp-server",
+          "run",
+          "apktool_mcp_server.py"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "Java (JRE 8+)",
+            "url": "https://adoptium.net/"
+          },
+          {
+            "name": "apktool.jar en el PATH",
+            "url": "https://apktool.org/docs/install"
+          },
+          {
+            "name": "uv",
+            "url": "https://docs.astral.sh/uv/getting-started/installation/"
+          },
+          {
+            "name": "Release del propio servidor",
+            "url": "https://github.com/zinja-coder/apktool-mcp-server/releases"
+          }
+        ],
+        "notes": "Instalación manual: descarga el release, descomprímelo y ajusta el directorio del comando."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "frida",
+      "name": {
+        "es": "Frida MCP"
+      },
+      "summary": {
+        "es": "Instrumentación dinámica con Frida: procesos, dispositivos, REPL de JavaScript, hooks e inyección de scripts."
+      },
+      "category": "seguridad",
+      "tags": [
+        "frida",
+        "hooking",
+        "android",
+        "reversing"
+      ],
+      "version": "1.0.0",
+      "author": "dnakov",
+      "license": "MIT",
+      "homepage": "https://github.com/dnakov/frida-mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "--with",
+          "mcp==1.30.0",
+          "--from",
+          "frida-mcp",
+          "frida-mcp"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "uv",
+            "url": "https://docs.astral.sh/uv/getting-started/installation/"
+          },
+          {
+            "name": "frida-server en el dispositivo (para Android)",
+            "url": "https://frida.re/docs/android/"
+          }
+        ],
+        "notes": "La primera ejecución construye el entorno y puede tardar varios minutos: el panel reintenta solo."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "ghidra",
+      "name": {
+        "es": "pyghidra-lite"
+      },
+      "summary": {
+        "es": "Ghidra en modo headless: descompila funciones, busca símbolos y analiza binarios sin abrir la interfaz."
+      },
+      "category": "seguridad",
+      "tags": [
+        "ghidra",
+        "reversing",
+        "binarios"
+      ],
+      "version": "1.0.0",
+      "author": "johnzfitch",
+      "license": "MIT",
+      "homepage": "https://github.com/johnzfitch/pyghidra-lite",
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "--with",
+          "mcp==1.30.0",
+          "--from",
+          "pyghidra-lite",
+          "pyghidra-lite"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "uv",
+            "url": "https://docs.astral.sh/uv/getting-started/installation/"
+          },
+          {
+            "name": "Ghidra 11.x/12.x + JDK 21",
+            "url": "https://ghidra-sre.org/"
+          }
+        ],
+        "notes": "Define GHIDRA_INSTALL_DIR apuntando a la carpeta ghidra_<versión>_PUBLIC."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "ghidra-mcp",
+      "name": {
+        "es": "GhidraMCP"
+      },
+      "summary": {
+        "es": "Extensión de Ghidra que expone descompilado, renombrado de métodos y datos, y listado de funciones al agente."
+      },
+      "category": "seguridad",
+      "tags": [
+        "ghidra",
+        "reversing",
+        "descompilador"
+      ],
+      "version": "1.0.0",
+      "author": "LaurieWired",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/LaurieWired/GhidraMCP",
+      "transport": {
+        "type": "stdio",
+        "command": "python",
+        "args": [
+          "bridge_mcp_ghidra.py"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "Ghidra",
+            "url": "https://ghidra-sre.org/"
+          },
+          {
+            "name": "Extensión GhidraMCP (release .zip)",
+            "url": "https://github.com/LaurieWired/GhidraMCP/releases"
+          }
+        ],
+        "notes": "Requiere la interfaz de Ghidra abierta: instala la extensión desde File → Install Extensions."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "pentest",
+      "name": {
+        "es": "Pentest MCP"
+      },
+      "summary": {
+        "es": "Metodología de pentest offline: MITRE ATT&CK, OWASP, generación de payloads y guías por vector, sin claves ni Kali."
+      },
+      "category": "seguridad",
+      "tags": [
+        "pentest",
+        "owasp",
+        "mitre",
+        "seguridad"
+      ],
+      "version": "1.0.0",
+      "author": "cyanheads",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/cyanheads/pentest-mcp-server",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@cyanheads/pentest-mcp-server"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Datos ATT&CK y OWASP embebidos: funciona sin internet."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "virustotal",
+      "name": {
+        "es": "VirusTotal (vt-mcp)"
+      },
+      "summary": {
+        "es": "Consulta reputación de ficheros, URLs, IPs y dominios, con relaciones y análisis de comportamiento."
+      },
+      "category": "seguridad",
+      "tags": [
+        "virustotal",
+        "malware",
+        "antivirus"
+      ],
+      "version": "1.0.0",
+      "author": "VirusTotal",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/VirusTotal/virustotal-mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "--from",
+          "vt-mcp==0.9.9",
+          "vt-mcp"
+        ]
+      },
+      "requirements": {
+        "keys": [
+          {
+            "name": "VTAI_TOKEN",
+            "url": "https://www.virustotal.com/"
+          }
+        ],
+        "software": [
+          {
+            "name": "uv",
+            "url": "https://docs.astral.sh/uv/getting-started/installation/"
+          }
+        ],
+        "notes": "Necesita una credencial VTAI gratuita; sin ella el servidor sale con error."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "virustotal-community",
+      "name": {
+        "es": "VirusTotal (BurtTheCoder)"
+      },
+      "summary": {
+        "es": "Consulta ficheros, URLs, IPs y dominios con sus relaciones, búsquedas dinámicas y análisis de comportamiento."
+      },
+      "category": "seguridad",
+      "tags": [
+        "virustotal",
+        "malware",
+        "antivirus",
+        "osint"
+      ],
+      "version": "1.0.0",
+      "author": "BurtTheCoder",
+      "license": "MIT",
+      "homepage": "https://github.com/burtthecoder/mcp-virustotal",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@burtthecoder/mcp-virustotal"
+        ]
+      },
+      "requirements": {
+        "keys": [
+          {
+            "name": "VIRUSTOTAL_API_KEY",
+            "url": "https://www.virustotal.com/gui/my-apikey"
+          }
+        ],
+        "software": [],
+        "notes": "Alternativa al servidor oficial; necesita clave propia de VirusTotal."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "dbhub",
+      "name": {
+        "es": "DBHub (Bytebase)"
+      },
+      "summary": {
+        "es": "Un solo servidor para MySQL, PostgreSQL, SQLite, SQL Server y Oracle: ejecutar SQL y explorar objetos."
+      },
+      "category": "datos",
+      "tags": [
+        "mysql",
+        "postgresql",
+        "sqlite",
+        "sql"
+      ],
+      "version": "1.0.0",
+      "author": "Bytebase",
+      "license": "MIT",
+      "homepage": "https://github.com/bytebase/dbhub",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@bytebase/dbhub",
+          "--transport",
+          "stdio",
+          "--dsn",
+          "mysql://root@127.0.0.1:3306/mysql"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "El motor de base de datos en marcha",
+            "url": "https://www.mysql.com/"
+          }
+        ],
+        "notes": "Edita el DSN tras instalar con tus credenciales reales; el de fábrica no lleva contraseña."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "openapi",
+      "name": {
+        "es": "OpenAPI Search"
+      },
+      "summary": {
+        "es": "Resume cualquier especificación OpenAPI y localiza la operación exacta antes de llamarla."
+      },
+      "category": "datos",
+      "tags": [
+        "openapi",
+        "api",
+        "rest"
+      ],
+      "version": "1.0.0",
+      "author": "janwilmake",
+      "license": "MIT",
+      "homepage": "https://github.com/janwilmake/openapi-mcp-server",
+      "transport": {
+        "type": "http",
+        "url": "https://openapi-mcp.openapisearch.com/mcp",
+        "authMode": "none"
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Remoto y gratuito."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "postgres-pro",
+      "name": {
+        "es": "Postgres MCP Pro"
+      },
+      "summary": {
+        "es": "PostgreSQL con esteroides: EXPLAIN, ajuste de índices, comprobaciones de salud y SQL de solo lectura validado."
+      },
+      "category": "datos",
+      "tags": [
+        "postgresql",
+        "índices",
+        "rendimiento"
+      ],
+      "version": "1.0.0",
+      "author": "Crystal DBA",
+      "license": "MIT",
+      "homepage": "https://github.com/crystaldba/postgres-mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "postgres-mcp",
+          "--access-mode=unrestricted"
+        ]
+      },
+      "requirements": {
+        "keys": [
+          {
+            "name": "DATABASE_URI",
+            "url": "https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING"
+          }
+        ],
+        "software": [
+          {
+            "name": "PostgreSQL accesible",
+            "url": "https://www.postgresql.org/download/"
+          }
+        ],
+        "notes": "La instalación con Python es la opción nativa; Docker es solo una alternativa."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "postman",
+      "name": {
+        "es": "Postman"
+      },
+      "summary": {
+        "es": "Gestiona colecciones, entornos y especificaciones OpenAPI, y genera clientes a partir de ellas."
+      },
+      "category": "datos",
+      "tags": [
+        "postman",
+        "api",
+        "openapi",
+        "testing"
+      ],
+      "version": "1.0.0",
+      "author": "Postman",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/postmanlabs/postman-mcp-server",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@postman/postman-mcp-server"
+        ]
+      },
+      "requirements": {
+        "keys": [
+          {
+            "name": "POSTMAN_API_KEY",
+            "url": "https://learning.postman.com/docs/developer/postman-api/authentication/"
+          }
+        ],
+        "software": [],
+        "notes": "Sin API key de Postman el servidor no arranca."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "redis",
+      "name": {
+        "es": "Redis"
+      },
+      "summary": {
+        "es": "Servidor oficial de Redis: strings, hashes, listas, conjuntos, streams, pub/sub, JSON y búsqueda vectorial."
+      },
+      "category": "datos",
+      "tags": [
+        "redis",
+        "cache",
+        "claves"
+      ],
+      "version": "1.0.0",
+      "author": "Redis",
+      "license": "MIT",
+      "homepage": "https://github.com/redis/mcp-redis",
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "--from",
+          "redis-mcp-server@latest",
+          "redis-mcp-server",
+          "--url",
+          "redis://localhost:6379/0"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "Redis en marcha",
+            "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/"
+          },
+          {
+            "name": "uv",
+            "url": "https://docs.astral.sh/uv/getting-started/installation/"
+          }
+        ],
+        "notes": "Ajusta la URL si tu Redis usa usuario o contraseña."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "coingecko",
+      "name": {
+        "es": "CoinGecko"
+      },
+      "summary": {
+        "es": "Precios, capitalización, volumen, histórico, trending y datos globales del mercado cripto."
+      },
+      "category": "web3",
+      "tags": [
+        "cripto",
+        "precios",
+        "mercado"
+      ],
+      "version": "1.0.0",
+      "author": "cyanheads",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/cyanheads/coingecko-mcp-server",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@cyanheads/coingecko-mcp-server"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Funciona sin clave; con clave gratuita amplía el límite de peticiones."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "foundry",
+      "name": {
+        "es": "Foundry"
+      },
+      "summary": {
+        "es": "Compila, prueba y despliega contratos Solidity con forge y cast desde el agente."
+      },
+      "category": "web3",
+      "tags": [
+        "solidity",
+        "foundry",
+        "contratos",
+        "testnet"
+      ],
+      "version": "1.0.0",
+      "author": "PraneshASP",
+      "license": "MIT",
+      "homepage": "https://github.com/PraneshASP/foundry-mcp-server",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@pranesh.asp/foundry-mcp-server"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "Foundry (forge, cast, anvil)",
+            "url": "https://book.getfoundry.sh/getting-started/installation"
+          }
+        ],
+        "notes": "Sin forge instalado el servidor arranca pero las herramientas fallan."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "solhint",
+      "name": {
+        "es": "Solhint"
+      },
+      "summary": {
+        "es": "Lint y autofix de contratos Solidity: estilo, seguridad y buenas prácticas con explicación de cada regla."
+      },
+      "category": "web3",
+      "tags": [
+        "solidity",
+        "lint",
+        "contratos",
+        "web3"
+      ],
+      "version": "1.0.0",
+      "author": "Solhint",
+      "license": "MIT",
+      "homepage": "https://github.com/protofire/solhint",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "solhint-mcp"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Sin claves; trabaja sobre ficheros .sol locales."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "accounting",
+      "name": {
+        "es": "Accounting AI"
+      },
+      "summary": {
+        "es": "Contabilidad de pyme: facturas, impuestos, pérdidas y ganancias y conciliación bancaria."
+      },
+      "category": "negocios",
+      "tags": [
+        "contabilidad",
+        "facturación",
+        "erp",
+        "finanzas"
+      ],
+      "version": "1.0.0",
+      "author": "MEOK AI Labs",
+      "license": "MIT",
+      "homepage": "https://www.npmjs.com/package/accounting-ai-mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "accounting-ai-mcp"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "uv",
+            "url": "https://docs.astral.sh/uv/getting-started/installation/"
+          }
+        ],
+        "notes": "La primera ejecución construye el entorno; el panel reintenta solo si tarda."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "mercadopago",
+      "name": {
+        "es": "Mercado Pago"
+      },
+      "summary": {
+        "es": "Servidor de Mercado Pago para LatAm: documentación de la API y apoyo en la integración de checkout."
+      },
+      "category": "negocios",
+      "tags": [
+        "pagos",
+        "mercadopago",
+        "latam"
+      ],
+      "version": "1.0.0",
+      "author": "Mercado Libre",
+      "license": "MIT",
+      "homepage": "https://github.com/mercadolibre/demo-mercadopago-mcp-server",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "mercadopago-mcp-server"
+        ]
+      },
+      "requirements": {
+        "keys": [
+          {
+            "name": "MERCADOPAGO_ACCESS_TOKEN",
+            "url": "https://www.mercadopago.com/developers/panel"
+          }
+        ],
+        "software": [],
+        "notes": "El demo oficial se centra en consultar documentación; para cobrar de verdad usa el SDK de Mercado Pago."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "paypal",
+      "name": {
+        "es": "PayPal"
+      },
+      "summary": {
+        "es": "Servidor oficial de PayPal: órdenes, pagos, facturas y suscripciones."
+      },
+      "category": "negocios",
+      "tags": [
+        "pagos",
+        "paypal",
+        "checkout"
+      ],
+      "version": "1.0.0",
+      "author": "PayPal",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/paypal/mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@paypal/mcp",
+          "--tools=all"
+        ]
+      },
+      "requirements": {
+        "keys": [
+          {
+            "name": "PAYPAL_ACCESS_TOKEN",
+            "url": "https://developer.paypal.com/api/rest/authentication/"
+          },
+          {
+            "name": "PAYPAL_ENVIRONMENT",
+            "url": "https://developer.paypal.com/api/rest/"
+          }
+        ],
+        "software": [],
+        "notes": "Usa el entorno sandbox mientras pruebas."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "stripe",
+      "name": {
+        "es": "Stripe (remoto)"
+      },
+      "summary": {
+        "es": "Servidor oficial de Stripe: productos, precios, pagos y suscripciones."
+      },
+      "category": "negocios",
+      "tags": [
+        "pagos",
+        "stripe",
+        "suscripciones"
+      ],
+      "version": "1.0.0",
+      "author": "Stripe",
+      "license": "MIT",
+      "homepage": "https://docs.stripe.com/mcp",
+      "transport": {
+        "type": "http",
+        "url": "https://mcp.stripe.com",
+        "authMode": "none"
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Requiere un flujo OAuth interactivo que el panel todavía no implementa: instálalo y autentícalo desde un cliente compatible."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "n8n",
+      "name": {
+        "es": "n8n"
+      },
+      "summary": {
+        "es": "Opera una instancia de n8n: crear, validar, probar y depurar flujos de trabajo desde el agente."
+      },
+      "category": "automatizacion",
+      "tags": [
+        "n8n",
+        "automatización",
+        "workflows"
+      ],
+      "version": "1.0.0",
+      "author": "czlonkowski",
+      "license": "MIT",
+      "homepage": "https://github.com/czlonkowski/n8n-mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "n8n-mcp"
+        ],
+        "env": {
+          "MCP_MODE": "stdio"
+        }
+      },
+      "requirements": {
+        "keys": [
+          {
+            "name": "N8N_API_URL",
+            "url": "https://docs.n8n.io/api/"
+          },
+          {
+            "name": "N8N_API_KEY",
+            "url": "https://docs.n8n.io/api/"
+          }
+        ],
+        "software": [
+          {
+            "name": "n8n (opcional: sin instancia funciona en modo documentación)",
+            "url": "https://docs.n8n.io/hosting/installation/npm/"
+          }
+        ],
+        "notes": "Sin instancia de n8n sigue sirviendo para consultar la documentación de nodos."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "esp-idf",
+      "name": {
+        "es": "ESP-IDF"
+      },
+      "summary": {
+        "es": "Cierra el ciclo de ESP32: compilar con idf.py, flashear con esptool y monitorizar el puerto serie."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "esp32",
+        "esp-idf",
+        "firmware",
+        "serie"
+      ],
+      "version": "1.0.0",
+      "author": "Maty403",
+      "license": "MIT",
+      "homepage": "https://github.com/Maty403/esp-idf-mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "python",
+        "args": [
+          "-m",
+          "esp_idf_mcp"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "ESP-IDF instalado (export.ps1) y el repo clonado con pip install .",
+            "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/"
+          }
+        ],
+        "notes": "Define IDF_PATH si la detección automática falla."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "ssh",
+      "name": {
+        "es": "SSH"
+      },
+      "summary": {
+        "es": "Ejecuta comandos y transfiere ficheros en servidores remotos por SSH, con lista blanca de comandos."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "ssh",
+        "vps",
+        "ubuntu",
+        "servidores"
+      ],
+      "version": "1.0.0",
+      "author": "fangjunjie",
+      "license": "MIT",
+      "homepage": "https://github.com/fangjunjie/ssh-mcp-server",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "@fangjunjie/ssh-mcp-server"
+        ]
+      },
+      "requirements": {
+        "keys": [
+          {
+            "name": "SSH_HOST",
+            "url": ""
+          },
+          {
+            "name": "SSH_USERNAME",
+            "url": ""
+          },
+          {
+            "name": "SSH_PRIVATE_KEY",
+            "url": ""
+          }
+        ],
+        "software": [],
+        "notes": "Necesita los datos de tu servidor: sin ellos el servidor se niega a arrancar."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "accessibility-scanner",
+      "name": {
+        "es": "Accessibility Scanner"
+      },
+      "summary": {
+        "es": "Escanea páginas con axe-core y devuelve los problemas de accesibilidad con su impacto y la regla incumplida."
+      },
+      "category": "web",
+      "tags": [
+        "accesibilidad",
+        "a11y",
+        "axe",
+        "auditoría"
+      ],
+      "version": "1.0.0",
+      "author": "justasmonkevicius",
+      "license": "MIT",
+      "homepage": "https://www.npmjs.com/package/mcp-accessibility-scanner",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "mcp-accessibility-scanner"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "Chrome o Edge instalado",
+            "url": "https://www.google.com/chrome/"
+          }
+        ],
+        "notes": "Usa el navegador del sistema; Docker es solo una alternativa, no un requisito."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "shadcn",
+      "name": {
+        "es": "shadcn/ui"
+      },
+      "summary": {
+        "es": "Da al agente el código fuente, los ejemplos y los bloques de shadcn/ui para construir interfaces React con Tailwind."
+      },
+      "category": "web",
+      "tags": [
+        "react",
+        "tailwind",
+        "componentes",
+        "ui"
+      ],
+      "version": "1.0.0",
+      "author": "shadcn",
+      "license": "MIT",
+      "homepage": "https://ui.shadcn.com/docs/mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "shadcn@latest",
+          "mcp"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "Node 18+",
+            "url": "https://nodejs.org/"
+          }
+        ],
+        "notes": "Se ejecuta dentro del proyecto donde quieras registrar componentes."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "huggingface",
+      "name": {
+        "es": "Hugging Face"
+      },
+      "summary": {
+        "es": "Busca modelos y datasets, consulta documentación y ejecuta tareas de inferencia desde el agente."
+      },
+      "category": "ia",
+      "tags": [
+        "ia",
+        "modelos",
+        "datasets",
+        "inferencia"
+      ],
+      "version": "1.0.0",
+      "author": "Hugging Face",
+      "license": "MIT",
+      "homepage": "https://huggingface.co/docs/hub/mcp",
+      "transport": {
+        "type": "http",
+        "url": "https://huggingface.co/mcp",
+        "authMode": "none"
+      },
+      "requirements": {
+        "keys": [],
+        "software": [],
+        "notes": "Servidor remoto; para las acciones autenticadas necesitas iniciar sesión OAuth con tu cuenta de Hugging Face."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "cpp-analyzer",
+      "name": {
+        "es": "C++ Analyzer (libclang)"
+      },
+      "summary": {
+        "es": "Analiza C y C++ con libclang: busca clases y funciones, jerarquías y grafo de llamadas sin depender del compilador."
+      },
+      "category": "programacion",
+      "tags": [
+        "c",
+        "c++",
+        "libclang",
+        "análisis"
+      ],
+      "version": "1.0.0",
+      "author": "kandrwmrtn",
+      "license": "MIT",
+      "homepage": "https://github.com/kandrwmrtn/cplusplus_mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "python",
+        "args": [
+          "-m",
+          "mcp_server.cpp_mcp_server"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "Python 3.10+ y el repo clonado (server_setup.bat crea el venv y descarga libclang)",
+            "url": "https://github.com/kandrwmrtn/cplusplus_mcp"
+          }
+        ],
+        "notes": "Instalación manual: clona el repo, ejecuta server_setup.bat y apunta el comando al python de su venv."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "phpcs",
+      "name": {
+        "es": "PHPCS"
+      },
+      "summary": {
+        "es": "Comprueba y corrige el estilo de PHP con PHP_CodeSniffer: phpcs_check y phpcbf_fix."
+      },
+      "category": "programacion",
+      "tags": [
+        "php",
+        "estilo",
+        "phpcs"
+      ],
+      "version": "1.0.0",
+      "author": "larspohlmann",
+      "license": "MIT",
+      "homepage": "https://github.com/larspohlmann/mcp-phpcs-server",
+      "transport": {
+        "type": "stdio",
+        "command": "php",
+        "args": [
+          "server.php"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "PHP y phpcs/phpcbf disponibles",
+            "url": "https://github.com/PHPCSStandards/PHP_CodeSniffer"
+          }
+        ],
+        "notes": "Clona el repo y ajusta la ruta del script; no necesita Composer."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "python-local",
+      "name": {
+        "es": "Python Local"
+      },
+      "summary": {
+        "es": "REPL de Python persistente por sesión: ejecuta fragmentos, conserva variables y devuelve stdout y stderr."
+      },
+      "category": "programacion",
+      "tags": [
+        "python",
+        "repl",
+        "ejecución"
+      ],
+      "version": "1.0.0",
+      "author": "alec2435",
+      "license": "MIT",
+      "homepage": "https://github.com/alec2435/python_mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "python_local"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "uv",
+            "url": "https://docs.astral.sh/uv/getting-started/installation/"
+          }
+        ],
+        "notes": "El intérprete que use uvx es el del entorno."
+      },
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "serena",
+      "name": {
+        "es": "Serena (LSP multi-lenguaje)"
+      },
+      "summary": {
+        "es": "Navegación semántica y refactor sobre el código real usando servidores de lenguaje: símbolos, referencias y renombrado en C/C++, Python, PHP, Java, TypeScript y más."
+      },
+      "category": "programacion",
+      "tags": [
+        "lsp",
+        "refactor",
+        "c++",
+        "python",
+        "php",
+        "java"
+      ],
+      "version": "1.0.0",
+      "author": "oraios",
+      "license": "MIT",
+      "homepage": "https://github.com/oraios/serena",
+      "transport": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "--from",
+          "serena-agent",
+          "serena",
+          "start-mcp-server",
+          "--context",
+          "ide-assistant"
+        ]
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "uv",
+            "url": "https://docs.astral.sh/uv/getting-started/installation/"
+          }
+        ],
+        "notes": "Configura el proyecto activo tras instalar; habla con clangd/pyright/phpactor según el lenguaje."
+      },
+      "verified": "2026-12-04"
+    }
+  ]
+}
