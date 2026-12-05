@@ -10,7 +10,7 @@ author: Mindrally (traducción: Program13CU)
 
 # Buenas prácticas de Redis
 
-Directrices para caché, estructuras de datos y operaciones clave-valor de alto rendimiento.
+Directrices para caché, estructuras de datos y operaciones clave-valor de alto rendimiento. En los ejemplos, el separador «·» indica comandos distintos que se ejecutan por separado.
 
 ## Cuándo usar
 
@@ -43,24 +43,24 @@ queue:email:pending   session:abc123def456   rate_limit:api:user:1234
 
 ```redis
 SET cache:user:1234 '{"name":"John","email":"john@example.com"}' EX 3600
-INCR stats:pageviews:homepage ; INCRBY stats:downloads:file123 5 ; SETNX lock:resource:456 "owner:abc" EX 30
+INCR stats:pageviews:homepage · INCRBY stats:downloads:file123 5 · SETNX lock:resource:456 "owner:abc" EX 30
 
 HSET user:1234 name "John Doe" email "john@example.com" created_at "2024-01-15"
-HGET user:1234 email ; HMGET user:1234 name email ; HINCRBY user:1234 login_count 1 ; HGETALL user:1234
+HGET user:1234 email · HMGET user:1234 name email · HINCRBY user:1234 login_count 1 · HGETALL user:1234
 
-LPUSH queue:emails '{"to":"user@example.com","subject":"Welcome"}' ; RPOP queue:emails ; BRPOP queue:emails 30
-LPUSH user:1234:activity "viewed product 567" ; LTRIM user:1234:activity 0 99 ; LRANGE user:1234:activity 0 9
+LPUSH queue:emails '{"to":"user@example.com","subject":"Welcome"}' · RPOP queue:emails · BRPOP queue:emails 30
+LPUSH user:1234:activity "viewed product 567" · LTRIM user:1234:activity 0 99 · LRANGE user:1234:activity 0 9
 
-SADD user:1234:interests "technology" "music" "travel" ; SISMEMBER user:1234:interests "music"
-SINTER user:1234:interests user:5678:interests ; SADD online:users "user:1234" ; SREM online:users "user:1234" ; SMEMBERS online:users
+SADD user:1234:interests "technology" "music" "travel" · SISMEMBER user:1234:interests "music"
+SINTER user:1234:interests user:5678:interests · SADD online:users "user:1234" · SREM online:users "user:1234" · SMEMBERS online:users
 
-ZADD leaderboard:game1 1500 "player:123" 2000 "player:456" ; ZREVRANGE leaderboard:game1 0 9 WITHSCORES
-ZREVRANK leaderboard:game1 "player:123" ; ZADD events:user:1234 1705329600 "login"
+ZADD leaderboard:game1 1500 "player:123" 2000 "player:456" · ZREVRANGE leaderboard:game1 0 9 WITHSCORES
+ZREVRANK leaderboard:game1 "player:123" · ZADD events:user:1234 1705329600 "login"
 ZRANGEBYSCORE events:user:1234 1705329600 1705333200
 
-XADD events:orders * customer_id 1234 product_id 567 amount 99.99 ; XREAD COUNT 10 STREAMS events:orders 0
+XADD events:orders * customer_id 1234 product_id 567 amount 99.99 · XREAD COUNT 10 STREAMS events:orders 0
 XGROUP CREATE events:orders order-processors $ MKSTREAM
-XREADGROUP GROUP order-processors worker1 COUNT 10 STREAMS events:orders > ; XACK events:orders order-processors 1234567890-0
+XREADGROUP GROUP order-processors worker1 COUNT 10 STREAMS events:orders > · XACK events:orders order-processors 1234567890-0
 ```
 
 ## Patrones de caché
@@ -90,16 +90,16 @@ SMEMBERS cache:tags:user:1234                # después borra cada clave
 - Usa `MULTI`/`EXEC` con `WATCH` para bloqueo optimista y scripts Lua para operaciones atómicas complejas.
 
 ```redis
-SET cache:data:123 "value" EX 3600 ; EXPIRE cache:data:123 3600 ; TTL cache:data:123 ; PERSIST cache:data:123
-INFO memory ; MEMORY USAGE cache:large:object
-CONFIG SET maxmemory 2gb ; CONFIG SET maxmemory-policy allkeys-lru
+SET cache:data:123 "value" EX 3600 · EXPIRE cache:data:123 3600 · TTL cache:data:123 · PERSIST cache:data:123
+INFO memory · MEMORY USAGE cache:large:object
+CONFIG SET maxmemory 2gb · CONFIG SET maxmemory-policy allkeys-lru
 
-MULTI ; INCR stats:views ; LPUSH recent:views "page:123" ; EXEC
-WATCH user:1234:balance ; balance = GET user:1234:balance
-MULTI ; SET user:1234:balance (balance - 100) ; EXEC
+MULTI · INCR stats:views · LPUSH recent:views "page:123" · EXEC
+WATCH user:1234:balance · balance = GET user:1234:balance
+MULTI · SET user:1234:balance (balance - 100) · EXEC
 
 PUBLISH channel:notifications '{"type":"alert","message":"New order"}'
-SUBSCRIBE channel:notifications ; PSUBSCRIBE channel:*
+SUBSCRIBE channel:notifications · PSUBSCRIBE channel:*
 EVAL "return redis.call('GET', KEYS[1])" 1 mykey
 ```
 
@@ -130,7 +130,7 @@ pool = redis.ConnectionPool(host='localhost', port=6379, max_connections=50,
                             socket_timeout=5, socket_connect_timeout=5)
 redis_client = redis.Redis(connection_pool=pool)
 pipe = redis.pipeline()          # pipelining
-pipe.get("key1") ; pipe.get("key2") ; pipe.set("key3", "value") ; results = pipe.execute()
+pipe.get("key1") · pipe.get("key2") · pipe.set("key3", "value") · results = pipe.execute()
 ```
 
 ## Origen y licencia
