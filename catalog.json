@@ -209,6 +209,15 @@
       "description": {
         "es": "Machine learning, deep learning, LLM, RAG, visión por computador y ajuste de hiperparámetros."
       }
+    },
+    {
+      "id": "creatividad",
+      "title": {
+        "es": "Creación literaria y narrativa"
+      },
+      "description": {
+        "es": "Historias, personajes, mundos y tramas: de la premisa suelta al texto final, con estructura y arcos."
+      }
     }
   ],
   "skills": [
@@ -6189,6 +6198,75 @@
       "files": [
         "SKILL.md",
         "scripts/savings_goals.py"
+      ]
+    },
+    {
+      "id": "historias-creativas",
+      "name": {
+        "es": "Historias creativas"
+      },
+      "summary": {
+        "es": "Convierte un contexto simple, aunque sea una sola frase, en una historia completa: premisa, tema, personajes con arco, mundo con reglas, estructura por actos y el texto narrado o dialogado. Usala cuando pidan 'crea una historia', 'escribeme un relato', 'inventa una trama', 'una novela sobre...', 'hazme un cuento', 'una historia estilo anime/manga', 'desarrolla esta idea', 'dame personajes y mundo' o 'quiero una historia donde...'. Tambien para continuar, reescribir o cerrar una historia ya empezada."
+      },
+      "category": "creatividad",
+      "tags": [
+        "relato",
+        "novela",
+        "cuento",
+        "trama",
+        "personajes",
+        "worldbuilding",
+        "anime",
+        "manga",
+        "narrativa"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/historias-creativas",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "webtoon-a-video-narrado",
+      "name": {
+        "es": "Webtoon o manga en PDF a video narrado"
+      },
+      "summary": {
+        "es": "Convierte un PDF de webtoon, manga, manhwa o comic en un video narrado: extrae las paginas, segmenta las vinietas, las ordena segun el sentido de lectura, escribe la narracion, mueve cada imagen con un zoom o paneo ligero (efecto Ken Burns) y monta voz, subtitulos, musica y render. Usala cuando den un PDF de manga, webtoon, manhwa o comic y pidan 'recrea las escenas', 'convierte esto en video', 'haz un video narrado', 'quiero el comic con voz', 'anima las vinietas' o 'un resumen en video de este manga'."
+      },
+      "category": "video",
+      "tags": [
+        "webtoon",
+        "manga",
+        "manhwa",
+        "comic",
+        "pdf",
+        "video",
+        "narracion",
+        "voz",
+        "ken burns",
+        "subtitulos"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/webtoon-a-video-narrado",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/paneles.py",
+        "scripts/narracion_a_srt.py"
       ]
     }
   ]

@@ -94,7 +94,7 @@ Las cuatro provienen de **Joel Lewis** (`JoelLewis/finance_skills`, MIT) y se di
 
 ## Packs temáticos propios
 
-Además del catálogo financiero, el repositorio incluye **98 skills propias** que cubren oficios técnicos completos. Están escritas en español, pensadas para el entorno de este equipo (Windows, con Node y Python locales en `C:\laragon\bin`) y **ninguna depende de Docker**.
+Además del catálogo financiero, el repositorio incluye **105 skills propias** que cubren oficios técnicos completos. Están escritas en español, pensadas para el entorno de este equipo (Windows, con Node y Python locales en `C:\laragon\bin`) y **ninguna depende de Docker**.
 
 | Categoría | Skills | Contenido |
 |---|---|---|
@@ -106,8 +106,11 @@ Además del catálogo financiero, el repositorio incluye **98 skills propias** q
 | `datos` | 9 | MySQL, PostgreSQL, Redis, MongoDB, modelado, APIs y automatización |
 | `infraestructura` | 4 | VPS con Ubuntu, ESP32, Kubernetes y Terraform |
 | `negocios` | 4 | Economía y gestión, construir un ERP, pasarelas de pago, compras en tiendas online |
+| `video` | 4 | Guiones de vídeo horizontal y vertical, uso y diagnóstico de HyperFrames, y **webtoon o manga en PDF a vídeo narrado** |
+| `desarrollo-movil` | 2 | App Inventor offline y B4A |
 | `web3-cripto` | 2 | Criptomonedas, web3 y tokens |
 | `marketing` | 7 | Redes sociales, automatización, APIs no oficiales, SEO técnico, gestión SEO, redacción técnica |
+| `creatividad` | 1 | **Historias creativas**: de un contexto simple a una historia completa con premisa, personajes, mundo y estructura |
 
 ### Origen del contenido
 
