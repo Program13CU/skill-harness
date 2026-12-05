@@ -93,18 +93,43 @@ Las cuatro provienen de **Joel Lewis** (`JoelLewis/finance_skills`, MIT) y se di
 
 ## Packs temáticos propios
 
-Además del catálogo financiero, el repositorio incluye **38 skills propias** (autoría `Program13CU`, MIT) que cubren oficios técnicos completos. Están escritas en español, pensadas para el entorno de este equipo (Windows, con Node y Python locales en `C:\laragon\bin`) y **ninguna depende de Docker**.
+Además del catálogo financiero, el repositorio incluye **98 skills propias** que cubren oficios técnicos completos. Están escritas en español, pensadas para el entorno de este equipo (Windows, con Node y Python locales en `C:\laragon\bin`) y **ninguna depende de Docker**.
 
 | Categoría | Skills | Contenido |
 |---|---|---|
-| `programacion` | 7 | C, C++, Python, PHP, Java, .NET y migración entre lenguajes |
-| `diseno` | 6 | GUI de escritorio, UI/UX web, iconos e imágenes, Lottie, After Effects, vídeo |
-| `seguridad` | 7 | APK con apktool, Frida, ingeniería inversa, ciberseguridad, auditoría y comparación de antivirus, auditoría web |
-| `datos` | 5 | Bases de datos, integración de APIs, automatización de navegadores, automatización de procesos, entrenamiento de modelos |
-| `infraestructura` | 2 | VPS con Ubuntu, ESP32 |
+| `programacion` | 18 | C, C++, Python, PHP, Java, .NET, Go, Rust, C#, TypeScript, SQL, migración entre lenguajes y estándares por lenguaje |
+| `web` | 11 | React, Next.js, Vue, Svelte, Tailwind, CSS, HTML, Django REST, accesibilidad y desarrollo web moderno |
+| `ia` | 10 | Machine learning, deep learning, LLM, LangChain, Transformers, PyTorch, TensorFlow, NLP, visión por computador y AutoML |
+| `seguridad` | 21 | APK, Frida, Ghidra, IDA, radare2, malware, forense, threat hunting, Active Directory, seguridad de APIs, auditoría de código, antivirus y auditoría web |
+| `diseno` | 12 | GUI de escritorio, UI/UX, sistemas de diseño, Figma, responsivo, iconos, Lottie, After Effects y vídeo |
+| `datos` | 9 | MySQL, PostgreSQL, Redis, MongoDB, modelado, APIs y automatización |
+| `infraestructura` | 4 | VPS con Ubuntu, ESP32, Kubernetes y Terraform |
 | `negocios` | 4 | Economía y gestión, construir un ERP, pasarelas de pago, compras en tiendas online |
 | `web3-cripto` | 2 | Criptomonedas, web3 y tokens |
-| `marketing` | 5 | Redes sociales, automatización de publicación, APIs no oficiales, auditoría SEO, gestión SEO |
+| `marketing` | 7 | Redes sociales, automatización, APIs no oficiales, SEO técnico, gestión SEO, redacción técnica |
+
+### Origen del contenido
+
+| Origen | Licencia | Cómo llegó |
+|---|---|---|
+| Finanzas (Joel Lewis, `JoelLewis/finance_skills`) | MIT | Traducidas del catálogo original |
+| Oficios propios (`Program13CU`) | MIT | Redactadas para este repositorio |
+| `Mindrally/skills` (50 skills) | Apache-2.0 | Traducidas y condensadas con `tools/market-harvest.mjs` |
+| `zhaoxuya520/reverse-skill` (10 skills) | MIT | Traducidas y condensadas con `tools/market-harvest.mjs` |
+
+Cada skill traducida conserva la autoría y la licencia originales en el `frontmatter` y cierra con una sección **Origen y licencia** que apunta a la URL cruda del archivo del que salió.
+
+### Refrescar el catálogo desde mcpmarket.com
+
+`tools/market-harvest.mjs` explota que el leaderboard y las páginas de categoría del mercado llegan **renderizados en el servidor** (el buscador no: es JavaScript, y la API interna responde 403). Escribe en `work/market/`:
+
+```
+node tools/market-harvest.mjs cards     # tarjetas de 15 categorías + leaderboard
+node tools/market-harvest.mjs enrich    # ficha de cada skill: repo, commit y ruta de origen
+node tools/market-harvest.mjs fetch     # descarga el SKILL.md de las que tengan repo público
+```
+
+Es reanudable y respeta el ritmo del sitio (`MARKET_PACE_MS`, por defecto 1500 ms; ante un 403 espera y reintenta). Añadir una remesa nueva es: `fetch` → traducir → `work/make-fragments.mjs` → `tools/merge-catalog.mjs`.
 
 Cada skill sigue el mismo contrato que las financieras: `skills/<id>/SKILL.md` con frontmatter (`name`, `description`, `category`, `tags`) y su entrada en `catalog.json`.
 

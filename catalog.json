@@ -1,7 +1,7 @@
 {
   "format": "skill-harness/1",
   "id": "skill-harness",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "title": {
     "es": "Skill Harness"
   },
@@ -191,9 +191,56 @@
       "description": {
         "es": "Estrategia de contenidos y automatizacion de publicacion en redes sociales."
       }
+    },
+    {
+      "id": "web",
+      "title": {
+        "es": "Desarrollo web"
+      },
+      "description": {
+        "es": "React, Next.js, Vue, Svelte, Tailwind, CSS, HTML y APIs del lado servidor."
+      }
+    },
+    {
+      "id": "ia",
+      "title": {
+        "es": "Inteligencia artificial"
+      },
+      "description": {
+        "es": "Machine learning, deep learning, LLM, RAG, visión por computador y ajuste de hiperparámetros."
+      }
     }
   ],
   "skills": [
+    {
+      "id": "accesibilidad-a11y",
+      "name": {
+        "es": "Accesibilidad web (a11y)"
+      },
+      "summary": {
+        "es": "Buenas prácticas de accesibilidad web (a11y) según WCAG: HTML semántico, ARIA, contraste, foco y navegación por teclado; actívala al construir o auditar una interfaz para que sea usable por todas las personas."
+      },
+      "category": "diseno",
+      "tags": [
+        "accesibilidad",
+        "a11y",
+        "wcag",
+        "aria",
+        "lectores-de-pantalla"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/accesibilidad-a11y",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
     {
       "id": "after-effects",
       "name": {
@@ -218,6 +265,35 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/after-effects",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "analisis-malware",
+      "name": {
+        "es": "Análisis de malware"
+      },
+      "summary": {
+        "es": "Análisis de malware sospechoso en seis fases (triaje, desempacado e IAT, estático, dinámico en sandbox, reglas YARA y Sigma, extracción de IOC) con detección de anti-análisis. Actívala al analizar una muestra, escribir reglas de detección o extraer indicadores."
+      },
+      "category": "seguridad",
+      "tags": [
+        "malware",
+        "yara",
+        "sigma",
+        "sandbox",
+        "ioc"
+      ],
+      "version": "1.0.0",
+      "author": "zhaoxuya520 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/analisis-malware",
         "ref": "main"
       },
       "files": [
@@ -256,6 +332,64 @@
       ]
     },
     {
+      "id": "apk-reverse",
+      "name": {
+        "es": "APK 逆向 CLI 作业规范"
+      },
+      "summary": {
+        "es": "Ingeniería inversa de APKs de Android en CLI: desempaquetado, descompilación Java, edición de smali, reempaquetado, Hook dinámico con Frida y salto a análisis nativo (.so). Actívala al analizar o modificar una app Android empaquetada."
+      },
+      "category": "seguridad",
+      "tags": [
+        "android",
+        "apk",
+        "jadx",
+        "apktool",
+        "frida"
+      ],
+      "version": "1.0.0",
+      "author": "zhaoxuya520 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/apk-reverse",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "ataques-active-directory",
+      "name": {
+        "es": "Seguridad de Windows / Active Directory"
+      },
+      "summary": {
+        "es": "Seguridad autorizada de Windows y Active Directory: enumeración de identidades, Kerberoasting, AS-REP, delegación, ataques a AD CS (ESC1–ESC8), rutas de BloodHound, NTLM Relay y escalada de privilegios de dominio. Actívala en pruebas de penetración de dominio con alcance autorizado."
+      },
+      "category": "seguridad",
+      "tags": [
+        "active-directory",
+        "kerberos",
+        "bloodhound",
+        "adcs",
+        "ntlm-relay"
+      ],
+      "version": "1.0.0",
+      "author": "zhaoxuya520 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/ataques-active-directory",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "auditoria-antivirus",
       "name": {
         "es": "Auditoria antivirus"
@@ -279,6 +413,35 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/auditoria-antivirus",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "auditoria-de-codigo",
+      "name": {
+        "es": "Auditoría de seguridad de código fuente"
+      },
+      "summary": {
+        "es": "Auditoría de seguridad de código fuente autorizada con SAST: modelo de amenazas, Semgrep/CodeQL/Bandit/gosec, búsqueda de APIs peligrosas, inyecciones, fallos de autorización y criptografía mal usada, con verificación manual y propuesta de arreglo. Actívala al revisar un repositorio o un diff."
+      },
+      "category": "seguridad",
+      "tags": [
+        "code-audit",
+        "sast",
+        "semgrep",
+        "codeql",
+        "revision-de-codigo"
+      ],
+      "version": "1.0.0",
+      "author": "zhaoxuya520 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/auditoria-de-codigo",
         "ref": "main"
       },
       "files": [
@@ -440,6 +603,34 @@
       ]
     },
     {
+      "id": "automl-hiperparametros",
+      "name": {
+        "es": "AutoML y Optimización de Hiperparámetros"
+      },
+      "summary": {
+        "es": "Buenas prácticas de AutoML y búsqueda de hiperparámetros con Optuna, Ray Tune y PyCaret (espacio de búsqueda, validación y prevención de fugas); actívala al ajustar hiperparámetros, montar una búsqueda distribuida con pruning o evaluar si un resultado de AutoML es apto para producción."
+      },
+      "category": "ia",
+      "tags": [
+        "automl",
+        "optuna",
+        "ray-tune",
+        "hiperparametros"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/automl-hiperparametros",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "bases-de-datos",
       "name": {
         "es": "Manejo de bases de datos"
@@ -593,6 +784,34 @@
       ]
     },
     {
+      "id": "computer-vision-opencv",
+      "name": {
+        "es": "Desarrollo de Visión por Computador y OpenCV"
+      },
+      "summary": {
+        "es": "Guía experta de visión por computador con OpenCV, PyTorch y deep learning para imagen y vídeo; actívala al procesar o transformar imágenes, detectar características y objetos, o montar pipelines de vídeo."
+      },
+      "category": "ia",
+      "tags": [
+        "computer-vision",
+        "opencv",
+        "pytorch",
+        "video"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/computer-vision-opencv",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "construir-erp",
       "name": {
         "es": "Construir un ERP profesional"
@@ -715,6 +934,295 @@
       ]
     },
     {
+      "id": "css-estandares",
+      "name": {
+        "es": "Estándares de desarrollo CSS"
+      },
+      "summary": {
+        "es": "Buenas prácticas de CSS: técnicas modernas de maquetación, unidades y tipografía, variables y theming, convención BEM, control de especificidad, rendimiento, compatibilidad y accesibilidad. Actívala al escribir o refactorizar hojas de estilo, al definir tokens de diseño o al diagnosticar problemas de cascada y especifi"
+      },
+      "category": "web",
+      "tags": [
+        "css",
+        "flexbox",
+        "grid",
+        "bem",
+        "accesibilidad"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/css-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "name": {
+        "es": "Deep Learning"
+      },
+      "summary": {
+        "es": "Guía de desarrollo, entrenamiento y optimización de redes neuronales profundas; actívala al diseñar arquitecturas, montar pipelines de entrenamiento multi-GPU o depurar gradientes y memoria."
+      },
+      "category": "ia",
+      "tags": [
+        "deep-learning",
+        "redes-neuronales",
+        "entrenamiento",
+        "gpu"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/deep-learning",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "desarrollo-frontend",
+      "name": {
+        "es": "Desarrollo front-end"
+      },
+      "summary": {
+        "es": "Experiencia de desarrollador front-end senior en ReactJS, NextJS, JavaScript, TypeScript, HTML, CSS y frameworks modernos de UI/UX; actívala al escribir, revisar o completar código front-end."
+      },
+      "category": "web",
+      "tags": [
+        "frontend",
+        "react",
+        "nextjs",
+        "typescript",
+        "tailwind"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/desarrollo-frontend",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "desarrollo-web-moderno",
+      "name": {
+        "es": "Desarrollo web moderno"
+      },
+      "summary": {
+        "es": "Buenas prácticas de desarrollo web moderno con TypeScript, Next.js 14, React Server Components, Supabase, GraphQL y Tailwind CSS, incluyendo arquitectura, manejo de errores, datos y pruebas. Actívala al montar la arquitectura de una app web moderna o al integrar Supabase, GraphQL y RSC."
+      },
+      "category": "web",
+      "tags": [
+        "nextjs",
+        "typescript",
+        "supabase",
+        "graphql",
+        "react-server-components"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/desarrollo-web-moderno",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "devsecops",
+      "name": {
+        "es": "Seguridad / DevSecOps"
+      },
+      "summary": {
+        "es": "Integra seguridad en el ciclo de vida del software (SSDLC/AppSec): gestión de secretos, validación de entrada, higiene de dependencias, autenticación y herramientas de CI/CD (SAST, SCA, DAST, escaneo de secretos e IaC). Actívala al escribir código que trata credenciales, input de usuario, consultas a base de datos o au"
+      },
+      "category": "seguridad",
+      "tags": [
+        "devsecops",
+        "ssdlc",
+        "appsec",
+        "ci-cd",
+        "sast"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/devsecops",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "diseno-responsivo",
+      "name": {
+        "es": "Diseño responsive"
+      },
+      "summary": {
+        "es": "Directrices de diseño web responsive (enfoque mobile-first, layouts flexibles, media queries, imágenes adaptativas y objetivos táctiles); actívala al maquetar o revisar una interfaz para que funcione en cualquier tamaño de pantalla."
+      },
+      "category": "diseno",
+      "tags": [
+        "responsive",
+        "mobile-first",
+        "media-queries",
+        "css-grid",
+        "imagenes-responsive"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/diseno-responsivo",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "diseno-ui",
+      "name": {
+        "es": "Diseño de interfaz (UI)"
+      },
+      "summary": {
+        "es": "Buenas prácticas de diseño de interfaz (jerarquía visual, interacción, accesibilidad, responsive y rendimiento); actívala al crear o revisar la UI de una aplicación web."
+      },
+      "category": "diseno",
+      "tags": [
+        "ui",
+        "diseno-visual",
+        "accesibilidad",
+        "responsive",
+        "wcag"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/diseno-ui",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "diseno-ux",
+      "name": {
+        "es": "Diseño de experiencia (UX)"
+      },
+      "summary": {
+        "es": "Principios de diseño de experiencia (investigación, arquitectura de la información, carga cognitiva y diseño emocional); actívala al diseñar o evaluar la experiencia de usuario de un producto digital."
+      },
+      "category": "diseno",
+      "tags": [
+        "ux",
+        "investigacion-de-usuarios",
+        "arquitectura-de-informacion",
+        "usabilidad",
+        "microcopy"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/diseno-ux",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "django-rest-api",
+      "name": {
+        "es": "Desarrollo de API REST con Django"
+      },
+      "summary": {
+        "es": "Pautas completas para desarrollar APIs REST con Django REST Framework: estructura del proyecto, vistas, modelos, serializers, autenticación JWT, permisos, rendimiento y manejo consistente de errores. Actívala al diseñar o revisar endpoints, serializers o modelos de una API en Django/DRF."
+      },
+      "category": "web",
+      "tags": [
+        "django",
+        "rest-api",
+        "drf",
+        "jwt",
+        "backend"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/django-rest-api",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "dotnet-moderno",
+      "name": {
+        "es": "Estándares de desarrollo .NET"
+      },
+      "summary": {
+        "es": "Aplica estándares de backend .NET moderno con C#, ASP.NET Core y Entity Framework Core: arquitectura limpia, APIs RESTful, async/await, DI, caché, validación y seguridad; actívala al escribir o revisar código de backend .NET."
+      },
+      "category": "programacion",
+      "tags": [
+        "dotnet",
+        "aspnet-core",
+        "entity-framework",
+        "api-rest",
+        "csharp"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/dotnet-moderno",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "economia-negocios-erp",
       "name": {
         "es": "Economia, negocios y gestion empresarial"
@@ -777,6 +1285,295 @@
       ]
     },
     {
+      "id": "estandares-cpp",
+      "name": {
+        "es": "Estándares de desarrollo C++"
+      },
+      "summary": {
+        "es": "Aplica estándares de C++ moderno (C++17/20): convenciones, punteros inteligentes, RAII, seguridad de búfer, concurrencia, pruebas y build con CMake; actívala al escribir o revisar C++ o al diseñar APIs de alto rendimiento."
+      },
+      "category": "programacion",
+      "tags": [
+        "cpp",
+        "raii",
+        "cmake",
+        "sanitizers",
+        "memoria"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/estandares-cpp",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "estandares-csharp",
+      "name": {
+        "es": "Estándares de desarrollo C#"
+      },
+      "summary": {
+        "es": "Aplica estándares de C# moderno y .NET: convenciones, características de C# 10+, LINQ, inyección de dependencias, seguridad, pruebas, Blazor y Unity; actívala al escribir o revisar código C#."
+      },
+      "category": "programacion",
+      "tags": [
+        "csharp",
+        "dotnet",
+        "blazor",
+        "unity",
+        "linq"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/estandares-csharp",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "estandares-go",
+      "name": {
+        "es": "Estándares de Go (Golang)"
+      },
+      "summary": {
+        "es": "Aplica estándares de Go/Golang idiomático (1.22+) para APIs, microservicios y arquitectura limpia: organización modular, net/http, errores envueltos, concurrencia y testing; actívala al escribir o revisar código Go."
+      },
+      "category": "programacion",
+      "tags": [
+        "go",
+        "golang",
+        "microservicios",
+        "api-rest",
+        "concurrencia"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/estandares-go",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "estandares-java",
+      "name": {
+        "es": "Estándares de Java"
+      },
+      "summary": {
+        "es": "Aplica estándares de Java moderno (17+) con Spring Boot 3.x, Quarkus, capas, DTOs y pruebas; actívala al escribir o revisar código Java, diseñar APIs REST o montar un servicio empresarial."
+      },
+      "category": "programacion",
+      "tags": [
+        "java",
+        "spring-boot",
+        "quarkus",
+        "junit",
+        "api-rest"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/estandares-java",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "estandares-php",
+      "name": {
+        "es": "Estándares de desarrollo PHP"
+      },
+      "summary": {
+        "es": "Aplica estándares de PHP 8.1+ con principios SOLID, PSR-12, tipado estricto, Composer/PSR-4, seguridad y pruebas con PHPUnit; actívala al escribir, revisar o modernizar código PHP."
+      },
+      "category": "programacion",
+      "tags": [
+        "php",
+        "psr-12",
+        "composer",
+        "solid",
+        "phpunit"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/estandares-php",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "estandares-python",
+      "name": {
+        "es": "Estándares de Python"
+      },
+      "summary": {
+        "es": "Aplica estándares de desarrollo Python moderno (PEP 8, tipado, asincronía, Django/FastAPI/Flask, análisis de datos); actívala al escribir, revisar o estructurar código Python o al montar un proyecto de datos o web."
+      },
+      "category": "programacion",
+      "tags": [
+        "python",
+        "pep8",
+        "fastapi",
+        "django",
+        "datos"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/estandares-python",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "estandares-rust",
+      "name": {
+        "es": "Estándares de Rust"
+      },
+      "summary": {
+        "es": "Aplica estándares de Rust seguro y de alto rendimiento: modelo de propiedad, Result/Option, asincronía con tokio, concurrencia estructurada y pruebas; actívala al escribir o revisar código Rust o al depurar problemas de ownership."
+      },
+      "category": "programacion",
+      "tags": [
+        "rust",
+        "tokio",
+        "async",
+        "memoria",
+        "ownership"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/estandares-rust",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "estandares-typescript",
+      "name": {
+        "es": "Estándares de TypeScript"
+      },
+      "summary": {
+        "es": "Aplica estándares de TypeScript seguro y limpio: convenciones de nombres, tipos precisos sin any, funciones cortas, inmutabilidad y manejo de errores; actívala al escribir o revisar código TypeScript o al definir tipos de un proyecto."
+      },
+      "category": "programacion",
+      "tags": [
+        "typescript",
+        "tipos",
+        "convenciones",
+        "clean-code",
+        "jsdoc"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/estandares-typescript",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "figma-integracion",
+      "name": {
+        "es": "Integración con Figma"
+      },
+      "summary": {
+        "es": "Integra diseños de Figma en el flujo de desarrollo (extracción de estilos, mapeo de componentes, recursos y servidores MCP); actívala al implementar en código un diseño de Figma o al conectar Figma con el entorno de desarrollo."
+      },
+      "category": "diseno",
+      "tags": [
+        "figma",
+        "design-to-code",
+        "mcp",
+        "design-tokens",
+        "handoff"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/figma-integracion",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "forense-digital",
+      "name": {
+        "es": "Forense digital y artefactos de IR"
+      },
+      "summary": {
+        "es": "Forense digital y respuesta a incidentes autorizada: análisis de volcados de memoria con Volatility, líneas de tiempo de disco, investigación de PCAP y triaje de artefactos de host con preservación de evidencia. Actívala al investigar un incidente o reconstruir qué ocurrió."
+      },
+      "category": "seguridad",
+      "tags": [
+        "forense",
+        "volatility",
+        "pcap",
+        "respuesta-a-incidentes"
+      ],
+      "version": "1.0.0",
+      "author": "zhaoxuya520 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/forense-digital",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "frida-intercepcion",
       "name": {
         "es": "Frida: intercepcion e instrumentacion"
@@ -831,6 +1628,34 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/gestion-seo",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "ghidra-reverse",
+      "name": {
+        "es": "Ingeniería inversa con Ghidra"
+      },
+      "summary": {
+        "es": "Ingeniería inversa libre con Ghidra (GUI o headless): descompilación, referencias cruzadas, scripting y flujos opcionales con MCP de Ghidra cuando no hay IDA o se busca análisis por lotes. Actívala para revertir binarios con herramientas open source."
+      },
+      "category": "seguridad",
+      "tags": [
+        "ghidra",
+        "reverse-engineering",
+        "headless",
+        "descompilador"
+      ],
+      "version": "1.0.0",
+      "author": "zhaoxuya520 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/ghidra-reverse",
         "ref": "main"
       },
       "files": [
@@ -929,6 +1754,35 @@
       ]
     },
     {
+      "id": "html-estandares",
+      "name": {
+        "es": "Estándares de desarrollo HTML"
+      },
+      "summary": {
+        "es": "Pautas de HTML semántico: estructura del documento, elementos interactivos, formularios, medios, atributos ARIA, rendimiento y uso de HTMX y Bootstrap. Actívala al escribir o revisar marcado HTML, al resolver accesibilidad y SEO de la estructura, o al integrar interactividad con HTMX."
+      },
+      "category": "web",
+      "tags": [
+        "html",
+        "semantica",
+        "accesibilidad",
+        "aria",
+        "htmx"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/html-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "iconos-e-imagenes",
       "name": {
         "es": "Iconos e imagenes"
@@ -952,6 +1806,35 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/iconos-e-imagenes",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "ida-reverse",
+      "name": {
+        "es": "Análisis de binarios con IDA Pro"
+      },
+      "summary": {
+        "es": "Análisis de binarios con IDA Pro y su servidor MCP (idalib): abrir exe/dll/so/elf/macho/sys, descompilar, seguir xrefs, depurar y parchear ASM, gestionando el supervisor HTTP con los scripts del skill. Actívala siempre que haya que analizar un binario, incluso si el usuario no menciona IDA ni reversing."
+      },
+      "category": "seguridad",
+      "tags": [
+        "ida-pro",
+        "mcp",
+        "idalib",
+        "reverse-engineering",
+        "descompilador"
+      ],
+      "version": "1.0.0",
+      "author": "zhaoxuya520 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/ida-reverse",
         "ref": "main"
       },
       "files": [
@@ -1051,6 +1934,120 @@
       ]
     },
     {
+      "id": "jwt-seguridad",
+      "name": {
+        "es": "Seguridad con JWT"
+      },
+      "summary": {
+        "es": "Implementa autenticación con JSON Web Token (JWT) con firma asimétrica, validación estricta de claims, rotación de claves y refresh tokens. Actívala al crear, validar o almacenar tokens JWT, al configurar middleware de autenticación o al auditar un flujo de tokens existente."
+      },
+      "category": "seguridad",
+      "tags": [
+        "jwt",
+        "autenticacion",
+        "tokens",
+        "criptografia",
+        "api"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/jwt-seguridad",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "kubernetes-operacion",
+      "name": {
+        "es": "Kubernetes y DevOps"
+      },
+      "summary": {
+        "es": "Opera Kubernetes y DevOps con patrones cloud-native: Helm/Kustomize, GitOps, StatefulSets, probes, namespaces, scripting Bash con shellcheck, Ansible idempotente y pipelines CI/CD con despliegues controlados. Actívala al desplegar u operar clústeres Kubernetes o al montar automatización de infraestructura."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "kubernetes",
+        "devops",
+        "helm",
+        "gitops",
+        "ansible"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/kubernetes-operacion",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "langchain-desarrollo",
+      "name": {
+        "es": "Desarrollo con LangChain"
+      },
+      "summary": {
+        "es": "Guía experta de desarrollo con LangChain y LangGraph en Python (cadenas, agentes, memoria y RAG); actívala al construir aplicaciones con LLM, definir herramientas o depurar cadenas y grafos de estado."
+      },
+      "category": "ia",
+      "tags": [
+        "langchain",
+        "langgraph",
+        "rag",
+        "agentes"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/langchain-desarrollo",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "llm-desarrollo",
+      "name": {
+        "es": "Desarrollo de LLM"
+      },
+      "summary": {
+        "es": "Buenas prácticas de desarrollo, entrenamiento, fine-tuning y despliegue de modelos de lenguaje grandes; actívala al ajustar un LLM, diseñar atención o tokenización, o preparar la inferencia en producción."
+      },
+      "category": "ia",
+      "tags": [
+        "llm",
+        "transformers",
+        "fine-tuning",
+        "despliegue"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/llm-desarrollo",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "lottie-pro",
       "name": {
         "es": "Lottie profesional"
@@ -1074,6 +2071,34 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/lottie-pro",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "machine-learning-estandares",
+      "name": {
+        "es": "Machine Learning con JAX"
+      },
+      "summary": {
+        "es": "Desarrollo de machine learning con JAX y patrones de programación funcional; actívala al escribir transformaciones JAX, compilar con JIT o entrenar modelos en varios dispositivos."
+      },
+      "category": "ia",
+      "tags": [
+        "machine-learning",
+        "jax",
+        "programacion-funcional",
+        "hpc"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/machine-learning-estandares",
         "ref": "main"
       },
       "files": [
@@ -1143,6 +2168,64 @@
       ]
     },
     {
+      "id": "mongodb-desarrollo",
+      "name": {
+        "es": "Desarrollo con MongoDB"
+      },
+      "summary": {
+        "es": "Guía de desarrollo con MongoDB junto a Payload CMS, Mongoose y TypeScript: estructura de colecciones, indexación estratégica, pipelines de agregación, validación, transacciones y estándares de TypeScript. Actívala al modelar datos en MongoDB o al construir backends Node.js con Payload CMS."
+      },
+      "category": "datos",
+      "tags": [
+        "mongodb",
+        "mongoose",
+        "payload-cms",
+        "typescript",
+        "agregaciones"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/mongodb-desarrollo",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "mysql-estandares",
+      "name": {
+        "es": "Buenas prácticas de MySQL"
+      },
+      "summary": {
+        "es": "Aplica buenas prácticas de MySQL para diseño de esquema, tipos de datos, indexación, optimización de consultas, transacciones, seguridad y mantenimiento. Actívala al crear o revisar esquemas MySQL, al diagnosticar consultas lentas o al ajustar la configuración del servidor."
+      },
+      "category": "datos",
+      "tags": [
+        "mysql",
+        "bases-de-datos",
+        "sql",
+        "optimizacion",
+        "indices"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/mysql-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "net-profesional",
       "name": {
         "es": ".NET profesional (C# 12/13, .NET 8/9)"
@@ -1166,6 +2249,92 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/net-profesional",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "nextjs-typescript",
+      "name": {
+        "es": "Next.js con React y TypeScript"
+      },
+      "summary": {
+        "es": "Desarrollo experto con Next.js App Router, TypeScript, React, Shadcn UI, Radix UI y Tailwind, con foco en Server Components, Web Vitals y rendimiento. Actívala al crear rutas, componentes o fetching de datos en un proyecto Next.js con TypeScript."
+      },
+      "category": "web",
+      "tags": [
+        "nextjs",
+        "typescript",
+        "app-router",
+        "shadcn",
+        "tailwind"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/nextjs-typescript",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "nlp-procesamiento",
+      "name": {
+        "es": "Desarrollo de Procesamiento de Lenguaje Natural (NLP)"
+      },
+      "summary": {
+        "es": "Guía experta de procesamiento de lenguaje natural con transformers, spaCy y NLTK; actívala al preprocesar y tokenizar texto, clasificar documentos, hacer NER, generar texto o montar búsqueda semántica."
+      },
+      "category": "ia",
+      "tags": [
+        "nlp",
+        "spacy",
+        "nltk",
+        "embeddings"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/nlp-procesamiento",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "oauth-implementacion",
+      "name": {
+        "es": "Implementación de OAuth"
+      },
+      "summary": {
+        "es": "Implementa flujos OAuth 2.0 y OAuth 2.1 con PKCE: validación de state, rotación de tokens, validación de redirect URI y gestión de scopes. Actívala al integrar login con proveedores externos, al montar un servidor de autorización o al revisar un flujo OAuth existente."
+      },
+      "category": "seguridad",
+      "tags": [
+        "oauth",
+        "pkce",
+        "autenticacion",
+        "tokens",
+        "api"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/oauth-implementacion",
         "ref": "main"
       },
       "files": [
@@ -1235,6 +2404,35 @@
       ]
     },
     {
+      "id": "postgresql-estandares",
+      "name": {
+        "es": "Buenas prácticas de PostgreSQL"
+      },
+      "summary": {
+        "es": "Aplica buenas prácticas de PostgreSQL para diseño de esquema, tipos nativos (UUID, JSONB, ARRAY), particionado, indexación (GIN, GiST, BRIN), optimización de consultas, transacciones, seguridad con RLS y mantenimiento. Actívala al modelar datos en PostgreSQL, al optimizar consultas o al administrar el servidor."
+      },
+      "category": "datos",
+      "tags": [
+        "postgresql",
+        "bases-de-datos",
+        "sql",
+        "jsonb",
+        "optimizacion"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/postgresql-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
       "id": "python-profesional",
       "name": {
         "es": "Python profesional (3.11 - 3.13)"
@@ -1259,6 +2457,121 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/python-profesional",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "pytorch-estandares",
+      "name": {
+        "es": "Desarrollo con PyTorch"
+      },
+      "summary": {
+        "es": "Desarrollo de deep learning con PyTorch, transformers y modelos de difusión; actívala al implementar nn.Module propios, entrenar con precisión mixta en GPU o integrar Diffusers y Gradio."
+      },
+      "category": "ia",
+      "tags": [
+        "pytorch",
+        "deep-learning",
+        "gpu",
+        "diffusion"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/pytorch-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "react-estandares",
+      "name": {
+        "es": "Estándares de desarrollo con React"
+      },
+      "summary": {
+        "es": "Estándares de desarrollo con React: patrones modernos, hooks, accesibilidad y optimización de rendimiento con TypeScript, Tailwind, Shadcn y Radix. Actívala al escribir, revisar o refactorizar componentes y aplicaciones React."
+      },
+      "category": "web",
+      "tags": [
+        "react",
+        "typescript",
+        "hooks",
+        "accesibilidad",
+        "rendimiento"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/react-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "readme-estandares",
+      "name": {
+        "es": "Estándares de README"
+      },
+      "summary": {
+        "es": "Convenciones de estructura, tono y contenido para escribir README eficaces (gancho, inicio rápido, características, insignias y secciones habituales); actívala al escribir un README nuevo, reescribir uno existente o revisar su calidad."
+      },
+      "category": "programacion",
+      "tags": [
+        "readme",
+        "documentacion",
+        "open-source",
+        "insignias",
+        "markdown"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/readme-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "redaccion-tecnica",
+      "name": {
+        "es": "Redacción técnica"
+      },
+      "summary": {
+        "es": "Pautas de redacción técnica para tutoriales y documentación para desarrolladores: tono directo, profundidad, ejemplos reales y conclusiones concisas; actívala al escribir o revisar contenido técnico."
+      },
+      "category": "marketing",
+      "tags": [
+        "redaccion-tecnica",
+        "documentacion",
+        "tutoriales",
+        "estilo",
+        "desarrolladores"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/redaccion-tecnica",
         "ref": "main"
       },
       "files": [
@@ -1320,6 +2633,381 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/redes-sociales",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "redis-estandares",
+      "name": {
+        "es": "Buenas prácticas de Redis"
+      },
+      "summary": {
+        "es": "Aplica buenas prácticas de Redis: convenciones de nombres de claves, elección de estructuras de datos, patrones de caché, TTL y memoria, transacciones y Lua, alta disponibilidad, persistencia y seguridad. Actívala al usar Redis para caché, sesiones, colas o analítica en tiempo real."
+      },
+      "category": "datos",
+      "tags": [
+        "redis",
+        "cache",
+        "clave-valor",
+        "rendimiento",
+        "alta-disponibilidad"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/redis-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "reverse-engineering-binarios",
+      "name": {
+        "es": "Ingeniería inversa de binarios"
+      },
+      "summary": {
+        "es": "Ingeniería inversa de binarios compilados, ofuscados, empaquetados o virtualizados (binarios, APK, WASM, firmware, VMs propias, bytecode, loaders) con triaje, análisis estático y dinámico y bypass de anti-debug. Actívala cuando haya que entender cómo funciona un objetivo antes de explotarlo."
+      },
+      "category": "seguridad",
+      "tags": [
+        "reverse-engineering",
+        "ghidra",
+        "frida",
+        "angr",
+        "anti-debug"
+      ],
+      "version": "1.0.0",
+      "author": "zhaoxuya520 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/reverse-engineering-binarios",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "seguridad-apis",
+      "name": {
+        "es": "Seguridad de APIs"
+      },
+      "summary": {
+        "es": "Evaluación de seguridad autorizada de APIs REST, GraphQL, WebSocket y SOAP en 10 fases: descubrimiento, autenticación (JWT/OAuth), autorización (BOLA/IDOR/BFLA), lógica de negocio, WebSocket, límites de tasa, exposición de datos e integración en CI/CD. Actívala al auditar o probar una API."
+      },
+      "category": "seguridad",
+      "tags": [
+        "api-security",
+        "graphql",
+        "jwt",
+        "oauth",
+        "bola"
+      ],
+      "version": "1.0.0",
+      "author": "zhaoxuya520 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/seguridad-apis",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "seguridad-estandares",
+      "name": {
+        "es": "Estándares de seguridad"
+      },
+      "summary": {
+        "es": "Aplica estándares de seguridad en backend, microservicios y código que maneja datos sensibles o entradas externas: validación de entrada, autenticación, gestión de secretos y prevención de inyección, XSS y CSRF. Actívala al escribir o revisar servicios backend, APIs o cualquier código que trate credenciales o input de "
+      },
+      "category": "seguridad",
+      "tags": [
+        "seguridad",
+        "backend",
+        "owasp",
+        "validacion",
+        "secretos"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/seguridad-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "seo-estandares",
+      "name": {
+        "es": "Estándares SEO"
+      },
+      "summary": {
+        "es": "Aplica estándares SEO en aplicaciones web (metadatos, datos estructurados, rendimiento, rastreo e indexación); actívala al construir, revisar o auditar una web para maximizar su visibilidad y posicionamiento en buscadores."
+      },
+      "category": "marketing",
+      "tags": [
+        "seo",
+        "metadatos",
+        "core-web-vitals",
+        "json-ld",
+        "sitemap"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/seo-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "sistemas-de-diseno",
+      "name": {
+        "es": "Sistemas de diseño"
+      },
+      "summary": {
+        "es": "Guía completa para crear y mantener sistemas de diseño (tokens, componentes, Storybook, accesibilidad y gobernanza); actívala al montar una librería de componentes, definir design tokens, implementar theming o establecer gobernanza de UI."
+      },
+      "category": "diseno",
+      "tags": [
+        "sistema-de-diseno",
+        "design-tokens",
+        "componentes",
+        "storybook",
+        "gobernanza"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/sistemas-de-diseno",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "sql-estandares",
+      "name": {
+        "es": "Buenas prácticas SQL"
+      },
+      "summary": {
+        "es": "Aplica buenas prácticas SQL para consultas eficientes, seguras y mantenibles: formato, joins explícitos, índices, transacciones, seguridad y convenciones de nombres; actívala al escribir o revisar SQL o al optimizar consultas lentas."
+      },
+      "category": "programacion",
+      "tags": [
+        "sql",
+        "optimizacion",
+        "indices",
+        "transacciones",
+        "seguridad"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/sql-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "svelte-estandares",
+      "name": {
+        "es": "Svelte / SvelteKit"
+      },
+      "summary": {
+        "es": "Desarrollo moderno con Svelte 5 y SvelteKit: reactividad basada en runes, snippets, SSR/SSG, estado, i18n y pruebas, con notas de migración desde la sintaxis legacy de Svelte 4. Actívala al escribir o revisar componentes Svelte, al elegir entre runes y reactividad legacy, o al migrar un proyecto de Svelte 4 a Svelte 5."
+      },
+      "category": "web",
+      "tags": [
+        "svelte",
+        "sveltekit",
+        "runes",
+        "ssr",
+        "migracion"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/svelte-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "tailwindcss-estandares",
+      "name": {
+        "es": "TailwindCSS"
+      },
+      "summary": {
+        "es": "Estándares de estilado con TailwindCSS utility-first: prefijos responsive, escala de espaciado, modo oscuro, animaciones e integración con React, Vue y Alpine.js. Actívala al maquetar o revisar interfaces con clases de Tailwind y al decidir patrones de componentes y diseño responsive."
+      },
+      "category": "web",
+      "tags": [
+        "tailwindcss",
+        "css",
+        "responsive",
+        "utility-first",
+        "dark-mode"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/tailwindcss-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "tensorflow-estandares",
+      "name": {
+        "es": "TensorFlow y Deep Learning"
+      },
+      "summary": {
+        "es": "Buenas prácticas para construir, entrenar, evaluar y desplegar redes neuronales con TensorFlow y Keras; actívala al escribir pipelines tf.data, definir o entrenar un modelo Keras, configurar callbacks o exportar un modelo para serving."
+      },
+      "category": "ia",
+      "tags": [
+        "tensorflow",
+        "keras",
+        "tf-data",
+        "despliegue"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/tensorflow-estandares",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "terraform-infraestructura",
+      "name": {
+        "es": "Terraform"
+      },
+      "summary": {
+        "es": "Escribe infraestructura como código con Terraform: módulos reutilizables, backends remotos con bloqueo y cifrado de estado, formato y validación, gestión de secretos y despliegues en producción con aprobaciones y rollback. Actívala al definir, revisar o desplegar infraestructura con Terraform en AWS, Azure o GCP."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "terraform",
+        "iac",
+        "cloud",
+        "modulos",
+        "estado"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/terraform-infraestructura",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "threat-hunting",
+      "name": {
+        "es": "Caza de amenazas e ingeniería de detección"
+      },
+      "summary": {
+        "es": "Caza de amenazas en equipo azul e ingeniería de detección: hipótesis de ataque, consultas SIEM, reglas Sigma/YARA, ajuste de falsos positivos y validación de detecciones. Actívala al buscar actividad maliciosa no detectada o al convertir IOC en detecciones."
+      },
+      "category": "seguridad",
+      "tags": [
+        "threat-hunting",
+        "sigma",
+        "yara",
+        "siem",
+        "deteccion"
+      ],
+      "version": "1.0.0",
+      "author": "zhaoxuya520 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/threat-hunting",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "transformers-huggingface",
+      "name": {
+        "es": "Desarrollo con Transformers y Hugging Face"
+      },
+      "summary": {
+        "es": "Guía experta del ecosistema Hugging Face (Transformers, Datasets, Tokenizers) para NLP, visión y modelos multimodales; actívala al cargar modelos, tokenizar, hacer fine-tuning con Trainer o exportar a producción."
+      },
+      "category": "ia",
+      "tags": [
+        "huggingface",
+        "transformers",
+        "tokenizers",
+        "fine-tuning"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/transformers-huggingface",
         "ref": "main"
       },
       "files": [
@@ -1412,6 +3100,64 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/vps-ubuntu",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "vue-typescript",
+      "name": {
+        "es": "Vue.js con TypeScript"
+      },
+      "summary": {
+        "es": "Desarrollo experto con Vue.js y TypeScript sobre Vite, con Vue Router, Pinia, VueUse, Headless UI, Element Plus y Tailwind, incluyendo optimización de rendimiento. Actívala al crear o revisar componentes, stores o rutas de una aplicación Vue con TypeScript."
+      },
+      "category": "web",
+      "tags": [
+        "vue",
+        "typescript",
+        "vite",
+        "pinia",
+        "tailwind"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/vue-typescript",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "web-desarrollo",
+      "name": {
+        "es": "Pautas de desarrollo web"
+      },
+      "summary": {
+        "es": "Pautas de desarrollo web con Bootstrap, Django y HTMX, más buenas prácticas generales de rendimiento, seguridad, accesibilidad y SEO. Actívala al maquetar con Bootstrap, al escribir vistas, modelos y formularios de Django, o al añadir interactividad con HTMX."
+      },
+      "category": "web",
+      "tags": [
+        "bootstrap",
+        "django",
+        "htmx",
+        "accesibilidad",
+        "seo"
+      ],
+      "version": "1.0.0",
+      "author": "Mindrally (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/web-desarrollo",
         "ref": "main"
       },
       "files": [
