@@ -94,7 +94,7 @@ Las cuatro provienen de **Joel Lewis** (`JoelLewis/finance_skills`, MIT) y se di
 
 ## Packs temáticos propios
 
-Además del catálogo financiero, el repositorio incluye **105 skills propias** que cubren oficios técnicos completos. Están escritas en español, pensadas para el entorno de este equipo (Windows, con Node y Python locales en `C:\laragon\bin`) y **ninguna depende de Docker**.
+Además del catálogo financiero, el repositorio incluye **108 skills propias** que cubren oficios técnicos completos. Están escritas en español, pensadas para el entorno de este equipo (Windows, con Node y Python locales en `C:\laragon\bin`) y **ninguna depende de Docker**.
 
 | Categoría | Skills | Contenido |
 |---|---|---|
@@ -106,11 +106,11 @@ Además del catálogo financiero, el repositorio incluye **105 skills propias** 
 | `datos` | 9 | MySQL, PostgreSQL, Redis, MongoDB, modelado, APIs y automatización |
 | `infraestructura` | 4 | VPS con Ubuntu, ESP32, Kubernetes y Terraform |
 | `negocios` | 4 | Economía y gestión, construir un ERP, pasarelas de pago, compras en tiendas online |
-| `video` | 4 | Guiones de vídeo horizontal y vertical, uso y diagnóstico de HyperFrames, y **webtoon o manga en PDF a vídeo narrado** |
+| `video` | 5 | Guiones de vídeo horizontal y vertical, uso y diagnóstico de HyperFrames, **webtoon o manga en PDF a vídeo narrado** y **voz narrada local** |
+| `creatividad` | 3 | **Historias creativas** (de un contexto simple a una historia completa), **escritura por beats** (anclaje y construcción incremental) y **creación de cómic y manga** |
 | `desarrollo-movil` | 2 | App Inventor offline y B4A |
 | `web3-cripto` | 2 | Criptomonedas, web3 y tokens |
 | `marketing` | 7 | Redes sociales, automatización, APIs no oficiales, SEO técnico, gestión SEO, redacción técnica |
-| `creatividad` | 1 | **Historias creativas**: de un contexto simple a una historia completa con premisa, personajes, mundo y estructura |
 
 ### Origen del contenido
 
@@ -120,6 +120,10 @@ Además del catálogo financiero, el repositorio incluye **105 skills propias** 
 | Oficios propios (`Program13CU`) | MIT | Redactadas para este repositorio |
 | `Mindrally/skills` (50 skills) | Apache-2.0 | Traducidas y condensadas con `tools/market-harvest.mjs` |
 | `zhaoxuya520/reverse-skill` (10 skills) | MIT | Traducidas y condensadas con `tools/market-harvest.mjs` |
+| `mattpocock/skills` (1 skill: `escritura-por-beats`) | MIT | Traducida y condensada |
+| `JimLiu/baoyu-skills` (1 skill: `comic-manga-creacion`) | MIT | Traducida y condensada |
+
+`voz-narrada-local` es original de este repositorio; la idea parte de la entrada **Sherpa ONNX Local Text-to-Speech** del top de habilidades de mcpmarket.com y del motor libre `k2-fsa/sherpa-onnx` (Apache-2.0).
 
 Cada skill traducida conserva la autoría y la licencia originales en el `frontmatter` y cierra con una sección **Origen y licencia** que apunta a la URL cruda del archivo del que salió.
 

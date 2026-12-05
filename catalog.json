@@ -6268,6 +6268,105 @@
         "scripts/paneles.py",
         "scripts/narracion_a_srt.py"
       ]
+    },
+    {
+      "id": "escritura-por-beats",
+      "name": {
+        "es": "Escritura por beats (anclaje)"
+      },
+      "summary": {
+        "es": "Construye un texto beat a beat anclando cada concepto antes de que otro bloque se apoye en él: fija con la persona qué sabe el lector al entrar, propone dos o tres arranques, escribe solo el siguiente movimiento en el archivo y discute el formato párrafo a párrafo. Úsala cuando pidan 'escribeme esto paso a paso', 'vamos párrafo a párrafo', 'ordena este material en un texto', 'en qué orden lo cuenta el lector', 'le falta contexto al lector', 'por dónde empiezo este texto', 'convierte estas notas en un artículo', 'no sé en qué orden contarlo' o 'esto no engancha al principio'."
+      },
+      "category": "creatividad",
+      "tags": [
+        "escritura",
+        "edición",
+        "anclaje",
+        "estructura",
+        "párrafo a párrafo",
+        "artículo",
+        "notas",
+        "orden",
+        "revisión"
+      ],
+      "version": "1.0.0",
+      "author": "mattpocock (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/escritura-por-beats",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "comic-manga-creacion",
+      "name": {
+        "es": "Creación de cómic y manga"
+      },
+      "summary": {
+        "es": "Crea cómics y páginas de manga de principio a fin: brief, reparto de viñetas, guion gráfico, bocadillos legibles, generación de imágenes por lotes con personaje consistente y maquetación final; actívala cuando pidan 'hazme un cómic', 'crea una página de manga', 'convierte esto en viñetas', 'un cómic divulgativo', 'el guion gráfico de mi historia', 'una página con seis viñetas' o 'un estilo manga shonen'."
+      },
+      "category": "creatividad",
+      "tags": [
+        "cómic",
+        "manga",
+        "viñetas",
+        "guion-gráfico",
+        "divulgación",
+        "bocadillos",
+        "rotulación",
+        "maquetación"
+      ],
+      "version": "1.0.0",
+      "author": "JimLiu (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/comic-manga-creacion",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "voz-narrada-local",
+      "name": {
+        "es": "Voz narrada local"
+      },
+      "summary": {
+        "es": "Genera la voz en off de un video en tu propia máquina, sin nube y sin coste por carácter: elige motor y voz, trocea el guion para que la síntesis no corte la entonación, mide la duración real de cada bloque y la devuelve lista para montar, subtitular y normalizar. Úsala cuando haya que poner voz a un video, un relato, un webtoon o un curso; cuando pidan 'voz en off', 'narración', 'locución', 'leer esto en voz alta', 'texto a voz', 'TTS', 'mis subtítulos no cuadran con la voz' o 'que suene natural'; y cuando el audio tenga que salir sin depender de una API de pago."
+      },
+      "category": "video",
+      "tags": [
+        "voz",
+        "narración",
+        "tts",
+        "locución",
+        "offline",
+        "sherpa-onnx",
+        "piper",
+        "subtítulos",
+        "audio"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/voz-narrada-local",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "scripts/narrar.py"
+      ]
     }
   ]
 }
