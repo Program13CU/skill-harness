@@ -94,12 +94,12 @@ Las cuatro provienen de **Joel Lewis** (`JoelLewis/finance_skills`, MIT) y se di
 
 ## Packs temáticos propios
 
-Además del catálogo financiero, el repositorio incluye **130 skills propias** que cubren oficios técnicos completos. Están escritas en español y son **portables**: ninguna asume rutas, versiones ni un sistema operativo concreto, y ninguna depende de Docker.
+Además del catálogo financiero, el repositorio incluye **132 skills propias** que cubren oficios técnicos completos. Están escritas en español y son **portables**: ninguna asume rutas, versiones ni un sistema operativo concreto, y ninguna depende de Docker.
 
 | Categoría | Skills | Contenido |
 |---|---|---|
 | `programacion` | 18 | C, C++, Python, PHP, Java, .NET, Go, Rust, C#, TypeScript, SQL, migración entre lenguajes y estándares por lenguaje |
-| `web` | 11 | React, Next.js, Vue, Svelte, Tailwind, CSS, HTML, Django REST, accesibilidad y desarrollo web moderno |
+| `web` | 13 | React, Next.js, Vue, Svelte, Tailwind, CSS, HTML, Django REST, accesibilidad, desarrollo web moderno y **extensiones de navegador** (Firefox `.xpi` y Chromium: Chrome, Edge, Opera y Brave) |
 | `ia` | 10 | Machine learning, deep learning, LLM, LangChain, Transformers, PyTorch, TensorFlow, NLP, visión por computador y AutoML |
 | `seguridad` | 21 | APK, Frida, Ghidra, IDA, radare2, malware, forense, threat hunting, Active Directory, seguridad de APIs, auditoría de código, antivirus y auditoría web |
 | `negocios-sectoriales` | 16 | Un experto por sector: restaurantes, hostelería, eventos y ocio, comercio minorista, comercio electrónico, automoción, inmobiliario, servicios profesionales, salud, educación, tecnología, belleza y bienestar, transporte y logística, construcción, manufactura y agro |

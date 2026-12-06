@@ -7088,6 +7088,70 @@
         "SKILL.md",
         "scripts/savings_goals.py"
       ]
+    },
+    {
+      "id": "extensiones-chromium",
+      "name": {
+        "es": "Extensiones para navegadores Chromium"
+      },
+      "summary": {
+        "es": "Extensiones MV3 para Chrome, Edge, Opera, Brave y Vivaldi con un único paquete: manifest.json con action, background.service_worker, content_scripts, host_permissions y commands, los cambios de MV3 que rompen extensiones viejas (declarativeNetRequest en lugar del webRequest de bloqueo, chrome.scripting, prohibición de código remoto y de eval), mínimo privilegio con activeTab, mensajería, storage y alarms, depuración en chrome://extensions y empaquetado en ZIP y .crx con la clave .pem que no se puede perder. Úsala cuando digas 'hazme una extensión de Chrome', 'publicar en la tienda de Chrome', 'mi service worker muere', 'empaqueta esto en .crx' o 'quiero subirla también a Edge y Opera'."
+      },
+      "category": "web",
+      "tags": [
+        "chrome",
+        "chromium",
+        "manifest v3",
+        "crx",
+        "extensiones",
+        "service worker",
+        "edge",
+        "web store"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/extensiones-chromium",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "extensiones-firefox-xpi",
+      "name": {
+        "es": "Extensiones de Firefox y paquetes .xpi"
+      },
+      "summary": {
+        "es": "Empaqueta, firma y publica una extensión de Firefox: estructura de un .xpi, manifest.json en MV2 y MV3, browser_specific_settings.gecko.id y strict_min_version, permisos que retrasan la revisión, la API browser.* con promesas frente a chrome.*, sidebar_action, options_ui, content_scripts, storage y mensajería entre contextos. Cubre el ciclo con web-ext: run con recarga en caliente, lint, build y sign contra AMO para obtener el .xpi firmado, además de la instalación temporal en about:debugging y la publicación listed o unlisted. Úsala cuando digas 'hazme una extensión de Firefox', 'empaqueta esto en .xpi', 'mi extensión de Firefox no carga' o 'publicar en la tienda de Firefox'."
+      },
+      "category": "web",
+      "tags": [
+        "firefox",
+        "xpi",
+        "web-ext",
+        "manifest v3",
+        "amo",
+        "extensiones",
+        "firma",
+        "webextension"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/extensiones-firefox-xpi",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
     }
   ]
 }
