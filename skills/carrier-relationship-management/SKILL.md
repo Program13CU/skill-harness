@@ -66,12 +66,11 @@ Un RFP bien hecho lleva 8-12 semanas.
 3. **Evaluación**: no adjudiques solo por precio. Pondera coste 40-50%, historial de servicio 25-30%, compromiso de capacidad 15-20% y encaje operativo 10-15%. Modela el coste esperado de fallos de servicio antes de declarar que una tarifa alta es más barata.
 4. **Adjudicación e implantación**: adjudica por oleadas, primero primarios y luego secundarios; da 2-3 semanas para operar los carriles nuevos y corre 30 días de solapamiento entre guía antigua y nueva antes del corte limpio.
 
-## Inteligencia de mercado
+## Mercado y cumplimiento FMCSA
 - DAT RateView da referencias de spot y contrato por carril a partir de transacciones reportadas por brokers; Greenscreens aporta precios por transportista y analítica predictiva. Usa DAT para dirección de mercado y Greenscreens para palanca en la negociación.
 - El mercado de carga completa oscila entre favorable al cargador y favorable al transportista, con ciclos de 18-36 meses de pico a pico. Indicadores: ratio carga-camión de DAT (>6:1 indica tensión), OTRI de rechazo de tenders (>10% indica que la palanca cambia) y pedidos de camiones Clase 8 como indicador adelantado de capacidad a 6-12 meses.
 - Estacionalidad: la temporada de producto fresco (abril-julio) tensa el reefer en el sureste y el oeste; el pico minorista (octubre-enero) tensa el dry van a escala nacional; la última semana de mes y de trimestre sube volumen. Adjudica contratos en la transición del ciclo, no en el pico ni en el valle.
 
-## Verificación FMCSA
 Todo transportista pasa verificación antes de su primera carga y cada trimestre.
 
 - **Autoridad**: comprueba identidad, autoridad aplicable, seguro y estado fuera de servicio en los registros oficiales de FMCSA y SAFER. Revisa la fecha de cada registro y la operación real: un perfil antiguo no prueba por sí solo que la autoridad esté inactiva. Mira el campo de autorización: quien solo tiene "property" no puede llevar mudanzas.
@@ -93,7 +92,7 @@ Todo transportista pasa verificación antes de su primera carga y cada trimestre
 - **Adquisición del socio de nicho**: espera interrupción de servicio, intento de renegociación y pérdida del gestor de cuenta. Asegura capacidad alternativa antes de que cierre la integración.
 - **Manipulación del recargo**: una tarifa base artificialmente baja con tabla agresiva encarece el total. Modela el coste a 3,50, 4,00 y 4,50 USD por galón.
 
-## Indicadores y escalado
+## Indicadores, escalado y límites
 | Indicador | Objetivo | Señal roja |
 |---|---|---|
 | Tarifa de contrato frente a DAT | +-8% | Prima o descuento > 15% |
@@ -107,7 +106,7 @@ Todo transportista pasa verificación antes de su primera carga y cada trimestre
 
 Escalado: aceptación bajo 70% durante 2 semanas, aviso a compras y llamada en 48 horas. Autoridad o seguro vencido, suspende tenders y avisa a operaciones en 1 hora. Un transportista con más del 50% de un carril crítico exige cualificar un secundario en 2 semanas. Desvío de tarifa > 20% frente a DAT en 5 o más carriles, renegociación o mini-RFP en 2 semanas. Doble intermediación confirmada, suspensión inmediata y revisión de cumplimiento en 2 horas.
 
-## Autoridad y límites
+Límites y autoridad:
 - Todas las tarifas, duraciones de ciclo, mezclas de cartera y umbrales son supuestos de planificación, no cotizaciones ni normas regulatorias. Valida carril, equipo, inclusiones, fecha, tamaño de muestra y contrato antes de adjudicar.
 - Normaliza cada puntuación en la misma dirección 0-100 y pesos que sumen 100%. Un problema de aceptación puede venir de avisos, equipos, horarios o capacidad, no solo de precio. Tener flota propia no garantiza capacidad disponible.
 - Prepara recomendaciones y borradores. Adjudicaciones, garantías de volumen, cambios de tarifa, bajas y comunicaciones externas requieren la aprobación del responsable.

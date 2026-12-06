@@ -64,9 +64,9 @@ HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://localhost:3000/heal
 CMD ["node", "dist/server.js"]
 ```
 
-`npm ci` en una etapa propia hace que la caché de capas solo se invalide cuando
-cambian las dependencias; la etapa final no lleva herramientas de compilación ni
-usuario root.
+Copiar primero los manifiestos y ejecutar `npm ci` mantiene válida la caché de
+capas cuando solo cambia el código; la etapa final no lleva herramientas de
+compilación ni usuario root.
 
 ## Entornos, redes y volúmenes
 ```bash
@@ -111,10 +111,9 @@ services:
 ## Contenedores para probar instaladores
 
 - Linux real (Debian, Ubuntu) en contenedor, con una copia desechable del
-  proyecto para que la prueba no modifique el repositorio original. macOS no
-  puede correr como contenedor de Linux porque comparte kernel: se prueba
-  nativo. Windows necesita un motor para Windows y la lógica multiplataforma va
-  en un runner nativo.
+  proyecto. macOS no puede correr como contenedor de Linux porque comparte
+  kernel: se prueba nativo. Windows necesita un motor para Windows y la lógica
+  multiplataforma va en un runner nativo.
 - Monta el repositorio en solo lectura y copia el proyecto a un espacio de
   escritura temporal antes de cualquier cambio; el espacio de trabajo va con
   `noexec`, UID/GID 1000 y `mode=0700`.
@@ -128,9 +127,8 @@ services:
   de Compose se retiran con `down --remove-orphans`.
 
 Si el flujo necesita autenticación por navegador, el callback escucha en
-`127.0.0.1` dentro del contenedor y la publicación de puertos no llega al bucle
-local: hay que puentearlo con un relay. Borra el contenedor al acabar, porque el
-token queda dentro.
+`127.0.0.1` dentro del contenedor y hay que puentearlo con un relay; borra el
+contenedor al acabar, porque el token queda dentro.
 
 ## Depuración
 
@@ -140,7 +138,6 @@ Sin `.dockerignore` (`node_modules`, `.git`, `.env`, `dist`, `coverage`, `*.log`
 ```bash
 docker compose logs -f app
 docker compose exec app nslookup db      # resolucion entre servicios
-docker compose down                      # -v borra tambien los volumenes
 ```
 
 ## Errores típicos
