@@ -60,8 +60,31 @@ const CATEGORIAS_NUEVAS = [
   },
 ];
 
-/** Autor y licencia por defecto; se puede afinar por id. */
+/**
+ * Autor y licencia por defecto; se puede afinar por id.
+ *
+ * Las skills traducidas del mercado conservan la autoria y la licencia de su
+ * repositorio de origen, que `work/lotes.json` deja anotadas por id. Si ese
+ * archivo no existe (no hay traduccion en curso), todo es autoria propia.
+ */
 const META = {};
+try {
+  const lotes = JSON.parse(readFileSync(join(ROOT, 'work', 'lotes.json'), 'utf8'));
+  for (const lote of lotes.lotes ?? []) {
+    for (const it of lote.items ?? []) {
+      if (!it?.id) continue;
+      META[it.id] = {
+        author: `${String(it.repo ?? 'desconocido').split('/')[0]} (traducción: Program13CU)`,
+        license: it.licencia || 'MIT',
+      };
+    }
+  }
+  if (Object.keys(META).length) {
+    console.log(`atribucion de origen cargada para ${Object.keys(META).length} skills traducidas`);
+  }
+} catch {
+  /* sin trabajo de traduccion en curso */
+}
 const porDefecto = { author: 'Program13CU', license: 'MIT' };
 
 const txt = readFileSync(CATALOGO_PATH, 'utf8');

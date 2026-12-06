@@ -7152,6 +7152,3423 @@
       "files": [
         "SKILL.md"
       ]
+    },
+    {
+      "id": "1password-cli",
+      "name": {
+        "es": "CLI de 1Password"
+      },
+      "summary": {
+        "es": "Instala y usa la CLI de 1Password (op) para iniciar sesión, integrarse con la app de escritorio y leer o inyectar secretos sin exponerlos en el chat, en los logs ni en el disco. Cubre los tres modos de autenticación, cuenta de servicio, integración de escritorio, inicio de sesión autónomo con tmux y el flujo de credenciales en el navegador. Actívala con 'configura 1Password', 'lee este secreto de op', 'inyecta variables con op run' o 'la CLI no conecta con la app'."
+      },
+      "category": "seguridad",
+      "tags": [
+        "secretos",
+        "1password",
+        "cli",
+        "autenticacion",
+        "ci-cd",
+        "gestion-de-credenciales",
+        "seguridad"
+      ],
+      "version": "1.0.0",
+      "author": "openclaw (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/1password-cli",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "accessible-color-palette-generator",
+      "name": {
+        "es": "Generador de paletas de color accesibles"
+      },
+      "summary": {
+        "es": "Genera paletas de color accesibles a partir de colores base: construye escalas, añade esquemas complementarios, análogos o tríadas, verifica el contraste WCAG 2.1 AA o AAA y exporta tokens en CSS, SCSS, JSON o formato de diccionario. Actívala con 'genera una paleta accesible', 'necesito contraste AA', 'crea la escala de este color' o 'exporta los tokens de color'."
+      },
+      "category": "diseno",
+      "tags": [
+        "color",
+        "paletas",
+        "contraste",
+        "wcag",
+        "tokens",
+        "accesibilidad",
+        "escalas"
+      ],
+      "version": "1.0.0",
+      "author": "a5c-ai (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/accessible-color-palette-generator",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "agent-skill-creator",
+      "name": {
+        "es": "Crear y revisar skills de agente"
+      },
+      "summary": {
+        "es": "Autoría y revisión de skills de agente: fija el contrato de ramas y disparadores, elige el modo de invocación según el frontmatter, reparte el contenido entre SKILL.md, references, scripts, assets y agents, y valida el resultado antes de publicarlo. Úsala cuando haya que 'crear una skill', 'escribir un SKILL.md', 'revisar o reparar una skill existente', 'reestructurar una skill que ha crecido' o 'validar el frontmatter de una skill'."
+      },
+      "category": "ia",
+      "tags": [
+        "skills",
+        "agentes",
+        "autoría",
+        "frontmatter",
+        "documentación",
+        "validación",
+        "convenciones"
+      ],
+      "version": "1.0.0",
+      "author": "openclaw (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/agent-skill-creator",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "ai-customer-support-specialist",
+      "name": {
+        "es": "Especialista en soporte al cliente con IA"
+      },
+      "summary": {
+        "es": "Opera y automatiza soporte al cliente de punta a punta: enrutado y priorización de tickets, clasificación automática, SLA con escalado, base de conocimiento y autoservicio, atención omnicanal y métricas de satisfacción (CSAT, NPS, CES). Actívala con 'automatizar el soporte', 'diseñar el flujo de tickets', 'responde a este cliente', 'montar el centro de ayuda' o 'por qué se nos escapan los SLA'."
+      },
+      "category": "negocios",
+      "tags": [
+        "soporte",
+        "tickets",
+        "csat",
+        "automatizacion",
+        "omnicanal",
+        "sla",
+        "atencion-cliente"
+      ],
+      "version": "1.0.0",
+      "author": "sickn33 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/ai-customer-support-specialist",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "android-clean-architecture",
+      "name": {
+        "es": "Clean Architecture en Android y KMP"
+      },
+      "summary": {
+        "es": "Estructura proyectos Android y Kotlin Multiplatform con Clean Architecture: fronteras de módulos, reglas de dependencia, UseCases, repositorios, DataSources, inyección con Koin o Hilt y capa de datos con Room, SQLDelight y Ktor. Úsala cuando haya que 'repartir esto en capas', 'decidir qué va en domain', 'montar módulos en KMP' o resolver dependencias circulares entre módulos."
+      },
+      "category": "desarrollo-movil",
+      "tags": [
+        "android",
+        "kotlin",
+        "arquitectura",
+        "kmp",
+        "room",
+        "hilt",
+        "koin",
+        "modulos"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/android-clean-architecture",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "android-native-development-pro",
+      "name": {
+        "es": "Desarrollo Android nativo"
+      },
+      "summary": {
+        "es": "Guía de desarrollo Android nativo con Kotlin, Jetpack Compose y Material 3: evaluación del proyecto, configuración de Gradle y variantes, normas de código, corrutinas, recursos e iconos, diagnóstico de errores de compilación y especificaciones de interfaz. Úsala antes de empezar 'una app Android nativa', al 'montar un proyecto nuevo de Android', al 'arreglar un error de Gradle' o al 'revisar el diseño de una pantalla'."
+      },
+      "category": "desarrollo-movil",
+      "tags": [
+        "android",
+        "kotlin",
+        "compose",
+        "gradle",
+        "material3",
+        "movil",
+        "accesibilidad"
+      ],
+      "version": "1.0.0",
+      "author": "minimax-ai (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/android-native-development-pro",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "angular-developer-pro",
+      "name": {
+        "es": "Desarrollo profesional con Angular"
+      },
+      "summary": {
+        "es": "Guía y genera código Angular: componentes y plantillas con el flujo de control integrado, reactividad con signals, linkedSignal y resource, formularios, inyección de dependencias, enrutado con carga diferida y guards, accesibilidad, estilos, pruebas y CLI. Actívala con 'crea un componente Angular', 'migra este estado a signals', 'por qué no compila el ng build' o 'cómo enruto esta pantalla'."
+      },
+      "category": "web",
+      "tags": [
+        "angular",
+        "typescript",
+        "signals",
+        "componentes",
+        "frontend",
+        "enrutado",
+        "testing"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/angular-developer-pro",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "article-writing-long-form-content",
+      "name": {
+        "es": "Artículos y contenido de formato largo"
+      },
+      "summary": {
+        "es": "Escribe artículos, guías, tutoriales, posts de lanzamiento y números de boletín con voz propia y prueba concreta, sin muletillas de IA. Actívala cuando pidan 'escríbeme un artículo', 'convierte estas notas en un post', 'redacta una guía larga', 'mantén la voz de este fundador' o 'aprieta este borrador'. Cubre conducción por artefacto, gestión de voz, patrones prohibidos, estructura por tipo de pieza y puerta de calidad."
+      },
+      "category": "creatividad",
+      "tags": [
+        "redaccion",
+        "articulos",
+        "guias",
+        "boletines",
+        "voz-de-marca",
+        "edicion",
+        "estructura",
+        "contenido-largo"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/article-writing-long-form-content",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "automation-audit-ops",
+      "name": {
+        "es": "Auditoría de automatizaciones"
+      },
+      "summary": {
+        "es": "Inventaría y audita las automatizaciones vivas de un espacio de trabajo —cron, GitHub Actions, hooks locales, servidores MCP, conectores y wrappers— antes de tocar nada, con prueba concreta de cada afirmación y una recomendación por superficie: conservar, fusionar, cortar o arreglar. Úsala con 'qué automatizaciones tengo', 'qué está vivo', 'qué está roto' o 'dónde se solapan'. La salida es un inventario con evidencia, no una reescritura."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "automatizacion",
+        "auditoria",
+        "hooks",
+        "mcp",
+        "github-actions",
+        "inventario",
+        "devops",
+        "solapes"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/automation-audit-ops",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "aws-security-auditing-with-scoutsuite",
+      "name": {
+        "es": "Auditoría de seguridad en AWS con ScoutSuite"
+      },
+      "summary": {
+        "es": "Audita la postura de seguridad de una cuenta AWS con ScoutSuite: enumera recursos por servicio con credenciales de solo lectura, detecta malas configuraciones y genera un informe HTML interactivo por severidad. Actívala con 'audita esta cuenta de AWS', 'revisa la postura de seguridad en AWS', 'enumera recursos con ScoutSuite' o antes de una revisión de cumplimiento."
+      },
+      "category": "seguridad",
+      "tags": [
+        "aws",
+        "scoutsuite",
+        "cloud",
+        "auditoria",
+        "malas-configuraciones",
+        "cspm"
+      ],
+      "version": "1.0.0",
+      "author": "mukul975 (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/aws-security-auditing-with-scoutsuite",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "background-coding-agent",
+      "name": {
+        "es": "Agente de código en segundo plano"
+      },
+      "summary": {
+        "es": "Delega trabajo de código a agentes CLI en segundo plano (Codex, Claude Code, OpenCode) con preparación de Git obligatoria, worktree aislado, ruta de notificación real y bucle de issue a PR. Úsala para 'lanza un agente que implemente esto', 'que revise el PR en segundo plano', 'refactor grande sin bloquear' o 'trabajo largo de issue a PR', nunca para ediciones simples ni búsquedas de código de solo lectura."
+      },
+      "category": "ia",
+      "tags": [
+        "agentes",
+        "codex",
+        "claude-code",
+        "opencode",
+        "git",
+        "worktree",
+        "automatizacion",
+        "pr"
+      ],
+      "version": "1.0.0",
+      "author": "openclaw (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/background-coding-agent",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "bluetooth-security-assessment",
+      "name": {
+        "es": "Evaluación de seguridad Bluetooth"
+      },
+      "summary": {
+        "es": "Audita dispositivos Bluetooth Low Energy con la librería asyncio bleak de Python: descubre dispositivos cercanos, enumera servicios y características GATT y marca lecturas o escrituras sin cifrar ni autenticar sobre datos sensibles. Actívala con 'audita este dispositivo BLE', 'revisa el emparejamiento del pulsómetro', 'enumerar GATT' o 'dispositivo IoT con Bluetooth inseguro'."
+      },
+      "category": "seguridad",
+      "tags": [
+        "bluetooth",
+        "ble",
+        "gatt",
+        "seguridad-inalambrica",
+        "iot",
+        "auditoria",
+        "emparejamiento"
+      ],
+      "version": "1.0.0",
+      "author": "mukul975 (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/bluetooth-security-assessment",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "brand-guidelines-identity",
+      "name": {
+        "es": "Identidad de marca y guías de estilo"
+      },
+      "summary": {
+        "es": "Crea, documenta o hace cumplir una identidad de marca: paleta, tipografía, reglas de logotipo, imaginería, voz y tono, y auditoría de piezas contra ellas. Úsala con 'revisa si esto es de marca', 'necesito las guías de marca', 'documenta nuestra identidad', 'define la voz' o 'prepara el mini manual para proveedores'. También cuando haya que decidir si una pieza es una desviación o una licencia creativa aceptable."
+      },
+      "category": "diseno",
+      "tags": [
+        "marca",
+        "identidad-visual",
+        "paleta",
+        "tipografia",
+        "voz-y-tono",
+        "manual-de-marca",
+        "auditoria",
+        "co-branding"
+      ],
+      "version": "1.0.0",
+      "author": "alirezarezvani (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/brand-guidelines-identity",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "brand-voice-engine",
+      "name": {
+        "es": "Motor de voz de marca"
+      },
+      "summary": {
+        "es": "Construye un perfil de voz reutilizable a partir de material real del autor (publicaciones, ensayos, notas de lanzamiento, correos que funcionaron, documentación y copy de la web) y lo aplica después a contenido, prospección y redes para mantener la coherencia sin caer en los tics de la escritura genérica de IA. Actívala cuando pidas 'escribe con mi voz', 'perfil de voz de marca', 'que suene a nosotros' o 'adapta el tono a otro canal'."
+      },
+      "category": "marketing",
+      "tags": [
+        "voz-de-marca",
+        "tono",
+        "estilo",
+        "redaccion",
+        "contenido",
+        "copywriting",
+        "prospeccion"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/brand-voice-engine",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "carrier-relationship-management",
+      "name": {
+        "es": "Gestión de transportistas y tarifas"
+      },
+      "summary": {
+        "es": "Gestiona la cartera de transportistas y negocia tarifas de carga: componentes de la tarifa (linehaul, recargo de combustible, accesorios, mínimos), scorecard de servicio, guía de ruteo, RFP de transporte, verificación de cumplimiento FMCSA y criterios de salida. Úsala con 'negocia esta tarifa', 'monta el RFP de transporte', 'por qué rechazan mis cargas' o 'este transportista ya no da el servicio'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "transporte",
+        "transportistas",
+        "tarifas",
+        "logistica",
+        "rfp",
+        "fmcsa",
+        "cartera",
+        "kpi"
+      ],
+      "version": "1.0.0",
+      "author": "sickn33 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/carrier-relationship-management",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "chainlist-rpc-discovery",
+      "name": {
+        "es": "Descubrimiento de RPC con Chainlist"
+      },
+      "summary": {
+        "es": "Descubre cadenas EVM y sus endpoints RPC, monedas nativas, exploradores de bloques y faucets desde el registro público Chainlist a través de Nethereum.DataServices en .NET: consulta por identificador de cadena, volcado completo del registro y filtrado por testnet, moneda o características como EIP-1559. Úsala cuando pidan 'qué RPC uso para esta red', 'saca los datos de la cadena 137' o 'configura la cadena en el cliente'."
+      },
+      "category": "web3-cripto",
+      "tags": [
+        "web3",
+        "evm",
+        "rpc",
+        "chainlist",
+        "nethereum",
+        "csharp"
+      ],
+      "version": "1.0.0",
+      "author": "nethereum (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/chainlist-rpc-discovery",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "cloud-kubernetes-security-hardening",
+      "name": {
+        "es": "Endurecimiento de Kubernetes en nube gestionada"
+      },
+      "summary": {
+        "es": "Endurece clústeres de Kubernetes gestionado en EKS, AKS y GKE: aplica Pod Security Standards, identidad de carga de trabajo sin credenciales estáticas, políticas de red, RBAC acotado, admisión de imágenes firmadas y detección en runtime. Actívala con 'endurece el clúster', 'aplica Pod Security Standards' o 'arregla el hallazgo del pentest en Kubernetes'."
+      },
+      "category": "seguridad",
+      "tags": [
+        "kubernetes",
+        "eks",
+        "aks",
+        "gke",
+        "endurecimiento",
+        "pod-security",
+        "rbac",
+        "runtime"
+      ],
+      "version": "1.0.0",
+      "author": "mukul975 (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/cloud-kubernetes-security-hardening",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "constrained-poetry-lyrics-writer",
+      "name": {
+        "es": "Poesía y letras con restricciones estructurales"
+      },
+      "summary": {
+        "es": "Escribe, reescribe o continúa poemas y letras de canción sometidos a restricciones estructurales estrictas: número de sílabas por verso, métrica y esquema de rima, sin clichés y sin perder el sentido. Úsala con 'escríbeme un poema con métrica yámbica', 'cuadra el número de sílabas', 'continúa este poema sin tópicos', 'reescríbelo con conteo silábico' o 'genera una letra con este formato'. Incluye conteo verificable, conservación de contenido y lista negra de cierres genéricos."
+      },
+      "category": "creatividad",
+      "tags": [
+        "poesia",
+        "letras",
+        "metrica",
+        "rima",
+        "silabas",
+        "reescritura",
+        "antichiche",
+        "creatividad"
+      ],
+      "version": "1.0.0",
+      "author": "gabrielmoreira (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/constrained-poetry-lyrics-writer",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "container-security-scanning-with-trivy",
+      "name": {
+        "es": "Escaneo de seguridad de contenedores con Trivy"
+      },
+      "summary": {
+        "es": "Escanea con Trivy imágenes de contenedor, sistemas de ficheros, repositorios Git y clústeres de Kubernetes: vulnerabilidades de sistema y dependencias, malas configuraciones de infraestructura como código, secretos expuestos y licencias, con SBOM en CycloneDX o SPDX. Úsala cuando pidan 'integra Trivy en el pipeline', 'genera el SBOM de la imagen', 'escanea los manifiestos' o 'despliega el operador de Trivy'."
+      },
+      "category": "seguridad",
+      "tags": [
+        "trivy",
+        "contenedores",
+        "vulnerabilidades",
+        "sbom",
+        "kubernetes",
+        "devsecops",
+        "cadena-de-suministro"
+      ],
+      "version": "1.0.0",
+      "author": "mukul975 (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/container-security-scanning-with-trivy",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "contract-reviewer",
+      "name": {
+        "es": "Revisión de contratos para pymes"
+      },
+      "summary": {
+        "es": "Revisa NDA, MSA y contratos de proveedor de una pyme sin abogado interno: identifica a las partes, analiza ocho categorías de riesgo, explica en lenguaje claro qué estás firmando y entrega un resumen por severidad con playbook de negociación y redline. Úsala cuando digan 'revísame este contrato', 'qué estoy firmando', 'banderas rojas', 'mira las condiciones de pago' o adjunten un acuerdo."
+      },
+      "category": "negocios",
+      "tags": [
+        "contratos",
+        "legal",
+        "riesgo",
+        "negociacion",
+        "pymes",
+        "nda",
+        "revision"
+      ],
+      "version": "1.0.0",
+      "author": "anthropics (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/contract-reviewer",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "conversion-rate-optimization",
+      "name": {
+        "es": "Optimización de la tasa de conversión"
+      },
+      "summary": {
+        "es": "Optimización de la tasa de conversión de páginas y embudos: ciclo de investigación, hipótesis, test e implementación; fuentes de datos cuantitativas y cualitativas; auditoría de los frenos de conversión; lectura de heatmaps y grabaciones de sesión; formularios con los campos mínimos; jerarquía de señales de confianza y patrones de prueba social. Úsala cuando pidas 'mejora la conversión de esta landing', 'por qué no convierten los visitantes', 'analiza los heatmaps', 'reduce el abandono del formulario' o 'qué probamos primero en el A/B test'."
+      },
+      "category": "marketing",
+      "tags": [
+        "conversion",
+        "cro",
+        "landing",
+        "heatmaps",
+        "formularios",
+        "prueba-social",
+        "ab-testing",
+        "embudo"
+      ],
+      "version": "1.0.0",
+      "author": "mattakushi432 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/conversion-rate-optimization",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "cost-tracking",
+      "name": {
+        "es": "Seguimiento de costes"
+      },
+      "summary": {
+        "es": "Lee el registro local de métricas del agente y convierte el histórico de sesiones en cifras de gasto: total del día, acumulado, desglose por modelo y conteo de sesiones. Úsala cuando pregunten 'cuánto he gastado', 'qué costó esta sesión', 'cuál es mi uso de tokens', o pidan presupuestos, límites de gasto, desgloses por fecha o una exportación CSV."
+      },
+      "category": "datos",
+      "tags": [
+        "costes",
+        "tokens",
+        "presupuesto",
+        "metricas",
+        "jsonl",
+        "monitorizacion"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/cost-tracking",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "cross-platform-social-distributor",
+      "name": {
+        "es": "Distribución multiplataforma de contenido"
+      },
+      "summary": {
+        "es": "Distribuye una misma idea en X, LinkedIn, Threads y Bluesky sin publicar el mismo texto cuatro veces: captura la huella de voz del autor, adapta cada versión a las restricciones reales de su plataforma, respeta el texto de origen como material no fiable frente a inyecciones y entrega las variantes con una nota de qué cambió y por qué. Actívala con 'crosspost', 'publica esto en todas partes', 'adáptalo para X y LinkedIn' o 'versión por plataforma'."
+      },
+      "category": "marketing",
+      "tags": [
+        "redes-sociales",
+        "multiplataforma",
+        "adaptacion",
+        "copywriting",
+        "voz-de-marca",
+        "linkedin",
+        "x-twitter",
+        "bluesky"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/cross-platform-social-distributor",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "dashboard-builder",
+      "name": {
+        "es": "Construcción de dashboards operativos"
+      },
+      "summary": {
+        "es": "Diseña dashboards operativos para Grafana, SigNoz y plataformas similares partiendo de las preguntas del operador y no del maquetado: salud, latencia, caudal, saturación y riesgo propio del servicio. Úsala cuando pidan 'monta un dashboard de Kafka', 'crea un panel de Elasticsearch', 'hazme un dashboard para este servicio' o 'convierte esta lista de métricas en algo desde lo que se pueda operar'."
+      },
+      "category": "datos",
+      "tags": [
+        "dashboards",
+        "grafana",
+        "signoz",
+        "observabilidad",
+        "metricas",
+        "paneles",
+        "operacion"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/dashboard-builder",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "data-scraper-agent",
+      "name": {
+        "es": "Agente recolector de datos"
+      },
+      "summary": {
+        "es": "Monta un agente que recolecta datos públicos por su cuenta y los deja listos para decidir: scraping con requests, BeautifulSoup o Playwright, enriquecimiento por lotes con Gemini Flash, almacenamiento en Notion, Sheets o Supabase y aprendizaje a partir del feedback del usuario, corriendo gratis en GitHub Actions. Actívala cuando pidan 'vigila esta web', 'recoge los precios', 'monitoriza ofertas de empleo', 'construye un bot que revise X' o 'avísame cuando cambie Y'."
+      },
+      "category": "datos",
+      "tags": [
+        "scraping",
+        "gemini",
+        "github-actions",
+        "notion",
+        "automatizacion",
+        "datos",
+        "llm"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/data-scraper-agent",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "database-migration-patterns",
+      "name": {
+        "es": "Patrones de migración de bases de datos"
+      },
+      "summary": {
+        "es": "Cambios de esquema en producción sin caídas y sin pasos irreversibles: migraciones solo hacia delante, renombrados con expand-contract, índices concurrentes, rellenos de datos por lotes y flujos concretos para PostgreSQL, Prisma, Drizzle, Kysely, Django y golang-migrate. Úsala cuando pidan 'escribe la migración', 'añade una columna a una tabla grande', 'planifica el rollback' o 'prepara un despliegue sin downtime'."
+      },
+      "category": "datos",
+      "tags": [
+        "migraciones",
+        "postgresql",
+        "prisma",
+        "drizzle",
+        "django",
+        "esquema",
+        "cero-downtime",
+        "sql"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/database-migration-patterns",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "defi-protocol-templates",
+      "name": {
+        "es": "Plantillas de protocolos DeFi"
+      },
+      "summary": {
+        "es": "Plantillas Solidity de referencia para protocolos DeFi: staking con reparto de recompensas por segundo y creador de mercado automatizado de producto constante con comisión del 0,3 %, con las invariantes que sostiene cada contrato. Úsala cuando haya que 'montar un contrato de staking', 'implementar un AMM', 'repartir recompensas entre depositantes' o 'arrancar un protocolo DeFi' sobre una base sólida."
+      },
+      "category": "web3-cripto",
+      "tags": [
+        "defi",
+        "solidity",
+        "staking",
+        "amm",
+        "recompensas",
+        "contratos-inteligentes",
+        "evm"
+      ],
+      "version": "1.0.0",
+      "author": "wshobson (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/defi-protocol-templates",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "deployment-patterns",
+      "name": {
+        "es": "Patrones de despliegue"
+      },
+      "summary": {
+        "es": "Patrones de despliegue sin caída y puesta en producción: elección entre rolling, azul-verde y canario, imágenes Docker multi-etapa, pipeline de CI/CD, sondas de salud, configuración por entorno y plan de reversión. Úsala cuando haya que 'preparar un despliegue', 'dockerizar la app', 'montar el pipeline' o 'revisar si está listo para producción'."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "despliegue",
+        "ci-cd",
+        "docker",
+        "kubernetes",
+        "rollback",
+        "produccion",
+        "observabilidad"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/deployment-patterns",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "der-hosting-capacity-mitigation",
+      "name": {
+        "es": "Mitigación de capacidad de acogida de DER"
+      },
+      "summary": {
+        "es": "Guía de ingeniería para los límites de integración de recursos distribuidos en distribución: detecta qué restricción manda en un alimentador (subida de tensión, flujo inverso, térmica o pérdida de alcance de protecciones) y aplica mitigaciones en orden de coste, del ajuste del inversor al refuerzo de red. Actívala con 'hosting capacity', 'cuánta fotovoltaica aguanta este alimentador', 'subida de tensión por solar', 'flujo inverso' o 'interconexión de DER en distribución'."
+      },
+      "category": "energia",
+      "tags": [
+        "der",
+        "hosting-capacity",
+        "distribucion",
+        "opendss",
+        "pandapower",
+        "fotovoltaica",
+        "protecciones"
+      ],
+      "version": "1.0.0",
+      "author": "power-agent (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/der-hosting-capacity-mitigation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "diagram-maker-visualizer",
+      "name": {
+        "es": "Generación de diagramas"
+      },
+      "summary": {
+        "es": "Crea diagramas como artefacto entregable, no como prosa: SVG dentro de un HTML autónomo para conceptos, procesos y arquitectura, o un fichero Excalidraw editable para pizarras y flujos. Úsala cuando pidan 'hazme un diagrama', 'dibuja la arquitectura', 'un esquema del flujo' o 'una pizarra editable', en lugar de describirlo con palabras."
+      },
+      "category": "web",
+      "tags": [
+        "diagramas",
+        "svg",
+        "html",
+        "excalidraw",
+        "arquitectura",
+        "visualizacion"
+      ],
+      "version": "1.0.0",
+      "author": "openclaw (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/diagram-maker-visualizer",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "docker-patterns",
+      "name": {
+        "es": "Patrones de Docker y Docker Compose"
+      },
+      "summary": {
+        "es": "Patrones de Docker y Docker Compose para desarrollo y producción: pilas multiservicio, Dockerfile de varias etapas, redes y volúmenes, secretos, endurecimiento del contenedor y contenedores aislados para probar instaladores. Actívala con 'monta el docker-compose', 'revisa este Dockerfile', 'por qué no resuelve el nombre del servicio' o 'prueba el instalador en Debian y Ubuntu'."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "docker",
+        "compose",
+        "contenedores",
+        "despliegue",
+        "seguridad",
+        "redes",
+        "volumenes"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/docker-patterns",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "e2e-testing-patterns",
+      "name": {
+        "es": "Patrones de pruebas end-to-end con Playwright"
+      },
+      "summary": {
+        "es": "Patrones de pruebas end-to-end con Playwright: organización de archivos por área, Page Object Model con selectores estables, configuración lista para integración continua, trazas y capturas para depurar, cuarentena y diagnóstico de pruebas inestables y bloqueo de flujos con dinero o con cartera. Actívala cuando haya que escribir pruebas Playwright, estructurar page objects, arreglar ejecuciones inestables en CI o cubrir un recorrido crítico de compra."
+      },
+      "category": "programacion",
+      "tags": [
+        "playwright",
+        "pruebas",
+        "e2e",
+        "automatizacion",
+        "ci-cd",
+        "page-object",
+        "typescript",
+        "calidad"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/e2e-testing-patterns",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "egret-power-optimization",
+      "name": {
+        "es": "Optimización de despacho con Egret"
+      },
+      "summary": {
+        "es": "Optimización y despacho de mercado eléctrico con Egret a través de PowerMCP: empieza por DC-OPF para cribar viabilidad y congestión, sube a AC-OPF cuando importan tensión y reactiva, y llega a unit commitment solo con horizonte, reservas y compromiso de unidades ya definidos. Traduce el resultado a restricciones activas y siguiente paso. Úsala con 'cuál es el despacho más barato', 'compromete las unidades', 'comprueba la congestión' o 'es factible este programa'."
+      },
+      "category": "energia",
+      "tags": [
+        "energia",
+        "red-electrica",
+        "optimizacion",
+        "despacho",
+        "unit-commitment",
+        "congestion",
+        "egret",
+        "powermcp"
+      ],
+      "version": "1.0.0",
+      "author": "power-agent (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/egret-power-optimization",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "email-marketing-command-center",
+      "name": {
+        "es": "Centro de operaciones de email marketing"
+      },
+      "summary": {
+        "es": "Monta y opera un programa de email marketing completo: auditoría, entregabilidad, captación, segmentación, secuencias automatizadas, redacción, métricas y cumplimiento legal. Úsala con 'planifica la secuencia de lanzamiento', 'escribe la serie de bienvenida', 'segmenta mi lista', 'audita mi entregabilidad', 'mejora este correo' o 'por qué no abren mis envíos'. Está pensada para ejecutar, no para dar teoría."
+      },
+      "category": "marketing",
+      "tags": [
+        "email-marketing",
+        "automatizacion",
+        "entregabilidad",
+        "segmentacion",
+        "secuencias",
+        "copywriting",
+        "metricas",
+        "newsletter"
+      ],
+      "version": "1.0.0",
+      "author": "leoyeai (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/email-marketing-command-center",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "email-phishing-header-analysis",
+      "name": {
+        "es": "Análisis de cabeceras de correo para investigación de phishing"
+      },
+      "summary": {
+        "es": "Analiza cabeceras de correo (cadena Received, Return-Path, Message-ID) para rastrear el origen real de un phishing y validar SPF, DKIM y DMARC hasta confirmar o descartar suplantación. Úsala con 'analiza esta cabecera', '¿este correo es falso?', 'comprueba el SPF', 'de dónde salió este phishing' o durante la respuesta a un incidente en el que alguien hizo clic."
+      },
+      "category": "seguridad",
+      "tags": [
+        "seguridad",
+        "phishing",
+        "forense",
+        "cabeceras",
+        "spf",
+        "dkim",
+        "dmarc",
+        "correo"
+      ],
+      "version": "1.0.0",
+      "author": "mukul975 (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/email-phishing-header-analysis",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "energy-auditor",
+      "name": {
+        "es": "Auditoría energética de procesos"
+      },
+      "summary": {
+        "es": "Auditoría energética de procesos industriales: mapea el consumo por sistema (vapor, electricidad, combustible, aire comprimido y agua de enfriamiento), cierra el balance energético, compara el desempeño con la mejor práctica y prioriza medidas de eficiencia por su retorno. Úsala cuando pidas 'haz una auditoría energética de la planta', 'dónde se va la energía en este proceso', 'compara nuestro consumo con la mejor práctica' o 'qué medidas de eficiencia priorizo'."
+      },
+      "category": "energia",
+      "tags": [
+        "energia",
+        "auditoria",
+        "eficiencia",
+        "industria",
+        "vapor",
+        "aire-comprimido",
+        "balance-energetico",
+        "payback"
+      ],
+      "version": "1.0.0",
+      "author": "a5c-ai (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/energy-auditor",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "energy-procurement-strategy",
+      "name": {
+        "es": "Compra y estrategia energética para industria"
+      },
+      "summary": {
+        "es": "Compra electricidad y gas natural para instalaciones comerciales e industriales: optimización de tarifas y término de potencia, mitigación del cargo por demanda, RFP a comercializadoras, coberturas fija, indexada y block-and-index, evaluación de PPA y REC, y reporte de sostenibilidad. Úsala con 'negocia el contrato de luz', 'baja el término de potencia', 'evalúa esta PPA', 'prepara el RFP energético' o 'cuadra el presupuesto de energía'."
+      },
+      "category": "energia",
+      "tags": [
+        "energia",
+        "compra-de-energia",
+        "tarifas-electricas",
+        "termino-de-potencia",
+        "ppa",
+        "recs",
+        "presupuesto",
+        "riesgo-de-mercado"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/energy-procurement-strategy",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "evm-gas-optimization",
+      "name": {
+        "es": "Optimización de gas en contratos EVM"
+      },
+      "summary": {
+        "es": "Optimiza el consumo de gas de contratos inteligentes EVM con criterio medido: empaquetado de storage, memoria frente a calldata, aritmética sin comprobación, bucles, errores personalizados, ensamblador Yul y operaciones por lotes. Úsala cuando pidan 'reduce el gas de este contrato', 'por qué esta función cuesta 200k', 'compara el gas antes y después' o 'merece la pena bajar a assembly'."
+      },
+      "category": "web3-cripto",
+      "tags": [
+        "solidity",
+        "evm",
+        "gas",
+        "yul",
+        "foundry",
+        "optimizacion",
+        "contratos"
+      ],
+      "version": "1.0.0",
+      "author": "a5c-ai (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/evm-gas-optimization",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "evm-simulation-nethereum",
+      "name": {
+        "es": "Simulación de EVM con Nethereum"
+      },
+      "summary": {
+        "es": "Simula transacciones de Ethereum en local con Nethereum.EVM desde .NET y C#: previsualiza cambios de estado y de saldo, decodifica el árbol de llamadas y los eventos, extrae transferencias de tokens, descifra motivos de reversión y desensambla bytecode. Actívala con 'simula esta transacción', 'por qué revertiría', 'traza las llamadas internas' o 'analiza este bytecode'."
+      },
+      "category": "web3-cripto",
+      "tags": [
+        "ethereum",
+        "evm",
+        "nethereum",
+        "csharp",
+        "simulacion",
+        "bytecode",
+        "web3"
+      ],
+      "version": "1.0.0",
+      "author": "nethereum (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/evm-simulation-nethereum",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "f-b-operations-manager",
+      "name": {
+        "es": "Operación de F&B: inventario y cierre diario"
+      },
+      "summary": {
+        "es": "Asistente de operación para restaurantes y equipos de F&B: revisa inventario, resume la venta del día, detecta ingredientes bajo mínimo y prepara avisos de reposición a partir del TPV o de la hoja de cálculo. Úsala cuando pidan 'cierre diario del restaurante', 'qué se ha vendido hoy', 'qué ingredientes faltan' o 'prepara los avisos de reposición'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "restauracion",
+        "inventario",
+        "tpv",
+        "cierre-diario",
+        "reposicion",
+        "operaciones"
+      ],
+      "version": "1.0.0",
+      "author": "tunaflowai (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/f-b-operations-manager",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "fal-ai-media-generation",
+      "name": {
+        "es": "Generación de medios con fal.ai"
+      },
+      "summary": {
+        "es": "Genera imagen, vídeo y audio con los modelos de fal.ai desde el agente: texto a imagen y edición con Nano Banana, texto o imagen a vídeo con Seedance, Kling y Veo 3, voz con CSM-1B y audio a partir de vídeo con ThinkSound, además de estimación de coste y búsqueda de modelos. Úsala con 'genera una imagen', 'crea un vídeo de este texto', 'pásalo a voz', 'hazme una miniatura' o 'cuánto cuesta esta generación'."
+      },
+      "category": "video",
+      "tags": [
+        "video",
+        "imagen",
+        "audio",
+        "generacion",
+        "fal-ai",
+        "mcp",
+        "modelos",
+        "voz"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/fal-ai-media-generation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "firebase-basics",
+      "name": {
+        "es": "Fundamentos de Firebase"
+      },
+      "summary": {
+        "es": "Pone a punto el entorno de Firebase con la CLI: comprobación de versión con npx, inicio de sesión incluso en máquinas sin navegador, creación o selección de proyecto y descarga de los ficheros de configuración de app para Android e iOS. Úsala cuando pidan 'configura Firebase en este proyecto', 'cambia de proyecto activo', 'bájame el google-services.json' o 'no consigo hacer login en la CLI'."
+      },
+      "category": "desarrollo-movil",
+      "tags": [
+        "firebase",
+        "cli",
+        "proyectos",
+        "configuracion",
+        "android",
+        "ios",
+        "serverless"
+      ],
+      "version": "1.0.0",
+      "author": "google (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/firebase-basics",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "fleet-management-optimization",
+      "name": {
+        "es": "Gestión y optimización de flotas"
+      },
+      "summary": {
+        "es": "Dimensiona, costea y renueva una flota de vehículos: tamaño mínimo para cubrir la demanda, coste total de propiedad, comparación compra frente a alquiler, política de reemplazo, utilización por vehículo y plan de mantenimiento preventivo. Úsala cuando hablen de 'tamaño de flota', 'ciclo de vida del vehículo', 'utilización', 'coste total de propiedad' o 'plan de renovación'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "flotas",
+        "transporte",
+        "tco",
+        "mantenimiento",
+        "utilizacion",
+        "logistica",
+        "operaciones"
+      ],
+      "version": "1.0.0",
+      "author": "kishorkukreja (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/fleet-management-optimization",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "flox-environments",
+      "name": {
+        "es": "Entornos reproducibles con Flox"
+      },
+      "summary": {
+        "es": "Crea entornos de desarrollo reproducibles y multiplataforma con Flox, el gestor declarativo basado en Nix: paquetes de sistema (compiladores, bases de datos, librerías nativas), versiones fijadas para todo el equipo, servicios locales como PostgreSQL o Redis y un manifiesto .flox/env/manifest.toml que se versiona en git. Úsala con 'no me funciona en mi máquina', 'monta el entorno del proyecto', 'fija las versiones del equipo', 'levanta Postgres y Redis' o 'el agente necesita instalar herramientas sin sudo'."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "entornos",
+        "nix",
+        "reproducibilidad",
+        "toolchain",
+        "devops",
+        "flox",
+        "servicios",
+        "onboarding"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/flox-environments",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "form-palette-color-generator",
+      "name": {
+        "es": "Paleta de color por tipo de producto"
+      },
+      "summary": {
+        "es": "Genera paletas de color completas para un tipo de producto, con tokens compatibles con shadcn en claro y oscuro y contraste WCAG verificado. Úsala cuando pidan 'una paleta para una fintech', 'colores de marca para una app SaaS', 'colores para una app de salud' o 'elige la paleta de este producto'. Incluye la búsqueda de convenciones del sector, el formato de salida de tokens, las reglas de contraste y la entrega del informe."
+      },
+      "category": "diseno",
+      "tags": [
+        "color",
+        "paletas",
+        "wcag",
+        "accesibilidad",
+        "tokens",
+        "shadcn",
+        "diseno-visual"
+      ],
+      "version": "1.0.0",
+      "author": "jeremylongshore (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/form-palette-color-generator",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "frontend-design-direction",
+      "name": {
+        "es": "Dirección de diseño para interfaces web"
+      },
+      "summary": {
+        "es": "Fija una dirección de diseño concreta antes de escribir código de interfaz —propósito, audiencia, tono, detalle memorable y restricciones— y la verifica sobre la interfaz renderizada, no solo sobre el código. Úsala con 'hazme esta interfaz menos genérica', 'diseña este panel', 'revisa el acabado visual', 'monta esta landing' o 'funciona pero se ve plana'. Incluye contrato de evidencia, estados de contenido, anti-patrones y puerta de acabado renderizado."
+      },
+      "category": "diseno",
+      "tags": [
+        "diseno-frontend",
+        "interfaces",
+        "jerarquia-visual",
+        "tipografia",
+        "estados",
+        "acabado",
+        "accesibilidad",
+        "anti-patrones"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/frontend-design-direction",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "game-design-principles-gdd-architect",
+      "name": {
+        "es": "Diseño de juego y documento de diseño (GDD)"
+      },
+      "summary": {
+        "es": "Diseña y documenta videojuegos con criterio: bucle central, documento de diseño, psicología del jugador, curva de dificultad, progresión y verificación en hardware real. Úsala cuando pidan 'define el bucle central', 'escribe el GDD', 'equilibra la dificultad', 'revisa mi progresión' o 'prepara la prueba de juego'. Sirve igual para arrancar un prototipo que para ordenar un proyecto a medio hacer antes de invertir en producción."
+      },
+      "category": "creatividad",
+      "tags": [
+        "videojuegos",
+        "diseno-de-juego",
+        "gdd",
+        "bucle-central",
+        "balanceo",
+        "progresion",
+        "prototipado",
+        "psicologia-del-jugador"
+      ],
+      "version": "1.0.0",
+      "author": "sickn33 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/game-design-principles-gdd-architect",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "geopandas-geospatial-analysis",
+      "name": {
+        "es": "Análisis geoespacial con GeoPandas"
+      },
+      "summary": {
+        "es": "Analiza datos vectoriales geoespaciales en Python con GeoPandas 1.2: entorno reproducible con versiones fijadas, CRS y reproyección, validez geométrica, uniones espaciales, exportación a GeoPackage o GeoParquet y privacidad de coordenadas sensibles. Actívala con 'cruza estos puntos con las zonas', 'calcula áreas por distrito', 'reproyecta esta capa' o 'audita este GeoPackage', y siempre antes de publicar mapas o datos derivados."
+      },
+      "category": "datos",
+      "tags": [
+        "geopandas",
+        "gis",
+        "vectorial",
+        "crs",
+        "geoparquet",
+        "privacidad",
+        "python",
+        "shapely"
+      ],
+      "version": "1.0.0",
+      "author": "k-dense-ai (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/geopandas-geospatial-analysis",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "git-workflow-best-practices",
+      "name": {
+        "es": "Flujo de trabajo con Git"
+      },
+      "summary": {
+        "es": "Flujo de Git de equipo: elige la estrategia de ramas (GitHub Flow, trunk-based o GitFlow), escribe commits convencionales que expliquen el porqué, decide entre merge y rebase, redacta pull requests revisables, resuelve conflictos sin romper el historial ajeno, limpia ramas y cierra versiones con etiquetas y changelog. Úsala con 'qué estrategia de ramas usamos', 'ordena el historial antes del PR', 'merge o rebase', 'cómo resuelvo este conflicto' o 'prepara la release'."
+      },
+      "category": "programacion",
+      "tags": [
+        "git",
+        "ramas",
+        "commits",
+        "rebase",
+        "pull-request",
+        "conflictos",
+        "releases",
+        "equipo"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/git-workflow-best-practices",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "gridstatus-energy-data",
+      "name": {
+        "es": "Datos de red eléctrica con GridStatus"
+      },
+      "summary": {
+        "es": "Consulta datos eléctricos de los operadores de red de EE. UU. con la API de GridStatus.io: carga del sistema, precios LMP, mix de generación y servicios auxiliares, en tiempo real y en histórico. Úsala cuando pidan 'precios de electricidad', 'datos de ERCOT', 'LMP de CAISO', 'mix de generación', 'carga del sistema' o cualquier consulta de datos de un ISO."
+      },
+      "category": "energia",
+      "tags": [
+        "energia",
+        "datos",
+        "api",
+        "iso",
+        "precios",
+        "python",
+        "red-electrica"
+      ],
+      "version": "1.0.0",
+      "author": "misterclean (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/gridstatus-energy-data",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "hardhat-framework",
+      "name": {
+        "es": "Framework Hardhat"
+      },
+      "summary": {
+        "es": "Ciclo completo de contratos inteligentes con Hardhat: configuración multi-red, compilación con optimizador, pruebas con ethers y Chai, fork de mainnet, scripts de despliegue y de proxy actualizable, tareas propias, TypeChain y verificación en el explorador. Actívala con 'montar Hardhat', 'desplegar el contrato en Sepolia', 'probar el contrato', 'fork de mainnet' o 'subir el proxy a la V2'."
+      },
+      "category": "web3-cripto",
+      "tags": [
+        "hardhat",
+        "ethereum",
+        "solidity",
+        "contratos",
+        "despliegue",
+        "testing",
+        "web3"
+      ],
+      "version": "1.0.0",
+      "author": "a5c-ai (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/hardhat-framework",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "healthcare-emr-development-patterns",
+      "name": {
+        "es": "Patrones de desarrollo para historia clínica electrónica"
+      },
+      "summary": {
+        "es": "Patrones de desarrollo para historia clínica electrónica (EMR/EHR): flujo de encuentro en una sola página, plantillas clínicas con banderas rojas, seguridad de medicación con bloqueo de interacciones críticas, encuentros firmados con addendum, visualización de constantes y laboratorio y accesibilidad para uso clínico. Úsala cuando haya que 'construir un módulo de historia clínica', 'diseñar el flujo de consulta', 'generar una receta' o 'mostrar resultados de laboratorio' en software sanitario."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "salud",
+        "emr",
+        "ehr",
+        "historia-clinica",
+        "seguridad-del-paciente",
+        "accesibilidad",
+        "recetas",
+        "cdss"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/healthcare-emr-development-patterns",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "home-assistant-energy-architect",
+      "name": {
+        "es": "Monitorización y optimización energética en Home Assistant"
+      },
+      "summary": {
+        "es": "Monta la monitorización y la optimización energética de una vivienda en Home Assistant: sensores de potencia y energía, panel de energía, integración solar, gestión de batería, tarifas por tramo, coste diario y carga del vehículo con excedente solar. Actívala con 'configura el panel de energía', 'integra las placas solares', 'calcula el coste diario' o 'carga el coche solo con excedente'."
+      },
+      "category": "energia",
+      "tags": [
+        "home-assistant",
+        "energia",
+        "solar",
+        "baterias",
+        "automatizacion",
+        "domotica",
+        "tarifas"
+      ],
+      "version": "1.0.0",
+      "author": "lobbi-docs (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/home-assistant-energy-architect",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "homelab-wireguard-vpn",
+      "name": {
+        "es": "VPN WireGuard para el homelab"
+      },
+      "summary": {
+        "es": "Monta acceso remoto seguro a una red doméstica con WireGuard: servidor en Linux, Raspberry Pi o pfSense, generación de claves, pares por dispositivo, túnel dividido frente a túnel completo, DDNS y diagnóstico de handshakes que no suben. Úsala cuando pidan 'configurar WireGuard', 'acceder a mi NAS desde fuera', 'VPN para el móvil' o 'por qué no conecta el túnel'."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "wireguard",
+        "vpn",
+        "homelab",
+        "redes",
+        "linux",
+        "nat",
+        "acceso-remoto"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/homelab-wireguard-vpn",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "implement-spec",
+      "name": {
+        "es": "Implementar una especificación completa"
+      },
+      "summary": {
+        "es": "Ejecuta una especificación completa por medio de su grafo de tickets: rama de integración única, worktree y rama por ticket, subagentes implementadores en paralelo, subagente explorador y subagente fusionador, con comunicación por punteros de contexto en vez de resúmenes duplicados. Úsala con 'implementa esta spec', 'resuelve todos los tickets', 'trabaja el grafo de tareas' o 'abre el PR de integración cuando termines'."
+      },
+      "category": "ia",
+      "tags": [
+        "subagentes",
+        "especificacion",
+        "tickets",
+        "worktree",
+        "git",
+        "paralelismo",
+        "revision",
+        "pr"
+      ],
+      "version": "1.0.0",
+      "author": "mattpocock (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/implement-spec",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "inventory-demand-planning",
+      "name": {
+        "es": "Planificación de demanda e inventario"
+      },
+      "summary": {
+        "es": "Planifica demanda e inventario en retail multi-ubicación: elección del método de previsión por patrón de demanda, segmentación ABC/XYZ, cálculo de stock de seguridad y punto de pedido, estimación de lift promocional y del valle posterior, y calendario de rebajas y transición de temporada. Úsala con 'previsa la demanda de estos SKU', 'cuánto stock de seguridad necesito', 'planifica la promo de tres semanas' o 'qué hago con los lentos de temporada'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "prevision-demanda",
+        "inventario",
+        "retail",
+        "stock-seguridad",
+        "promociones",
+        "abc-xyz",
+        "reposicion",
+        "kpi"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/inventory-demand-planning",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "investor-outreach-fundraising",
+      "name": {
+        "es": "Comunicación con inversores y fundraising"
+      },
+      "summary": {
+        "es": "Redacta correos en frío, peticiones de introducción cálida, seguimientos, actualizaciones y comunicaciones con inversores para una ronda, con personalización real y una petición concreta. Úsala con 'escríbele a este inversor', 'pide una intro', 'manda el follow-up de la reunión' o 'redacta la actualización mensual para los LPs'. Prohíbe la adulación genérica, el lenguaje de súplica y el copy que serviría para cualquier fondo."
+      },
+      "category": "negocios",
+      "tags": [
+        "fundraising",
+        "inversores",
+        "correo-frio",
+        "seguimiento",
+        "ronda",
+        "introducciones",
+        "pitch",
+        "comunicacion"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/investor-outreach-fundraising",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "ios-developer-pro",
+      "name": {
+        "es": "Desarrollo iOS profesional"
+      },
+      "summary": {
+        "es": "Guía de desarrollo de apps nativas iOS con Swift 6 y SwiftUI: arquitectura, persistencia, red, rendimiento, privacidad, pruebas y distribución en App Store. Úsala cuando haya que 'crear una app iOS', 'migrar UIKit a SwiftUI', 'integrar Core Data o SwiftData', 'publicar en App Store' o resolver concurrencia estricta y accesibilidad en Apple."
+      },
+      "category": "desarrollo-movil",
+      "tags": [
+        "ios",
+        "swift",
+        "swiftui",
+        "xcode",
+        "apps",
+        "accesibilidad",
+        "distribucion"
+      ],
+      "version": "1.0.0",
+      "author": "sickn33 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/ios-developer-pro",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "ios-icon-generator",
+      "name": {
+        "es": "Iconos para iOS dentro del catálogo de Xcode"
+      },
+      "summary": {
+        "es": "Genera iconos para apps iOS y macOS como imagesets PNG listos para el catálogo de assets de Xcode, desde SF Symbols nativos de Apple o desde la API de Iconify con más de 275.000 iconos de 200 colecciones. Úsala cuando haya que 'crear iconos para iOS', 'añadir un icono al asset catalog', 'buscar un icono de estilo concreto' o 'sustituir iconos de relleno' en un proyecto Xcode."
+      },
+      "category": "desarrollo-movil",
+      "tags": [
+        "ios",
+        "iconos",
+        "xcode",
+        "sf-symbols",
+        "iconify",
+        "assets",
+        "interfaz"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/ios-icon-generator",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "keep-customer-segmentation-builder",
+      "name": {
+        "es": "Modelo de segmentación de clientes"
+      },
+      "summary": {
+        "es": "Diseña un modelo de segmentación de clientes por ARR, salud de cuenta y potencial de expansión, y define el movimiento de customer success y la asignación de recursos por nivel. Úsala cuando pidan 'segmenta nuestros clientes', 'define los niveles de CS', 'cómo reparto el equipo de customer success', 'quién recibe trato alto y quién autoservicio' o 'construye un modelo de segmentación'. Incluye umbrales, puntuación de salud, potencial de expansión y reglas de promoción entre niveles."
+      },
+      "category": "marketing",
+      "tags": [
+        "customer-success",
+        "segmentacion",
+        "arr",
+        "retention",
+        "niveles",
+        "expansion",
+        "b2b"
+      ],
+      "version": "1.0.0",
+      "author": "jeremylongshore (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/keep-customer-segmentation-builder",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "lightning-network-architecture-reviewer",
+      "name": {
+        "es": "Revisión de arquitecturas de Lightning Network"
+      },
+      "summary": {
+        "es": "Revisa arquitecturas de la Lightning Network de Bitcoin en modo solo lectura: fija la revisión del protocolo, traza el camino feliz y los fallos de participante desconectado, actualización disputada y salidas simultáneas, y compara custodia, confianza, requisitos de conexión y espacio en cadena bajo supuestos idénticos. Úsala con 'revisa esta channel factory', 'compara estos diseños de canales', 'qué pasa si un participante se cae' o 'analiza el escalado de capa 2'."
+      },
+      "category": "web3-cripto",
+      "tags": [
+        "bitcoin",
+        "lightning",
+        "capa-2",
+        "canales",
+        "protocolo",
+        "htlc",
+        "watchtower",
+        "auditoria"
+      ],
+      "version": "1.0.0",
+      "author": "sickn33 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/lightning-network-architecture-reviewer",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "manim-technical-animation",
+      "name": {
+        "es": "Animación técnica con Manim"
+      },
+      "summary": {
+        "es": "Produce explicativos técnicos con Manim: tesis visual en una frase, desglose en 3-6 escenas, guion antes de escribir código, render de prueba a baja calidad y pulido de tipografía, espaciado, color y ritmo hasta el MP4 16:9 con miniatura. Actívala con 'animar este concepto', 'explicativo técnico', 'animación de un diagrama de sistema', 'storyboard de escenas' o cuando el concepto sea un grafo, flujo o progresión de métricas y se quiera precisión en lugar de un vídeo genérico."
+      },
+      "category": "video",
+      "tags": [
+        "manim",
+        "animacion",
+        "explicativo",
+        "video",
+        "storyboard",
+        "render",
+        "docencia"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/manim-technical-animation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "market-research-intelligence",
+      "name": {
+        "es": "Investigación de mercado e inteligencia"
+      },
+      "summary": {
+        "es": "Investigación de mercado, análisis competitivo, diligencia de inversores e inteligencia sectorial con atribución de fuentes y resúmenes orientados a decidir: dimensionamiento TAM/SAM/SOM, comparación de competidores y proveedores, y evaluación de tesis antes de construir, financiar o entrar en un mercado. Actívala con 'investiga este mercado', 'compara la competencia', 'diligencia este fondo' o '¿tiene sentido entrar aquí?'."
+      },
+      "category": "negocios",
+      "tags": [
+        "investigacion-de-mercado",
+        "competencia",
+        "diligencia",
+        "tam-sam-som",
+        "fuentes",
+        "decision",
+        "inteligencia"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/market-research-intelligence",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "meme-maker",
+      "name": {
+        "es": "Generador de memes con plantillas curadas"
+      },
+      "summary": {
+        "es": "Genera memes a partir de un registro curado de plantillas: busca por tema, sugiere el formato que mejor encaja con el chiste, renderiza SVG o PNG en local y publica en Imgflip. Actívala con 'hazme un meme', 'busca una plantilla de meme', 'sugiere un formato para este chiste' o 'renderiza este meme'. No incluye imágenes de plantillas: se descargan en el render y se cachean."
+      },
+      "category": "creatividad",
+      "tags": [
+        "memes",
+        "plantillas",
+        "imagenes",
+        "svg",
+        "imgflip",
+        "contenido",
+        "redes"
+      ],
+      "version": "1.0.0",
+      "author": "openclaw (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/meme-maker",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "mobile-testing-frameworks",
+      "name": {
+        "es": "Frameworks de pruebas móviles"
+      },
+      "summary": {
+        "es": "Diseña e implementa la estrategia de pruebas de una app móvil: Detox y Maestro para end-to-end, XCUITest y Espresso para pruebas nativas, Appium y granjas de dispositivos para matriz cruzada, con puertas de cobertura, tolerancia a pruebas inestables y verificación de accesibilidad. Actívala con 'montar los tests de la app', 'pruebas end-to-end en iOS y Android', 'Detox', 'Maestro', 'XCUITest', 'Espresso' o 'cómo evito tests inestables en el pipeline'."
+      },
+      "category": "desarrollo-movil",
+      "tags": [
+        "movil",
+        "testing",
+        "detox",
+        "maestro",
+        "appium",
+        "espresso",
+        "xcuitest",
+        "ci"
+      ],
+      "version": "1.0.0",
+      "author": "a5c-ai (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/mobile-testing-frameworks",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "modern-data-engineering",
+      "name": {
+        "es": "Ingeniería de datos moderna"
+      },
+      "summary": {
+        "es": "Diseña y revisa plataformas de datos: pipelines batch y streaming, lakehouse y warehouse moderno (Delta Lake, Iceberg, Snowflake, BigQuery, Databricks), transformaciones con dbt, orquestación con Airflow o Dagster, y control de calidad, linaje y coste. Actívala con 'monta un pipeline de datos', 'diseña el lakehouse', 'ingesta CDC de Postgres a BigQuery', 'por qué falla este DAG de Airflow' o 'reduce el coste del warehouse'."
+      },
+      "category": "datos",
+      "tags": [
+        "datos",
+        "etl",
+        "lakehouse",
+        "streaming",
+        "dbt",
+        "airflow",
+        "calidad-de-datos",
+        "gobernanza"
+      ],
+      "version": "1.0.0",
+      "author": "sickn33 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/modern-data-engineering",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "moneyprinterturbo-video-generator",
+      "name": {
+        "es": "Generación de vídeo con MoneyPrinterTurbo"
+      },
+      "summary": {
+        "es": "Produce un vídeo corto terminado a partir de un tema, título o guion con MoneyPrinterTurbo: instala, reutiliza la configuración, genera con voz en off, subtítulos y música, espera y entrega el MP4 final. Úsala cuando pidan 'hazme un vídeo de este tema', mencionen MoneyPrinterTurbo o haya que reparar una generación fallida y entregar el archivo final."
+      },
+      "category": "video",
+      "tags": [
+        "video",
+        "mp4",
+        "voz-en-off",
+        "subtitulos",
+        "automatizacion",
+        "cortos",
+        "ia"
+      ],
+      "version": "1.0.0",
+      "author": "harry0703 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/moneyprinterturbo-video-generator",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "nethereum-devchain-for-net",
+      "name": {
+        "es": "DevChain de Nethereum"
+      },
+      "summary": {
+        "es": "Ejecuta un nodo Ethereum local en proceso desde .NET: mina al instante, no necesita Docker ni Geth, permite instantáneas y reversión, forking de mainnet, impersonación de cuentas y trazas de opcode. Úsala con 'nodo Ethereum local', 'cadena de pruebas', 'sustituir Hardhat o Anvil', 'fork de mainnet', 'devchain' o pruebas de integración con EVM."
+      },
+      "category": "web3-cripto",
+      "tags": [
+        "ethereum",
+        "devchain",
+        "evm",
+        "blockchain",
+        "pruebas",
+        "rpc",
+        "dotnet"
+      ],
+      "version": "1.0.0",
+      "author": "nethereum (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/nethereum-devchain-for-net",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "network-bgp-diagnostics",
+      "name": {
+        "es": "Diagnóstico de BGP"
+      },
+      "summary": {
+        "es": "Diagnóstico de sesiones BGP con recogida de evidencia de solo lectura: estado del vecino, motivo del último reinicio, intercambio de prefijos, política de rutas, expresiones de rutas AS y parseo del resumen BGP, separando lo que se puede mirar en caliente de lo que exige ventana de cambio. Actívala con 'el vecino BGP está caído', 'la sesión hace flap', 'faltan prefijos', 'revisa la política de rutas' o 'por qué no llega esta ruta'."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "bgp",
+        "redes",
+        "diagnostico",
+        "enrutamiento",
+        "evidencia",
+        "cisco",
+        "automatizacion"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/network-bgp-diagnostics",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "new-product-idea-brainstorming",
+      "name": {
+        "es": "Ideación de producto nuevo"
+      },
+      "summary": {
+        "es": "Ideación estructurada de funcionalidades para un producto nuevo en descubrimiento inicial: genera quince ideas concretas desde las perspectivas de product manager, diseñador e ingeniero, las prioriza por valor, velocidad de validación y diferenciación, y entrega las cinco mejores con su razonamiento y las suposiciones a comprobar. Actívala cuando el usuario diga 'hagamos brainstorming de ideas para un producto nuevo', 'explora funcionalidades para esta idea de startup', 'ideación inicial de producto' o 'por dónde empiezo a construir'."
+      },
+      "category": "creatividad",
+      "tags": [
+        "producto",
+        "ideacion",
+        "descubrimiento",
+        "brainstorming",
+        "priorizacion",
+        "startup",
+        "validacion",
+        "pm"
+      ],
+      "version": "1.0.0",
+      "author": "phuryn (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/new-product-idea-brainstorming",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "novel-characters-design-sheets",
+      "name": {
+        "es": "Fichas de personaje a partir de una novela"
+      },
+      "summary": {
+        "es": "Extrae de una novela o un relato la ficha de cada personaje: retrato, prompt de imagen, prompt de voz y las instrucciones de maquetación de una hoja de diseño con medio busto a la izquierda y tres vistas de cuerpo entero a la derecha, más tira de detalles. Entrega JSON, Markdown y un informe HTML navegable, sin generar ninguna imagen. Actívala con 'saca los personajes de esta novela', 'ficha de personaje', 'personajes de mi libro', 'hoja de diseño de personaje' o 'character sheet from a novel'."
+      },
+      "category": "creatividad",
+      "tags": [
+        "personajes",
+        "novela",
+        "fichas",
+        "prompts",
+        "retratos",
+        "voz",
+        "narrativa",
+        "json"
+      ],
+      "version": "1.0.0",
+      "author": "eternityspring (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/novel-characters-design-sheets",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "pandapower-grid-analysis",
+      "name": {
+        "es": "Análisis de red con pandapower"
+      },
+      "summary": {
+        "es": "Flujo de trabajo para estudiar redes eléctricas con pandapower: cargar o crear la red, inspeccionar barras, líneas, transformadores, generadores, cargas e interruptores, resolver el flujo de potencia en alterna del caso base y, solo después, cribar contingencias N-1 por violaciones de tensión o sobrecarga. Actívala con 'corre un flujo de carga', 'revisa este caso', '¿hay algo sobrecargado?', 'analiza case39.json' o 'pantalla N-1'."
+      },
+      "category": "energia",
+      "tags": [
+        "pandapower",
+        "flujo-de-potencia",
+        "red-electrica",
+        "contingencias",
+        "python",
+        "simulacion",
+        "tension"
+      ],
+      "version": "1.0.0",
+      "author": "power-agent (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/pandapower-grid-analysis",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "power-grid-cybersecurity-assessment",
+      "name": {
+        "es": "Evaluación de ciberseguridad de la red eléctrica"
+      },
+      "summary": {
+        "es": "Evaluación de ciberseguridad de infraestructura de red eléctrica (generación, subestaciones de transmisión, distribución y centros de control EMS) con verificación de cumplimiento NERC CIP, análisis de los protocolos de subestación IEC 61850 GOOSE y MMS, seguridad de las redes de sinicrofasores (PMU) y controles frente a amenazas tipo Industroyer o CrashOverride. Úsala cuando pidas 'evaluación NERC CIP', 'revisión de seguridad de subestaciones', 'auditoría del SCADA/EMS' o 'seguridad de la red de PMU'."
+      },
+      "category": "seguridad",
+      "tags": [
+        "ot",
+        "ics",
+        "scada",
+        "nerc-cip",
+        "iec-61850",
+        "subestaciones",
+        "red-electrica",
+        "sinicrofasores"
+      ],
+      "version": "1.0.0",
+      "author": "mukul975 (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/power-grid-cybersecurity-assessment",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "power-grid-interconnection-analysis",
+      "name": {
+        "es": "Análisis de interconexión y mitigación de impactos"
+      },
+      "summary": {
+        "es": "Manual de screening y mitigación del impacto en red de un generador, almacenamiento o gran carga nueva: fija el punto de interconexión y los escenarios, corre pantallas de estado estacionario y N-1, evalúa red débil con la relación de cortocircuito, verifica capacidad reactiva y reduce todo a la restricción vinculante con su conjunto de mitigación. Actívala con 'estudio de interconexión', 'system impact study', 'POI', '¿podemos conectar X MW en la barra Y?' o 'red débil'."
+      },
+      "category": "energia",
+      "tags": [
+        "red-electrica",
+        "interconexion",
+        "flujo-de-potencia",
+        "cortocircuito",
+        "renovables",
+        "almacenamiento",
+        "estabilidad"
+      ],
+      "version": "1.0.0",
+      "author": "power-agent (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/power-grid-interconnection-analysis",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "power-grid-model-analysis",
+      "name": {
+        "es": "Análisis de redes con Power Grid Model"
+      },
+      "summary": {
+        "es": "Análisis estacionario de redes de distribución con la librería power_grid_model: flujo de potencia simétrico y trifásico, estimación de estado con sensores, cortocircuito según IEC 60909, simulaciones por lotes de series temporales y contingencias N-1 sobre arrays estructurados de numpy. Úsala cuando pidan 'calcula el flujo de potencia', 'estima el estado con estas medidas' o 'simula el cortocircuito de la red'."
+      },
+      "category": "energia",
+      "tags": [
+        "energia",
+        "red-electrica",
+        "flujo-de-potencia",
+        "python",
+        "numpy",
+        "cortocircuito",
+        "estimacion-de-estado"
+      ],
+      "version": "1.0.0",
+      "author": "datathings (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/power-grid-model-analysis",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "power-system-thermal-overload-mitigation",
+      "name": {
+        "es": "Mitigación de sobrecarga térmica en redes eléctricas"
+      },
+      "summary": {
+        "es": "Secuencia de mitigación para líneas y transformadores sobrecargados: confirma que la sobrecarga es real, redespacha generación, reconfigura la topología y usa desfasadores o HVDC solo con evidencia de sensibilidad. Úsala con 'línea sobrecargada', 'transformador por encima de su rating', 'alivia la congestión' o 'redespacha para descargar', y cuando un estudio de flujo de potencia o de contingencia marque más del 100 % del rating. Entrega la acción correctiva y el riesgo residual."
+      },
+      "category": "energia",
+      "tags": [
+        "red-electrica",
+        "flujo-de-potencia",
+        "congestion",
+        "sobrecarga",
+        "redespacho",
+        "ptdf",
+        "contingencias",
+        "operacion"
+      ],
+      "version": "1.0.0",
+      "author": "power-agent (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/power-system-thermal-overload-mitigation",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "pricing-strategy-saas-monetization",
+      "name": {
+        "es": "Estrategia de precios y monetización SaaS"
+      },
+      "summary": {
+        "es": "Diseña, audita y sube precios en SaaS: elige la métrica de valor, arma los niveles bueno-mejor-óptimo, fija el número entre la alternativa del cliente y el valor percibido, y prepara la página de precios. Úsala cuando pidan 'definir precios', 'revisar mis tarifas', 'planear una subida de precio', 'cuánto cobrar' o 'diseñar la página de precios'."
+      },
+      "category": "negocios",
+      "tags": [
+        "saas",
+        "precios",
+        "monetizacion",
+        "conversion",
+        "niveles",
+        "investigacion"
+      ],
+      "version": "1.0.0",
+      "author": "alirezarezvani (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/pricing-strategy-saas-monetization",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "product-lens",
+      "name": {
+        "es": "Product Lens: pensar antes de construir"
+      },
+      "summary": {
+        "es": "Diagnóstico de producto antes de escribir código, en cuatro modos: interrogatorio tipo YC que produce PRODUCT-BRIEF.md con recomendación de seguir o parar, revisión de fundador con puntuación de señales de encaje producto-mercado, auditoría del recorrido de usuario con tiempo hasta el primer valor y priorización de funcionalidades por ICE. Actívala con '¿merece la pena construirlo?', 'valida esta dirección de producto', 'elige entre estas funcionalidades' o 'revisa mi proyecto como fundador'."
+      },
+      "category": "negocios",
+      "tags": [
+        "producto",
+        "estrategia",
+        "validacion",
+        "product-market-fit",
+        "priorizacion",
+        "ice",
+        "descubrimiento"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/product-lens",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "prompt-optimizer",
+      "name": {
+        "es": "Optimizador de prompts"
+      },
+      "summary": {
+        "es": "Analiza un prompt en borrador, detecta la intención y el contexto que falta, lo cruza con los comandos, skills y agentes disponibles y devuelve un prompt optimizado listo para pegar, con diagnóstico y justificación de cada cambio. Es solo asesoría: nunca ejecuta la tarea. Úsala cuando pidan 'optimizar este prompt', 'mejorar mi prompt', 'reescribir este prompt' o 'cómo le pido esto al agente'."
+      },
+      "category": "ia",
+      "tags": [
+        "prompts",
+        "llm",
+        "optimizacion",
+        "contexto",
+        "analisis",
+        "flujo-de-trabajo",
+        "agentes"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/prompt-optimizer",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "prototype-interaction-manager",
+      "name": {
+        "es": "Prototipo interactivo: interacciones y transiciones"
+      },
+      "summary": {
+        "es": "Documenta las interacciones de un prototipo antes de programarlas: mapea cada clic o toque a una pantalla destino, define hotspots y transiciones con duración y curva, y produce la matriz de interacciones y la especificación para el handoff. Actívala con 'define las interacciones del prototipo', 'documenta las transiciones' o 'prepara el handoff a desarrollo'."
+      },
+      "category": "diseno",
+      "tags": [
+        "prototipo",
+        "interacciones",
+        "transiciones",
+        "hotspots",
+        "figma",
+        "handoff"
+      ],
+      "version": "1.0.0",
+      "author": "a5c-ai (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/prototype-interaction-manager",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "python-testing-specialist",
+      "name": {
+        "es": "Pruebas en Python con pytest"
+      },
+      "summary": {
+        "es": "Estrategia de pruebas en Python con pytest: TDD, cobertura, fixtures con ámbito y parámetros, parametrización, marcadores, mocking con autospec, código asíncrono y organización del árbol de tests. Úsala con 'escribe los tests de este módulo', 'monta pytest con cobertura', 'esto necesita un fixture', 'mockea esta API' o 'prueba este endpoint asíncrono'. Fija umbrales reales: 80 % de cobertura global y 100 % en rutas críticas."
+      },
+      "category": "programacion",
+      "tags": [
+        "python",
+        "pytest",
+        "tdd",
+        "testing",
+        "fixtures",
+        "mocking",
+        "cobertura",
+        "asincronia"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/python-testing-specialist",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "react-native-app-developer",
+      "name": {
+        "es": "Desarrollo de aplicaciones con React Native"
+      },
+      "summary": {
+        "es": "Desarrolla aplicaciones móviles multiplataforma con React Native y Expo: componentes y pantallas con hooks, navegación con React Navigation, estado con Context o Redux, código específico de iOS y Android, módulos nativos, permisos y depuración de builds. Actívala con 'crea una pantalla de login en React Native', 'implementa notificaciones push', 'por qué falla el pod install' o 'optimiza esta FlatList'."
+      },
+      "category": "desarrollo-movil",
+      "tags": [
+        "react-native",
+        "expo",
+        "movil",
+        "ios",
+        "android",
+        "navegacion",
+        "hooks",
+        "rendimiento"
+      ],
+      "version": "1.0.0",
+      "author": "ruvnet (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/react-native-app-developer",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "recruiting-pipeline-management",
+      "name": {
+        "es": "Gestión del pipeline de selección"
+      },
+      "summary": {
+        "es": "Ordena el pipeline de selección desde el primer contacto hasta la oferta aceptada: etapas de sourcing, criba, entrevistas, debrief, oferta y aceptación, acciones clave de cada una y métricas como velocidad por etapa, conversión entre etapas, eficacia de la fuente, tasa de aceptación y tiempo de cobertura. Úsala cuando pidan 'actualiza el pipeline de selección', 'cuántos candidatos hay', 'estado de la contratación' o 'métricas de reclutamiento'."
+      },
+      "category": "negocios",
+      "tags": [
+        "reclutamiento",
+        "seleccion",
+        "pipeline",
+        "metricas",
+        "candidatos",
+        "ats"
+      ],
+      "version": "1.0.0",
+      "author": "anthropics (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/recruiting-pipeline-management",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "remofirst-global-payroll-management",
+      "name": {
+        "es": "Alta de contratistas y primer pago con RemoFirst"
+      },
+      "summary": {
+        "es": "Prepara el alta de un contratista internacional y su primer pago en RemoFirst: elección entre contratista y EOR, términos comerciales, acuerdo, formularios fiscales, verificación de identidad, datos bancarios, partes de tiempo, factura y conciliación con el Payment Request ID. Actívala con 'da de alta a este contratista', '¿puede cobrar ya?' o 'cuadra la factura del contratista'."
+      },
+      "category": "negocios",
+      "tags": [
+        "nomina",
+        "contratistas",
+        "remofirst",
+        "pagos",
+        "cumplimiento",
+        "recursos-humanos"
+      ],
+      "version": "1.0.0",
+      "author": "jeremylongshore (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/remofirst-global-payroll-management",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "renewable-energy-planning-logistics",
+      "name": {
+        "es": "Planificación y logística de energía renovable"
+      },
+      "summary": {
+        "es": "Planifica la cadena de suministro y la logística de proyectos renovables: abastecimiento de módulos e inversores, transporte de gran tonelaje de palas y nacelles, secuenciación de grúas con ventanas de viento, O&M preventiva y previsión de generación solar y eólica. Úsala cuando pidan 'planificar un parque solar', 'logística de aerogeneradores' o 'capacidad de una planta renovable'."
+      },
+      "category": "energia",
+      "tags": [
+        "renovables",
+        "solar",
+        "eolica",
+        "logistica",
+        "suministro",
+        "optimizacion",
+        "o-m"
+      ],
+      "version": "1.0.0",
+      "author": "kishorkukreja (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/renewable-energy-planning-logistics",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "research-idea-brainstorming",
+      "name": {
+        "es": "Ideación de ideas de investigación"
+      },
+      "summary": {
+        "es": "Ideación estructurada de líneas de investigación con diez lentes complementarias: problema frente a solución, escalera de abstracción, caza de tensiones, polinización cruzada, qué ha cambiado, análisis de fallos, prueba de simplicidad, rotación de interesados, composición y descomposición, y la prueba de las dos frases. Actívala cuando pidas 'nuevas ideas de investigación', 'no sé por dónde empezar', 'dame ángulos distintos' o '¿merece la pena esta idea?'."
+      },
+      "category": "creatividad",
+      "tags": [
+        "investigacion",
+        "ideacion",
+        "brainstorming",
+        "pensamiento-critico",
+        "propuesta",
+        "metodologia",
+        "ciencia"
+      ],
+      "version": "1.0.0",
+      "author": "orchestra-research (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/research-idea-brainstorming",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "restaurant-menu-generator",
+      "name": {
+        "es": "Generador de cartas de restaurante"
+      },
+      "summary": {
+        "es": "Genera cartas de restaurante en PDF con marca, secciones por categoría, descripciones y precios, mediante la API de generación de documentos de Iteration Layer: bloques de contenido, estilos tipográficos y de tabla, cabecera y pie, y entrega del PDF en base64. Actívala con 'crear la carta en PDF', 'menú imprimible', 'carta con precios', 'genera el menú del restaurante' o 'PDF de la carta para imprimir'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "restaurantes",
+        "menu",
+        "pdf",
+        "documentos",
+        "api",
+        "maquetacion",
+        "cartas"
+      ],
+      "version": "1.0.0",
+      "author": "iterationlayer (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/restaurant-menu-generator",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "reverse-logistics-returns-manager",
+      "name": {
+        "es": "Devoluciones y logística inversa"
+      },
+      "summary": {
+        "es": "Gestión del ciclo completo de devoluciones: elegibilidad y RMA, inspección y gradación de condición, decisión de destino con economía de recuperación, reembolsos, detección de fraude, reclamaciones a proveedor y garantías. Úsala cuando haya que 'aprobar una devolución', 'decidir si se reacondiciona o se liquida', 'investigar un devolutor en serie', 'gestionar una RMA o una reclamación a proveedor' o 'resolver una excepción de política de devoluciones'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "devoluciones",
+        "logistica-inversa",
+        "rma",
+        "fraude",
+        "reembolsos",
+        "garantias",
+        "proveedores",
+        "ecommerce"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/reverse-logistics-returns-manager",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "secrets-management",
+      "name": {
+        "es": "Gestión de secretos"
+      },
+      "summary": {
+        "es": "Gestiona secretos en CI/CD y en producción: elección de backend (Vault, gestor de secretos cloud o almacén protegido del host), identidad de carga de trabajo de corta duración, entrega de credenciales al proceso consumidor y rotación con revocación verificada. Úsala cuando pidan 'ordena los secretos del pipeline', 'rota esta credencial', 'saca los secretos del código' o 'audita si se filtran secretos en los logs'."
+      },
+      "category": "seguridad",
+      "tags": [
+        "secretos",
+        "ci-cd",
+        "vault",
+        "rotacion",
+        "credenciales",
+        "identidad",
+        "devops"
+      ],
+      "version": "1.0.0",
+      "author": "sickn33 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/secrets-management",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "security-bounty-hunter",
+      "name": {
+        "es": "Caza de vulnerabilidades para bounty"
+      },
+      "summary": {
+        "es": "Caza de vulnerabilidades explotables y reportables en un repositorio, con sesgo hacia rutas alcanzables de forma remota y controladas por el usuario: patrones que califican (SSRF, bypass de autenticación, deserialización remota, inyección SQL o de comandos, path traversal, XSS auto-disparado), ruido que se descarta, flujo de triaje, estructura del informe y puerta de calidad antes de enviarlo a Huntr, HackerOne o similar. Úsala cuando pidas 'busca vulnerabilidades reportables', 'esto paga bounty', 'prepara el informe para HackerOne' o 'haz triaje de los hallazgos del escáner'."
+      },
+      "category": "seguridad",
+      "tags": [
+        "bug-bounty",
+        "vulnerabilidades",
+        "divulgacion",
+        "cwe",
+        "triaje",
+        "explotacion",
+        "informe",
+        "poc"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/security-bounty-hunter",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "security-scan",
+      "name": {
+        "es": "Auditoría de seguridad de la configuración del agente"
+      },
+      "summary": {
+        "es": "Audita la configuración del propio agente (instrucciones, permisos, servidores MCP, hooks y definiciones de subagentes) en busca de secretos embebidos, permisos excesivos, inyección de prompts y riesgo de cadena de suministro. Úsala con 'revisa mi configuración de Claude Code', 'audita los hooks', 'escanea settings.json', 'esto puede ser inyección' o antes de confirmar cambios de configuración."
+      },
+      "category": "seguridad",
+      "tags": [
+        "seguridad",
+        "auditoria",
+        "configuracion",
+        "mcp",
+        "hooks",
+        "inyeccion-de-prompts",
+        "secretos",
+        "ci-cd"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/security-scan",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "shopify-store-command-center",
+      "name": {
+        "es": "Centro de mando de una tienda Shopify"
+      },
+      "summary": {
+        "es": "Opera una tienda Shopify desde la línea de comandos contra la Admin API: pedidos e ingresos, niveles de inventario, fulfillment y seguimientos, catálogo y precios, clientes y analítica de 30 días, y comprobación de salud de la tienda. Actívala con 'cómo van los pedidos hoy', 'qué se está quedando sin stock', 'marca este pedido como enviado' o 'revisa la salud de la tienda'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "shopify",
+        "ecommerce",
+        "inventario",
+        "pedidos",
+        "fulfillment",
+        "analitica",
+        "admin-api"
+      ],
+      "version": "1.0.0",
+      "author": "davepoon (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/shopify-store-command-center",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "social-graph-ranker",
+      "name": {
+        "es": "Ranking del grafo social"
+      },
+      "summary": {
+        "es": "Motor de ranking ponderado del grafo social para descubrir introducciones cálidas en X y LinkedIn: puntúa contactos por su valor de puente hacia una lista de objetivos, expande a segundo orden con factor de decaimiento, ajusta por capacidad de respuesta y separa los objetivos con ruta cálida de los que exigen contacto en frío. Úsala cuando pidas 'quién de mi red me puede presentar', 'ordena mis contactos por valor de introducción', 'mapea mi grafo contra este perfil ideal' o 'enséñame las matemáticas del puente'."
+      },
+      "category": "marketing",
+      "tags": [
+        "redes-sociales",
+        "grafo-social",
+        "prospeccion",
+        "introducciones",
+        "linkedin",
+        "x",
+        "ranking",
+        "outreach"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/social-graph-ranker",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "solana-vulnerability-scanner",
+      "name": {
+        "es": "Escáner de vulnerabilidades en programas Solana"
+      },
+      "summary": {
+        "es": "Escanea programas de Solana nativos y con Anchor buscando seis vulnerabilidades críticas del modelo de cuentas: CPI arbitraria, validación de PDA sin bump canónico, falta de comprobación de propietario o de firmante, sysvars falsificados e introspección de instrucciones con índices absolutos. Úsala con 'audita este programa de Solana', 'revisa estas CPI', 'valida estos PDA' o antes del lanzamiento de un protocolo en Solana."
+      },
+      "category": "web3-cripto",
+      "tags": [
+        "solana",
+        "anchor",
+        "rust",
+        "auditoria",
+        "cpi",
+        "pda",
+        "vulnerabilidades",
+        "blockchain"
+      ],
+      "version": "1.0.0",
+      "author": "trailofbits (traducción: Program13CU)",
+      "license": "CC-BY-SA-4.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/solana-vulnerability-scanner",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "solidity-smart-contract-security",
+      "name": {
+        "es": "Seguridad en contratos Solidity"
+      },
+      "summary": {
+        "es": "Prácticas de seguridad en contratos inteligentes Solidity: patrón checks-effects-interactions frente a reentrancy, control de acceso en funciones sensibles, protección aritmética y documentación NatSpec para auditoría, con pruebas de seguridad en Hardhat que verifican cada defensa. Úsala cuando haya que 'escribir un contrato seguro', 'auditar un contrato', 'prevenir reentrancy' o 'preparar contratos para una auditoría profesional'."
+      },
+      "category": "web3-cripto",
+      "tags": [
+        "solidity",
+        "seguridad",
+        "contratos-inteligentes",
+        "reentrancy",
+        "hardhat",
+        "auditoria",
+        "evm"
+      ],
+      "version": "1.0.0",
+      "author": "wshobson (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/solidity-smart-contract-security",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "startup-financial-modeling",
+      "name": {
+        "es": "Modelo financiero de startup"
+      },
+      "summary": {
+        "es": "Construye modelos financieros a 3-5 años para startups: ingresos por cohortes (MRR y ARR), estructura de costes COGS/S&M/I+D/G&A, caja, burn y runway, plan de plantilla, escenarios conservador-base-optimista y encaje de la ronda con hitos. Incluye ratios de referencia por modelo de negocio y validaciones de cordura. Úsala con 'arma el modelo financiero', 'cuánta caja nos queda', 'prepara el modelo para inversores' o 'modela la ronda semilla'."
+      },
+      "category": "negocios",
+      "tags": [
+        "finanzas",
+        "startups",
+        "modelo-financiero",
+        "runway",
+        "saas",
+        "fundraising",
+        "escenarios",
+        "unit-economics"
+      ],
+      "version": "1.0.0",
+      "author": "wshobson (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/startup-financial-modeling",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "storytelling-narrative-frameworks",
+      "name": {
+        "es": "Narrativa: marcos estructurales y oficio"
+      },
+      "summary": {
+        "es": "Estructura, escribe y edita narrativa en cualquier dominio: ficción, pitch de negocio, presentación de datos, discurso, escenario UX o relato interactivo. Elige la estructura que corresponde (tres actos, viaje del héroe, Story Circle, Save the Cat, Kishōtenketsu, Freytag, Fichtean, StoryBrand, antes-después-puente), trabaja personaje, escena, diálogo y punto de vista, y audita el borrador contra siete antipatrones con su arreglo. Úsala con 'cómo estructuro este relato', 'por qué no funciona mi historia', 'convierte estos datos en historia' o 'arma el pitch del inversor'."
+      },
+      "category": "creatividad",
+      "tags": [
+        "narrativa",
+        "estructura",
+        "guion",
+        "personajes",
+        "pitch",
+        "discurso",
+        "datos",
+        "edicion"
+      ],
+      "version": "1.0.0",
+      "author": "viktorbezdek (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/storytelling-narrative-frameworks",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "swift-actor-persistence",
+      "name": {
+        "es": "Persistencia segura con actores en Swift"
+      },
+      "summary": {
+        "es": "Persistencia segura en Swift con el modelo de actores: repositorio actor genérico sobre Codable e Identifiable que combina caché en memoria con escritura atómica en fichero, con API mínima de operaciones de dominio y consumo desde un ViewModel @Observable. Úsala cuando haya que 'guardar datos en Swift', 'quitar data races', 'sustituir NSLock o DispatchQueue', 'montar una capa offline-first' o diseñar una caché local en iOS o macOS."
+      },
+      "category": "desarrollo-movil",
+      "tags": [
+        "swift",
+        "actores",
+        "concurrencia",
+        "persistencia",
+        "ios",
+        "offline-first",
+        "data-races",
+        "arquitectura"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/swift-actor-persistence",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "twitter-share-card-designer",
+      "name": {
+        "es": "Tarjeta de cita para Twitter/X"
+      },
+      "summary": {
+        "es": "Diseña la tarjeta 16:9 (1600x900) que acompaña a una publicación en Twitter/X: una cita o un dato como protagonista centrado, etiqueta de tipo arriba a la izquierda, firma con avatar y usuario debajo, marca de agua abajo a la derecha y una textura sutil de fondo. Se captura y se publica tal cual con el tuit. Actívala con 'tarjeta para Twitter', 'tarjeta de cita', 'tarjeta de datos para un tuit' o 'imagen para acompañar el post'."
+      },
+      "category": "diseno",
+      "tags": [
+        "twitter",
+        "tarjetas",
+        "tipografia",
+        "redes-sociales",
+        "diseno-grafico",
+        "contenido"
+      ],
+      "version": "1.0.0",
+      "author": "nexu-io (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/twitter-share-card-designer",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "typography-design",
+      "name": {
+        "es": "Tipografía para interfaces"
+      },
+      "summary": {
+        "es": "Diseña la tipografía de una interfaz: escala por tamaño óptico, interletrado, medida de línea, cifras tabulares, funciones OpenType y emparejamiento de fuentes. Úsala cuando pidan 'elige las tipografías', 'construye una escala tipográfica', 'el texto se ve raro', 'los números no se alinean' o 'ajusta el interletrado'. Incluye valores de partida por escala, reglas de medida de línea y criterios de selección de familia."
+      },
+      "category": "diseno",
+      "tags": [
+        "tipografia",
+        "escala",
+        "interletrado",
+        "opentype",
+        "fuentes",
+        "legibilidad",
+        "interfaz"
+      ],
+      "version": "1.0.0",
+      "author": "hugolopes45 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/typography-design",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "ui-polish-design-engineering",
+      "name": {
+        "es": "Pulido de interfaz a nivel de ingeniería"
+      },
+      "summary": {
+        "es": "Repasa y corrige los detalles de ingeniería de diseño que hacen que una interfaz se sienta pulida: radios concéntricos, alineación óptica de iconos, bordes frente a sombras, corte de línea y números tabulares, movimiento con duración y curva, alcance de las transiciones y áreas de toque de 40-44 px. Entrega el repaso como tabla antes/después con ruta de archivo y propiedad. Úsala con 'la interfaz se ve plana', 'revisa el pulido visual', 'por qué se siente tosca' o 'faltan estados de hover y foco'."
+      },
+      "category": "diseno",
+      "tags": [
+        "interfaz",
+        "pulido",
+        "css",
+        "tipografia",
+        "movimiento",
+        "accesibilidad",
+        "detalle",
+        "revision"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/ui-polish-design-engineering",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "uncloud-cluster-management",
+      "name": {
+        "es": "Gestión de clústeres Uncloud"
+      },
+      "summary": {
+        "es": "Opera un clúster autoalojado de Uncloud con la CLI uc: alta de máquinas, despliegue de servicios desde Compose, publicación de puertos HTTP/HTTPS/TCP/UDP, ingress con Caddy, rutas hacia dispositivos fuera del clúster, escalado, volúmenes y diagnóstico con logs. Úsala cuando pidan 'despliega esto en Uncloud', 'publica el puerto con Caddy' o 'añade una máquina al clúster'."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "uncloud",
+        "docker",
+        "self-hosting",
+        "caddy",
+        "wireguard",
+        "despliegue",
+        "cli"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/uncloud-cluster-management",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "video-editing-workflow",
+      "name": {
+        "es": "Edición de vídeo asistida"
+      },
+      "summary": {
+        "es": "Pipeline de edición asistida sobre metraje real, no generación desde cero: organiza y estructura el material con transcripción, corta de forma determinista con FFmpeg, compone superposiciones con Remotion y añade solo los activos que faltan. Úsala con 'edita este vídeo', 'corta este metraje', 'haz un vlog de esta grabación', 'sácame clips para redes' o 'vídeo workflow'. Cubre reencuadre por plataforma, detección de escenas y silencios, y puntos de control."
+      },
+      "category": "video",
+      "tags": [
+        "edicion-de-video",
+        "ffmpeg",
+        "remotion",
+        "vlog",
+        "cortes",
+        "reencuadre",
+        "audio",
+        "pipeline"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/video-editing-workflow",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "videodb-intelligence-perception",
+      "name": {
+        "es": "Percepción, memoria y acciones sobre vídeo"
+      },
+      "summary": {
+        "es": "Ingiere, indexa, busca, edita y vigila vídeo y audio con el SDK de Python de VideoDB: sube archivos, URLs o directos RTSP, construye índices de voz y de escena con búsqueda por marca de tiempo y clips reproducibles, transcribe y subtitula, transcodifica y reencuadra, compone línea de tiempo y lanza alertas en directo o en captura de escritorio. Actívala con 'busca el momento del vídeo donde', 'subtitula este vídeo', 'recorta este clip', 'pásalo a vertical' o 'analiza este directo'."
+      },
+      "category": "video",
+      "tags": [
+        "videodb",
+        "video",
+        "busqueda-semantica",
+        "subtitulos",
+        "transcodificacion",
+        "python",
+        "streaming",
+        "indexacion"
+      ],
+      "version": "1.0.0",
+      "author": "affaan-m (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/videodb-intelligence-perception",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "viem-ethereum-development",
+      "name": {
+        "es": "Desarrollo en Ethereum con viem"
+      },
+      "summary": {
+        "es": "Interactúa con Ethereum desde TypeScript con viem: clientes público, de cartera y de prueba, transportes http y custom, lectura y escritura de contratos con ABI tipada, simulación antes de enviar, conversión de unidades, utilidades de direcciones y definición de cadenas propias. Úsala con 'conecta con Ethereum en TypeScript', 'lee este contrato', 'envía una transacción', 'crea un cliente de cartera' o 'parseEther y formatEther'."
+      },
+      "category": "web3-cripto",
+      "tags": [
+        "ethereum",
+        "viem",
+        "typescript",
+        "contratos",
+        "clientes",
+        "abi",
+        "rpc",
+        "web3"
+      ],
+      "version": "1.0.0",
+      "author": "sablier-labs (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/viem-ethereum-development",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "visual-design-foundations",
+      "name": {
+        "es": "Fundamentos de diseño visual"
+      },
+      "summary": {
+        "es": "Sistemas visuales coherentes y accesibles para interfaces: escala tipográfica modular, escala de espaciado de 8 puntos, tokens de color semánticos, contraste WCAG, modo oscuro, tipografía fluida con clamp(), carga de fuentes sin saltos e iconografía, con los valores listos para pegar en CSS o Tailwind. Úsala cuando pidas 'define los tokens de diseño', 'monta la escala tipográfica', 'revisa el contraste de esta paleta', 'crea el sistema de espaciado' o 'prepara el modo oscuro'."
+      },
+      "category": "diseno",
+      "tags": [
+        "diseno-visual",
+        "tipografia",
+        "espaciado",
+        "color",
+        "contraste",
+        "wcag",
+        "iconos",
+        "tokens"
+      ],
+      "version": "1.0.0",
+      "author": "wshobson (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/visual-design-foundations",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "waitlist-landing-page-generator",
+      "name": {
+        "es": "Landing de preventa con captura de correo"
+      },
+      "summary": {
+        "es": "Construye una landing de preventa de una sola página con captura de correo, logotipo de marca y una única llamada a la acción, partiendo de una plantilla endurecida y de los colores, tipografías y reglas de DESIGN.md. Actívala con 'haz una waitlist', 'landing de preventa', 'página de próximamente' o 'página para captar correos'."
+      },
+      "category": "marketing",
+      "tags": [
+        "landing",
+        "waitlist",
+        "preventa",
+        "captura-correo",
+        "marca",
+        "conversion"
+      ],
+      "version": "1.0.0",
+      "author": "nexu-io (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/waitlist-landing-page-generator",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "xiaohongshu-card-designer",
+      "name": {
+        "es": "Tarjetas de conocimiento estilo Xiaohongshu"
+      },
+      "summary": {
+        "es": "Diseña carruseles de tarjetas de conocimiento con el formato vertical nativo de Xiaohongshu (1080x1440, proporción 3:4): portada con gancho, una idea por tarjeta, cierre con llamada a la acción, paleta suave y tipografía grande pensada para leerse en el móvil. Actívala cuando pidas 'hazme tarjetas para redes', 'carrusel de 9 imágenes', 'convierte esto en tarjetas' o 'formato Xiaohongshu'."
+      },
+      "category": "diseno",
+      "tags": [
+        "xiaohongshu",
+        "tarjetas",
+        "carrusel",
+        "redes-sociales",
+        "diseno-grafico",
+        "contenido",
+        "vertical"
+      ],
+      "version": "1.0.0",
+      "author": "nexu-io (traducción: Program13CU)",
+      "license": "Apache-2.0",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/xiaohongshu-card-designer",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "youtube-thumbnail-architect",
+      "name": {
+        "es": "Arquitectura de miniaturas de YouTube"
+      },
+      "summary": {
+        "es": "Convierte el título de un vídeo en un brief de miniatura y en un prompt de imagen listo para generar: composición con rostro, frase gancho de tres a cinco palabras, dos colores dominantes, un elemento focal y rejilla de 1280 por 720. Úsala cuando digan 'hazme la miniatura', 'miniatura de YouTube', 'necesito la portada del vídeo' o quieran decidir la portada antes de escribir el guion."
+      },
+      "category": "video",
+      "tags": [
+        "youtube",
+        "miniaturas",
+        "ctr",
+        "video",
+        "prompts",
+        "marca",
+        "diseno"
+      ],
+      "version": "1.0.0",
+      "author": "charlie947 (traducción: Program13CU)",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/youtube-thumbnail-architect",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
     }
   ]
 }

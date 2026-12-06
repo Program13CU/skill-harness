@@ -94,25 +94,25 @@ Las cuatro provienen de **Joel Lewis** (`JoelLewis/finance_skills`, MIT) y se di
 
 ## Packs temáticos propios
 
-Además del catálogo financiero, el repositorio incluye **132 skills propias** que cubren oficios técnicos completos. Están escritas en español y son **portables**: ninguna asume rutas, versiones ni un sistema operativo concreto, y ninguna depende de Docker.
+Además del catálogo financiero, el repositorio incluye **241 skills propias** que cubren oficios técnicos completos. Están escritas en español y son **portables**: ninguna asume rutas, versiones ni un sistema operativo concreto, y ninguna depende de Docker.
 
 | Categoría | Skills | Contenido |
 |---|---|---|
-| `programacion` | 18 | C, C++, Python, PHP, Java, .NET, Go, Rust, C#, TypeScript, SQL, migración entre lenguajes y estándares por lenguaje |
-| `web` | 13 | React, Next.js, Vue, Svelte, Tailwind, CSS, HTML, Django REST, accesibilidad, desarrollo web moderno y **extensiones de navegador** (Firefox `.xpi` y Chromium: Chrome, Edge, Opera y Brave) |
-| `ia` | 10 | Machine learning, deep learning, LLM, LangChain, Transformers, PyTorch, TensorFlow, NLP, visión por computador y AutoML |
-| `seguridad` | 21 | APK, Frida, Ghidra, IDA, radare2, malware, forense, threat hunting, Active Directory, seguridad de APIs, auditoría de código, antivirus y auditoría web |
-| `negocios-sectoriales` | 16 | Un experto por sector: restaurantes, hostelería, eventos y ocio, comercio minorista, comercio electrónico, automoción, inmobiliario, servicios profesionales, salud, educación, tecnología, belleza y bienestar, transporte y logística, construcción, manufactura y agro |
-| `energia` | 4 | **Electricidad profesional** (circuitos, conductores, protecciones, motores, diagnóstico), **fotovoltaica** (strings, inversores, estructuras, producción), **baterías y BMS** y **sistemas aislados de la red** (off-grid, híbridos con generador) |
-| `diseno` | 12 | GUI de escritorio, UI/UX, sistemas de diseño, Figma, responsivo, iconos, Lottie, After Effects y vídeo |
-| `datos` | 9 | MySQL, PostgreSQL, Redis, MongoDB, modelado, APIs y automatización |
-| `negocios` | 5 | Economía y gestión, construir un ERP, pasarelas de pago, compras en tiendas online y **estudios de factibilidad de inversiones** (VAN, TIR, escenarios y orquestación de las demás skills) |
-| `infraestructura` | 5 | VPS con Ubuntu, ESP32, Kubernetes, Terraform y descubrimiento del entorno |
-| `video` | 5 | Guiones de vídeo horizontal y vertical, uso y diagnóstico de HyperFrames, **webtoon o manga en PDF a vídeo narrado** y **voz narrada local** |
-| `creatividad` | 3 | **Historias creativas** (de un contexto simple a una historia completa), **escritura por beats** (anclaje y construcción incremental) y **creación de cómic y manga** |
-| `desarrollo-movil` | 2 | App Inventor offline y B4A |
-| `web3-cripto` | 2 | Criptomonedas, web3 y tokens |
-| `marketing` | 7 | Redes sociales, automatización, APIs no oficiales, SEO técnico, gestión SEO, redacción técnica |
+| `programacion` | 21 | C, C++, Python, PHP, Java, .NET, Go, Rust, C#, TypeScript, SQL, migración entre lenguajes, estándares por lenguaje, Git y pruebas |
+| `web` | 15 | React, Next.js, Vue, Svelte, Tailwind, CSS, HTML, Django REST, accesibilidad, desarrollo web moderno, **extensiones de navegador** (Firefox `.xpi` y Chromium) y diagramas web |
+| `ia` | 14 | Machine learning, deep learning, LLM, LangChain, Transformers, PyTorch, TensorFlow, NLP, visión por computador, AutoML y agentes |
+| `seguridad` | 31 | APK, Frida, Ghidra, IDA, radare2, malware, forense, threat hunting, Active Directory, APIs, auditoría de código, antivirus, auditoría web, contenedores, nube, Bluetooth y redes eléctricas |
+| `negocios-sectoriales` | 24 | Un experto por sector: restaurantes, hostelería, eventos, comercio minorista, comercio electrónico, automoción, inmobiliario, servicios profesionales, salud, educación, tecnología, belleza, transporte, construcción, manufactura, agro, flotas, talleres y operaciones |
+| `energia` | 15 | Electricidad profesional, fotovoltaica, baterías y BMS, sistemas aislados, auditoría energética, compras de energía, análisis de red eléctrica, DER y almacenamiento |
+| `diseno` | 22 | GUI de escritorio, UI/UX, sistemas de diseño, Figma, responsivo, iconos, Lottie, After Effects, tipografía, color accesible y dirección de arte |
+| `datos` | 15 | MySQL, PostgreSQL, Redis, MongoDB, modelado, APIs, automatización, paneles, seguimiento de costes y migraciones |
+| `negocios` | 14 | Economía y gestión, ERP, pasarelas de pago, compras online, **estudios de factibilidad**, modelo financiero de arranque, precios SaaS, contratos e inversión |
+| `infraestructura` | 12 | VPS con Ubuntu, ESP32, Kubernetes, Terraform, descubrimiento del entorno, VPN casera, clústeres y automatización |
+| `video` | 11 | Guiones, HyperFrames, webtoon o manga a vídeo narrado, voz narrada, edición, animación técnica y generación de medios |
+| `creatividad` | 11 | **Historias creativas**, escritura por beats, cómic y manga, narrativa, lluvia de ideas, guiones de producto y poesía con restricciones |
+| `desarrollo-movil` | 10 | App Inventor, B4A, iOS nativo, Android nativo, Firebase y pruebas de móvil |
+| `web3-cripto` | 12 | Criptomonedas, web3, tokens, Hardhat, viem, Nethereum, gas y RPC |
+| `marketing` | 14 | Redes sociales, automatización, APIs no oficiales, SEO técnico, redacción, marca, email y segmentación |
 
 ### Cómo se encadenan
 
@@ -128,6 +128,11 @@ Además del catálogo financiero, el repositorio incluye **132 skills propias** 
 | `zhaoxuya520/reverse-skill` (10 skills) | MIT | Traducidas y condensadas con `tools/market-harvest.mjs` |
 | `mattpocock/skills` (1 skill: `escritura-por-beats`) | MIT | Traducida y condensada |
 | `JimLiu/baoyu-skills` (1 skill: `comic-manga-creacion`) | MIT | Traducida y condensada |
+| **mcpmarket.com** (109 skills del catálogo público, de 46 repositorios) | la de cada origen (MIT, Apache-2.0, CC-BY-SA-4.0…) | Relevadas, filtradas por licencia y traducidas con `work/SPEC-traduccion.md` |
+
+Del mercado entraron **109 skills** repartidas por las 15 ramas. El proceso fue: índice del sitio construido con el propio gestor de mercado del plugin (441.452 elementos), 756 fichas leídas para obtener popularidad, 206 candidatas deduplicadas contra lo que ya existía, **filtro de licencia** (se descartaron 23 de repositorios sin licencia o no permisiva, entre ellos `anthropics/skills`) y traducción con atribución por skill. Se descartaron además 4 entradas cuya fuente era una ficha de catálogo —descripción, enlaces e instrucciones de instalación— y no material real: no se rellenó nada con invención.
+
+Cada skill traducida conserva la autoría y la licencia originales en el catálogo y cierra con una sección **Origen y licencia** que apunta a la URL cruda del archivo del que salió.
 
 `voz-narrada-local` es original de este repositorio; la idea parte de la entrada **Sherpa ONNX Local Text-to-Speech** del top de habilidades de mcpmarket.com y del motor libre `k2-fsa/sherpa-onnx` (Apache-2.0).
 
