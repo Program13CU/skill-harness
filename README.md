@@ -94,7 +94,7 @@ Las cuatro provienen de **Joel Lewis** (`JoelLewis/finance_skills`, MIT) y se di
 
 ## Packs temáticos propios
 
-Además del catálogo financiero, el repositorio incluye **108 skills propias** que cubren oficios técnicos completos. Están escritas en español, pensadas para el entorno de este equipo (Windows, con Node y Python locales en `C:\laragon\bin`) y **ninguna depende de Docker**.
+Además del catálogo financiero, el repositorio incluye **129 skills propias** que cubren oficios técnicos completos. Están escritas en español, pensadas para el entorno de este equipo (Windows, con Node y Python locales en `C:\laragon\bin`) y **ninguna depende de Docker**.
 
 | Categoría | Skills | Contenido |
 |---|---|---|
@@ -102,15 +102,21 @@ Además del catálogo financiero, el repositorio incluye **108 skills propias** 
 | `web` | 11 | React, Next.js, Vue, Svelte, Tailwind, CSS, HTML, Django REST, accesibilidad y desarrollo web moderno |
 | `ia` | 10 | Machine learning, deep learning, LLM, LangChain, Transformers, PyTorch, TensorFlow, NLP, visión por computador y AutoML |
 | `seguridad` | 21 | APK, Frida, Ghidra, IDA, radare2, malware, forense, threat hunting, Active Directory, seguridad de APIs, auditoría de código, antivirus y auditoría web |
+| `negocios-sectoriales` | 16 | Un experto por sector: restaurantes, hostelería, eventos y ocio, comercio minorista, comercio electrónico, automoción, inmobiliario, servicios profesionales, salud, educación, tecnología, belleza y bienestar, transporte y logística, construcción, manufactura y agro |
+| `energia` | 4 | **Electricidad profesional** (circuitos, conductores, protecciones, motores, diagnóstico), **fotovoltaica** (strings, inversores, estructuras, producción), **baterías y BMS** y **sistemas aislados de la red** (off-grid, híbridos con generador) |
 | `diseno` | 12 | GUI de escritorio, UI/UX, sistemas de diseño, Figma, responsivo, iconos, Lottie, After Effects y vídeo |
 | `datos` | 9 | MySQL, PostgreSQL, Redis, MongoDB, modelado, APIs y automatización |
+| `negocios` | 5 | Economía y gestión, construir un ERP, pasarelas de pago, compras en tiendas online y **estudios de factibilidad de inversiones** (VAN, TIR, escenarios y orquestación de las demás skills) |
 | `infraestructura` | 4 | VPS con Ubuntu, ESP32, Kubernetes y Terraform |
-| `negocios` | 4 | Economía y gestión, construir un ERP, pasarelas de pago, compras en tiendas online |
 | `video` | 5 | Guiones de vídeo horizontal y vertical, uso y diagnóstico de HyperFrames, **webtoon o manga en PDF a vídeo narrado** y **voz narrada local** |
 | `creatividad` | 3 | **Historias creativas** (de un contexto simple a una historia completa), **escritura por beats** (anclaje y construcción incremental) y **creación de cómic y manga** |
 | `desarrollo-movil` | 2 | App Inventor offline y B4A |
 | `web3-cripto` | 2 | Criptomonedas, web3 y tokens |
 | `marketing` | 7 | Redes sociales, automatización, APIs no oficiales, SEO técnico, gestión SEO, redacción técnica |
+
+### Cómo se encadenan
+
+`estudios-factibilidad-inversiones` es la puerta de entrada cuando hay que decidir si un proyecto se hace: aporta el método financiero (CAPEX, OPEX, capital de trabajo, flujo de caja, VAN, TIR, payback, DSCR, sensibilidad y escenarios) y **carga la skill del sector** que corresponda —`negocio-restaurantes`, `negocio-hosteleria`, `negocio-construccion`, `negocio-agropecuario`…— y la técnica (`energia-solar-fotovoltaica`, `electricidad-instalaciones`, `baterias-y-bms`, `sistemas-fuera-de-red`) para sacar de ahí las cifras reales de inversión, costes y ratios en lugar de inventarlas. La tabla de orquestación completa, con 26 destinos, está dentro de la propia skill.
 
 ### Origen del contenido
 
@@ -140,6 +146,24 @@ node tools/market-harvest.mjs fetch     # descarga el SKILL.md de las que tengan
 Es reanudable y respeta el ritmo del sitio (`MARKET_PACE_MS`, por defecto 1500 ms; ante un 403 espera y reintenta). Añadir una remesa nueva es: `fetch` → traducir → `work/make-fragments.mjs` → `tools/merge-catalog.mjs`.
 
 Cada skill sigue el mismo contrato que las financieras: `skills/<id>/SKILL.md` con frontmatter (`name`, `description`, `category`, `tags`) y su entrada en `catalog.json`.
+
+Ojo con el ritmo: si se piden muchas páginas seguidas, el sitio responde **403** durante un rato y también bloquea la navegación normal. Conviene espaciar las peticiones, guardar cada página en cuanto llega y no reintentar en bucle.
+
+### Validar y dar de alta una skill
+
+Dos utilidades para no tocar el catálogo a mano:
+
+```
+node tools/validar-skills.mjs                 # informe de todas las skills
+node tools/validar-skills.mjs --nuevas        # solo las que están en disco y no en el catálogo
+node tools/validar-skills.mjs mi-skill --solo-errores
+node tools/actualizar-catalogo.mjs            # previsualiza el alta de las skills nuevas
+node tools/actualizar-catalogo.mjs --escribir # la aplica
+```
+
+- `validar-skills.mjs` separa **ERROR** (lo que rompe el catálogo o el plugin: falta `SKILL.md`, sin frontmatter, `name` distinto de la carpeta, BOM, sin secciones) de **AVISO** (el contrato de las skills nuevas: claves y orden, categoría declarada, longitud de la descripción, etiquetas, secciones de cierre, puntuación española). Las skills antiguas del catálogo financiero generan avisos y no pasa nada. Sale con código 1 si hay algún error.
+- `actualizar-catalogo.mjs` lee el `frontmatter` y el título `H1` de cada skill nueva, construye su entrada con el mismo formato que las existentes y la añade al final de `skills[]` **sin reformatear el resto del archivo**, respetando el final de línea. Las categorías nuevas (`energia`, `negocios-sectoriales`) están declaradas en su propia tabla dentro del script.
+- Los dos necesitan `js-yaml`: lo buscan en el proyecto y, si no está, en el `node_modules` del perfil de DSH (se puede fijar con `DSH_PROFILE_NODE_MODULES`).
 
 ## Licencia
 

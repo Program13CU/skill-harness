@@ -218,6 +218,24 @@
       "description": {
         "es": "Historias, personajes, mundos y tramas: de la premisa suelta al texto final, con estructura y arcos."
       }
+    },
+    {
+      "id": "energia",
+      "title": {
+        "es": "Energía y electricidad"
+      },
+      "description": {
+        "es": "Instalaciones eléctricas, fotovoltaica, almacenamiento y sistemas aislados de la red."
+      }
+    },
+    {
+      "id": "negocios-sectoriales",
+      "title": {
+        "es": "Negocios por sector"
+      },
+      "description": {
+        "es": "Operación y economía de cada tipo de negocio: gastronomía, comercio, servicios, industria y agro."
+      }
     }
   ],
   "skills": [
@@ -6366,6 +6384,680 @@
       "files": [
         "SKILL.md",
         "scripts/narrar.py"
+      ]
+    },
+    {
+      "id": "baterias-y-bms",
+      "name": {
+        "es": "Baterías y BMS"
+      },
+      "summary": {
+        "es": "Dimensiona, conecta y diagnostica bancos de baterías y sus BMS: capacidad y energía útil, DOD, SOC y SOH, comparativa de químicas (plomo abierto, AGM, GEL, LiFePO4, NMC, LTO y flujo), cálculo de serie y paralelo, fusibles por rama, balanceo, comunicaciones CAN y RS485 con el inversor, tensiones de carga por etapa y seguridad en la sala. Úsala cuando pidas 'qué batería necesito para 8 kWh al día', 'cuántos ciclos aguanta esta LiFePO4', 'por qué el BMS corta la descarga', 'a qué tensión cargo el banco' o 'cómo conecto el BMS al inversor'."
+      },
+      "category": "energia",
+      "tags": [
+        "baterias",
+        "bms",
+        "litio",
+        "lifepo4",
+        "plomo-acido",
+        "carga",
+        "almacenamiento",
+        "autoconsumo"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/baterias-y-bms",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "electricidad-instalaciones",
+      "name": {
+        "es": "Instalaciones eléctricas profesionales"
+      },
+      "summary": {
+        "es": "Diseña, dimensiona y diagnostica instalaciones eléctricas de baja tensión: previsión de cargas, sección de conductores por ampacidad y caída de tensión, protecciones y selectividad, puesta a tierra, motores, cuadros eléctricos y búsqueda de averías. Úsala cuando pidas 'calcula la sección del cable para 30 metros y 16 A', 'qué diferencial pongo en el baño', 'por qué salta el automático de la cocina', 'revisa este cuadro eléctrico' o 'dimensiona la instalación de este local'."
+      },
+      "category": "energia",
+      "tags": [
+        "electricidad",
+        "baja-tension",
+        "conductores",
+        "protecciones",
+        "cuadro-electrico",
+        "puesta-a-tierra",
+        "motores",
+        "averias"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/electricidad-instalaciones",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "energia-solar-fotovoltaica",
+      "name": {
+        "es": "Diseño de instalaciones fotovoltaicas"
+      },
+      "summary": {
+        "es": "Diseña y revisa instalaciones solares fotovoltaicas: recurso solar, elección de módulos, cálculo de strings por temperatura, inversores, protecciones DC y AC, estructura, estimación de producción con HSP y PR, autoconsumo frente a vertido y mantenimiento. Úsala cuando pidas 'dimensiona una instalación solar para mi casa', 'cuántos paneles necesito', 'cuánto va a producir esto al año', 'por qué mi instalación produce menos' o 'cómo calculo los strings del inversor'."
+      },
+      "category": "energia",
+      "tags": [
+        "solar",
+        "fotovoltaica",
+        "inversor",
+        "strings",
+        "autoconsumo",
+        "irradiancia",
+        "produccion",
+        "mantenimiento"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/energia-solar-fotovoltaica",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "estudios-factibilidad-inversiones",
+      "name": {
+        "es": "Estudios de factibilidad de inversiones"
+      },
+      "summary": {
+        "es": "Hace estudios de factibilidad y evaluación de inversiones de cualquier tipo: mercado, técnica, legal, organizativa, financiera y de riesgo, con CAPEX, OPEX, capital de trabajo, flujo de caja proyectado, VAN, TIR, payback, DSCR, punto de equilibrio, escenarios y sensibilidad. Orquesta las demas skills del repositorio segun el sector del proyecto (electricidad y solar, restaurantes, hosteleria, comercio, inmobiliario, salud, educacion, tecnologia, transporte, obra, fabrica o agro) y termina siempre en una recomendacion con condiciones. Usala cuando pidan 'estudio de factibilidad', 'conviene invertir en esto', 'hazme los numeros', 'evalua este proyecto', 'cuanto tarda en recuperarse', 'que rentabilidad tiene', 'es viable abrir...', 'compara estas dos opciones' o 'dame el VAN y la TIR'."
+      },
+      "category": "negocios",
+      "tags": [
+        "factibilidad",
+        "inversion",
+        "van",
+        "tir",
+        "payback",
+        "flujo-de-caja",
+        "riesgo",
+        "escenarios",
+        "evaluacion-proyectos",
+        "decision"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/estudios-factibilidad-inversiones",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-agropecuario",
+      "name": {
+        "es": "Negocio agropecuario (agricultura, ganadería y agroindustria)"
+      },
+      "summary": {
+        "es": "Monta y explota un negocio agropecuario: agricultura, ganadería y agroindustria. Calcula coste por hectárea y margen bruto por campaña, compara cultivos, dimensiona el riego y su energía, ordena el calendario y la tesorería estacional, define rotaciones y suelo, mide índices ganaderos y coste de alimentación, añade valor transformando y vendiendo en corto, y sitúa las ayudas y los seguros en su sitio. Úsala cuando pidan 'quiero montar una explotación agrícola', 'cuánto deja una hectárea de esto', 'me conviene regar con goteo', 'cuántas vacas caben aquí', 'transformo la producción o la vendo a granel' o 'vivo de las subvenciones'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "agro",
+        "agricultura",
+        "ganaderia",
+        "riego",
+        "cultivos",
+        "campaña",
+        "subvenciones",
+        "agroindustria"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-agropecuario",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-automocion",
+      "name": {
+        "es": "Negocio de automoción (taller, repuestos y alquiler)"
+      },
+      "summary": {
+        "es": "Planifica y valora un negocio de automoción: taller mecánico o especialista, chapa, neumáticos, diagnosis, lavado, tienda de recambios, alquiler de vehículos y compraventa de usados. Cubre el precio de la hora y las horas facturables, recambios y garantías, CAPEX y su amortización, residuos y responsabilidad, coste por kilómetro de flota y margen por unidad, con KPIs y errores típicos. Úsala cuando pidan 'quiero abrir un taller', 'cómo calculo el precio de la hora', 'me sale rentable el alquiler de coches', 'qué inversión necesita un taller' o 'por qué no gano dinero con los recambios'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "taller",
+        "automocion",
+        "recambios",
+        "alquiler de vehiculos",
+        "chapa",
+        "diagnosis",
+        "capex",
+        "kpi"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-automocion",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-belleza-bienestar",
+      "name": {
+        "es": "Negocio de belleza y bienestar (peluquería, estética, spa y gimnasio)"
+      },
+      "summary": {
+        "es": "Monta y hace rentable un negocio de belleza y bienestar (peluquería, barbería, estética, uñas, depilación, spa, masajes, gimnasio, entrenamiento personal, yoga y pilates): ocupación de cabina o sala, escandallo del servicio, bonos y membresías, personal comisionado, equipamiento, higiene y captación. Úsala cuando digas 'quiero abrir una peluquería', 'cuánto cuesta montar un centro de estética', 'cómo lleno la agenda', 'mi ticket medio es bajo', 'vendo bonos y no me salen las cuentas', 'cuánto debo cobrar por servicio' o 'cómo fidelizo clientes'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "peluqueria",
+        "estetica",
+        "spa",
+        "gimnasio",
+        "ocupacion",
+        "bonos",
+        "ticket medio",
+        "bienestar"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-belleza-bienestar",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-comercio-minorista",
+      "name": {
+        "es": "Negocio de comercio minorista (tienda física)"
+      },
+      "summary": {
+        "es": "Evalúa y monta un negocio de comercio minorista con tienda física: formatos, localización y tráfico peatonal, surtido y margen, rotación y GMROI, merma, escaparatismo, personal y omnicanalidad práctica, con KPIs de referencia y errores que cuestan dinero. Úsala cuando pidan 'quiero abrir una tienda', 'cómo elijo el local', 'qué margen deja una tienda de barrio', 'me conviene una franquicia', 'cuánto stock necesito', 'por qué no me cuadra la caja' o 'cómo mido si el escaparate funciona'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "comercio",
+        "retail",
+        "tienda",
+        "localizacion",
+        "margen",
+        "inventario",
+        "escaparate",
+        "kpi"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-comercio-minorista",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-construccion",
+      "name": {
+        "es": "Negocio de construcción, reformas e instalaciones"
+      },
+      "summary": {
+        "es": "Monta y gestiona un negocio de construcción, reformas e instalaciones: presupuestos por partidas con mediciones y precios unitarios, costes indirectos, imprevistos y beneficio industrial, planificación de fases y camino crítico, certificaciones, subcontratas, compras de material, seguridad y coordinación de obra, calidad y remates, y cobros con el desfase de caja típico del sector. Úsala cuando pidan 'quiero montar una empresa de reformas', 'cómo presupuesto esta obra', 'por qué no me cuadra el margen de la obra', 'cuánto pido de anticipo', 'me conviene subcontratar los oficios' o 'cómo cobro las certificaciones'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "construccion",
+        "reformas",
+        "instalaciones",
+        "presupuestos",
+        "obra",
+        "subcontratas",
+        "certificaciones",
+        "seguridad"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-construccion",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-ecommerce",
+      "name": {
+        "es": "Negocio de comercio electrónico"
+      },
+      "summary": {
+        "es": "Analiza y monta un negocio de comercio electrónico: modelos (marca propia, multimarca, dropshipping, impresión bajo demanda, suscripción, marketplace), economía unitaria por pedido, adquisición y CAC, conversión, logística y devoluciones, plataformas, pasarelas y fraude, atención al cliente y KPIs. Úsala cuando pidan 'quiero montar una tienda online', 'qué margen deja el dropshipping', 'cómo calculo el CAC y el LTV', 'cuánto puedo pagar por clic', 'por qué me abandonan el carrito' o 'no me salen las cuentas con las devoluciones'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "ecommerce",
+        "tienda online",
+        "cac",
+        "ltv",
+        "conversion",
+        "logistica",
+        "devoluciones",
+        "pasarelas"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-ecommerce",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-educacion",
+      "name": {
+        "es": "Negocio de educación y formación"
+      },
+      "summary": {
+        "es": "Monta y gestiona un negocio de educación y formación (academia, clases particulares, centro de idiomas, formación para empresas, cursos online): economía del aula y umbral de alumnos, estacionalidad, captación, renovación, plataformas y personal docente. Úsala cuando digas 'quiero montar una academia', 'cuántos alumnos necesito para que salga rentable', 'cómo lleno las clases en octubre', 'me abandonan alumnos cada curso', 'vendo cursos online', 'cómo fijo el precio de la hora de clase' o 'quiero dar formación a empresas'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "academia",
+        "formacion",
+        "curso online",
+        "aula",
+        "renovacion",
+        "captacion",
+        "docentes",
+        "estacionalidad"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-educacion",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-eventos-entretenimiento",
+      "name": {
+        "es": "Negocio de eventos y entretenimiento (bares, salas y ocio)"
+      },
+      "summary": {
+        "es": "Evalúa, monta y opera bares, salas y espacios de ocio: formatos y su economía, aforo y licencias, insonorización, estructura de ingresos, escandallo de barra, CAPEX con vida útil, equipo por noche, promoción, eventos privados y KPIs. Úsala cuando alguien diga 'quiero abrir un bar de copas', 'cuánto cuesta una discoteca', 'cómo calculo el aforo', 'cuánto debo cobrar la copa' o 'la sala no gana dinero los martes'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "bares",
+        "discotecas",
+        "aforo",
+        "licencias",
+        "insonorizacion",
+        "eventos",
+        "barra",
+        "kpis"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-eventos-entretenimiento",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-hosteleria",
+      "name": {
+        "es": "Negocio de hostelería y alojamiento"
+      },
+      "summary": {
+        "es": "Evalúa, monta y opera alojamiento turístico: formatos y su inversión, ADR, ocupación, RevPAR, TrevPAR y CPOR, tarifas y estacionalidad, distribución con OTAs y venta directa, CAPEX por habitación, limpieza, personal y licencias. Úsala cuando alguien diga 'quiero montar un hotel', 'cuánto cuesta abrir una casa rural', 'cómo fijo las tarifas por temporada', 'me conviene vender por Booking' o 'cómo subo el RevPAR de mi hostal'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "hoteles",
+        "alojamiento",
+        "revpar",
+        "otas",
+        "turismo",
+        "habitaciones",
+        "limpieza",
+        "licencias"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-hosteleria",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-inmobiliario",
+      "name": {
+        "es": "Negocio inmobiliario (compra, alquiler y gestión)"
+      },
+      "summary": {
+        "es": "Analiza operaciones inmobiliarias antes de comprar: compraventa, alquiler residencial y turístico, local comercial, trasteros y garajes, suelo, reforma y reventa y gestión de inmuebles de terceros. Incluye el análisis numérico completo (gastos de adquisición, renta neta, rentabilidad bruta y neta, cap rate, cash-on-cash y TIR), financiación y DSCR, reformas, gestión del riesgo, fiscalidad a comprobar y salida. Úsala cuando pidan 'me conviene comprar este piso', 'qué rentabilidad neta me queda', 'cómo calculo el DSCR', 'alquiler tradicional o turístico' o 'cuánto puedo pagar por este inmueble'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "inmobiliario",
+        "alquiler",
+        "hipoteca",
+        "rentabilidad",
+        "dscr",
+        "reforma",
+        "flipping",
+        "kpi"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-inmobiliario",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-manufactura",
+      "name": {
+        "es": "Negocio de manufactura y taller de fabricación"
+      },
+      "summary": {
+        "es": "Monta y explota un negocio de manufactura o taller de fabricación: coste unitario con merma, mano de obra directa, amortización de máquina, energía y consumibles, reparto de costes fijos por unidad, cálculo de capacidad y cuello de botella, lote económico y setup, compras y stock, calidad y coste de la no calidad, mantenimiento, automatización y su retorno, turnos y normativa. Úsala cuando pidan 'quiero montar un taller de fabricación', 'cómo calculo el coste de esta pieza', 'cuánto debo cobrar por unidad', 'me compensa comprar la máquina', 'por qué no me cuadra el margen con más volumen' o 'acepto este lote pequeño'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "manufactura",
+        "taller",
+        "coste-unitario",
+        "produccion",
+        "mecanizado",
+        "calidad",
+        "capacidad",
+        "automatizacion"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-manufactura",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-restaurantes",
+      "name": {
+        "es": "Negocio de restaurantes y comida"
+      },
+      "summary": {
+        "es": "Evalúa, monta y opera un negocio de restauración: formatos y su economía, localización y alquiler, CAPEX de apertura, food cost, escandallo, ingeniería de menú, APPCC, personal, delivery y licencias. Úsala cuando alguien diga 'quiero abrir un restaurante', 'cuánto cuesta montar una cafetería', 'qué margen deja una pizzería', 'cómo calculo el food cost', 'por qué no me cuadran las cuentas del bar' o 'me conviene una cocina fantasma'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "restaurantes",
+        "hosteleria",
+        "food cost",
+        "escandallo",
+        "menu",
+        "capex",
+        "kpis",
+        "delivery"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-restaurantes",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-salud",
+      "name": {
+        "es": "Negocio de salud (clínicas, consultorios y laboratorios)"
+      },
+      "summary": {
+        "es": "Monta y gestiona un negocio sanitario o asistencial (clínica, consultorio, laboratorio, fisioterapia, dental, estética médico-estética): requisitos y licencias a comprobar, agenda y no-shows, mix de servicios y márgenes, equipamiento y amortización por acto, personal y convenios con aseguradoras. Úsala cuando digas 'quiero abrir una clínica', 'cuánto cuesta montar una consulta', 'cómo organizo la agenda', 'cuánto me deja cada tratamiento', 'me conviene un convenio con una aseguradora' o 'cuántos pacientes necesito al mes'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "clinica",
+        "consultorio",
+        "agenda",
+        "no-shows",
+        "equipamiento sanitario",
+        "aseguradoras",
+        "historia clinica",
+        "margen por acto"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-salud",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-servicios-profesionales",
+      "name": {
+        "es": "Negocio de servicios profesionales (consultoría, agencias y despachos)"
+      },
+      "summary": {
+        "es": "Monta y hace rentable un negocio de servicios profesionales (consultoría, agencia, despacho): tarifa hora desde el coste real, modelos de cobro, embudo comercial con tasas, propuestas y alcance, contratos, impagos y KPIs de utilización. Úsala cuando digas 'quiero montar una consultora', 'cuánto debería cobrar la hora', 'cómo valoro mi tarifa', 'me piden un descuento', 'no me cierran las propuestas', 'cómo evito trabajar gratis', 'cuántas propuestas necesito' o 'cómo dejo de depender de un solo cliente'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "consultoria",
+        "servicios profesionales",
+        "tarifa hora",
+        "pipeline",
+        "propuestas",
+        "retainer",
+        "utilizacion facturable",
+        "impagos"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-servicios-profesionales",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-tecnologia",
+      "name": {
+        "es": "Negocio de tecnología (software, servicios TI y SaaS)"
+      },
+      "summary": {
+        "es": "Monta y hace rentable un negocio de tecnología (software a medida, servicios TI, SaaS, licencias, implantación): coste de servir y margen bruto, precios por usuario o por uso, métricas de suscripción (MRR, churn, CAC, payback, LTV), proyectos a medida, SLA y operación. Úsala cuando digas 'quiero montar una empresa de software', 'cuánto debo cobrar por mi SaaS', 'mi churn es alto', 'cuánto puedo gastar en captar un cliente', 'mis proyectos siempre se desbordan', 'qué SLA ofrezco' o 'cómo calculo el coste por usuario'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "saas",
+        "software a medida",
+        "servicios ti",
+        "mrr",
+        "churn",
+        "cac",
+        "sla",
+        "margen bruto"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-tecnologia",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "negocio-transporte-logistica",
+      "name": {
+        "es": "Negocio de transporte y logística"
+      },
+      "summary": {
+        "es": "Opera y monta un negocio de transporte y logística: paquetería y última milla, carga completa, grupaje, mudanzas, frío, almacén y distribución, flota propia o subcontratada. Calcula el coste real por kilómetro y por entrega (combustible, mantenimiento, neumáticos, seguros, amortización, peajes, conductor y kilómetros en vacío), dimensiona la flota, planifica rutas y ventanas horarias, organiza el almacén y fija el precio mínimo rentable. Úsala cuando pidan 'monto una empresa de transporte', 'cuánto cuesta repartir un paquete', 'qué tarifa pongo por kilómetro', 'cuántas furgonetas necesito', 'me conviene una flota eléctrica' o 'quiero ser subcontratista de última milla'."
+      },
+      "category": "negocios-sectoriales",
+      "tags": [
+        "transporte",
+        "logistica",
+        "ultima-milla",
+        "flota",
+        "almacen",
+        "rutas",
+        "coste-por-kilometro",
+        "paqueteria"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/negocio-transporte-logistica",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "sistemas-fuera-de-red",
+      "name": {
+        "es": "Instalaciones aisladas de la red (off-grid)"
+      },
+      "summary": {
+        "es": "Diseña, dimensiona y mantiene instalaciones aisladas de la red: auditoría de cargas con picos de arranque, energía diaria, días de autonomía, banco de baterías, campo fotovoltaico, inversor-cargador, grupo electrógeno de apoyo, estacionalidad, gestión de energía y mantenimiento en sitio remoto, con casos de vivienda, cabaña, granja, bombeo, repetidores, señalización, obras y embarcaciones. Úsala cuando pidas 'quiero una casa sin red eléctrica', 'cuántos paneles y baterías necesito para una cabaña', 'dimensiona un bombeo solar', 'cómo arranco el generador automáticamente' o 'por qué me quedo sin luz los días nublados'."
+      },
+      "category": "energia",
+      "tags": [
+        "off-grid",
+        "aislada",
+        "autonomia",
+        "generador",
+        "bombeo-solar",
+        "inversor-cargador",
+        "dimensionado",
+        "remoto"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/sistemas-fuera-de-red",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
       ]
     }
   ]
