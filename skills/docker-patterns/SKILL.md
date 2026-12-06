@@ -42,9 +42,8 @@ volumes:
 ```
 
 El montaje del código da recarga en caliente y el volumen anónimo
-`/app/node_modules` protege las dependencias del contenedor de las del anfitrión.
-`condition: service_healthy` espera a que la base esté lista de verdad, no solo
-arrancada.
+`/app/node_modules` protege las dependencias del contenedor. `condition:
+service_healthy` espera a que la base esté lista de verdad, no solo arrancada.
 
 ## Dockerfile de varias etapas
 ```dockerfile
@@ -132,12 +131,9 @@ contenedor al acabar, porque el token queda dentro.
 
 ## Depuración
 
-Sin `.dockerignore` (`node_modules`, `.git`, `.env`, `dist`, `coverage`, `*.log`),
-`COPY . .` mete secretos y dependencias en la imagen.
-
 ```bash
 docker compose logs -f app
-docker compose exec app nslookup db      # resolucion entre servicios
+docker compose exec app sh               # entrar en el propio servicio
 ```
 
 ## Errores típicos

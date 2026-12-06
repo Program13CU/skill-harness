@@ -7,9 +7,8 @@ tags: ["home-assistant", "energia", "solar", "baterias", "automatizacion", "domo
 
 # Monitorización y optimización energética en Home Assistant
 
-Patrones para medir, tarificar y automatizar el consumo de una vivienda. Todo se
-apoya en dos ideas: separar potencia de energía, y no automatizar sobre un sensor
-sin calibrar.
+Patrones para medir, tarificar y automatizar el consumo de una vivienda,
+separando potencia de energía y sin automatizar sobre sensores sin calibrar.
 
 ## Cuándo usar
 
@@ -25,9 +24,8 @@ es la instalación eléctrica de la casa, `electricidad-instalaciones`.
 ## Panel de energía y sensores
 
 El panel se configura desde la interfaz (**Ajustes > Paneles > Energía**); en
-`configuration.yaml` solo se declara la integración: `energy:`. Hacen falta tres
-fuentes (red, solar y consumo de la casa); si falta una, los totales se
-descuadran y el panel lo avisa.
+`configuration.yaml` solo se declara `energy:`. Hacen falta tres fuentes (red,
+solar y consumo de la casa): si falta una, los totales se descuadran.
 
 La distinción potencia (W, instante) y energía (kWh, acumulado) no es cosmética:
 un sensor de energía marcado como potencia no aparece en el panel.
@@ -36,17 +34,14 @@ un sensor de energía marcado como potencia no aparece en el panel.
 sensor:
   - platform: template
     sensors:
-      home_power:
-        unit_of_measurement: "W"
-        device_class: power
-        value_template: "{{ states('sensor.main_meter_power') | float(0) }}"
       home_energy_daily:
         unit_of_measurement: "kWh"
         device_class: energy
+        state_class: total_increasing
         value_template: "{{ states('sensor.main_meter_energy') | float(0) }}"
 ```
 
-- `device_class: power` con W para lo instantáneo.
+- `device_class: power` con W para lo instantáneo, leído con `float(0)`.
 - `device_class: energy` con kWh y `state_class: total_increasing` para los
   contadores que solo suben.
 - `state_class: measurement` para magnitudes que fluctúan.
@@ -58,11 +53,6 @@ sensor:
 ```yaml
 template:
   - sensor:
-      - name: "Solar Power"
-        unit_of_measurement: "W"
-        device_class: power
-        state_class: measurement
-        state: "{{ states('sensor.inverter_power') | float(0) }}"
       - name: "Solar Energy Today"
         unit_of_measurement: "kWh"
         device_class: energy
@@ -71,13 +61,13 @@ template:
       - name: "Solar Self Consumption"
         unit_of_measurement: "kWh"
         state: >
-          {% set solar = states('sensor.solar_energy_today') | float(0) %}
-          {% set export = states('sensor.grid_export_daily') | float(0) %}
-          {{ (solar - export) | round(2) }}
+          {{ (states('sensor.solar_energy_today') | float(0) -
+              states('sensor.grid_export_daily') | float(0)) | round(2) }}
 ```
 
-El autoconsumo es producción menos excedente vertido. Si el inversor ya publica
-el dato, úsalo: dos fuentes para la misma cifra acaban discrepando.
+La potencia solar es el mismo patrón sobre `sensor.inverter_power`. El
+autoconsumo es producción menos excedente vertido; si el inversor ya lo publica,
+úsalo, porque dos fuentes para la misma cifra acaban discrepando.
 
 ## Gestión de batería
 
@@ -94,33 +84,27 @@ template:
         unit_of_measurement: "hours"
         state: >
           {% set soc = states('sensor.battery_soc') | float(0) %}
-          {% set capacity = 13.5 %}
-          {% set load = states('sensor.home_power') | float(1000) / 1000 %}
-          {{ ((soc / 100) * capacity / load) | round(1) }}
+          {{ ((soc / 100) * 13.5 /
+              (states('sensor.home_power') | float(1000) / 1000)) | round(1) }}
 ```
 
-La banda muerta de ±100 W evita que el estado oscile con el ruido de medida. La
-autonomía es una estimación con la carga actual: pásala a media móvil antes de
-mostrarla en un panel o el número bailará cada minuto.
+La banda muerta de ±100 W evita que el estado oscile con el ruido de medida, y
+13.5 es la capacidad en kWh. La autonomía es una estimación con la carga actual:
+pásala a media móvil antes de mostrarla o el número bailará cada minuto.
 
 ## Tarifas por tramo y coste
 
 Los precios son ayudantes `input_number` para poder ajustarlos sin editar YAML:
 `electricity_rate_peak` (0.35) y `electricity_rate_offpeak` (0.12), ambos de 0 a
 1 con paso 0.01 y unidad `$/kWh`. El tramo punta se marca con un
-`binary_sensor` de plataforma `tod`, `after: "16:00"` y `before: "21:00"`.
+`binary_sensor` de plataforma `tod`, `after: "16:00"` y `before: "21:00"`. La
+tarifa vigente se elige con una plantilla que consulta
+`is_state('binary_sensor.peak_rate_period', 'on')` y devuelve uno u otro
+`input_number`.
 
 ```yaml
 template:
   - sensor:
-      - name: "Current Rate"
-        unit_of_measurement: "$/kWh"
-        state: >
-          {% if is_state('binary_sensor.peak_rate_period', 'on') %}
-            {{ states('input_number.electricity_rate_peak') }}
-          {% else %}
-            {{ states('input_number.electricity_rate_offpeak') }}
-          {% endif %}
       - name: "Daily Cost"
         unit_of_measurement: "$"
         state: >
@@ -135,31 +119,18 @@ real de tu contrato antes de fiarte de la cifra.
 
 ## Carga del vehículo con excedente
 
-```yaml
-automation:
-  - alias: "EV - Solar Surplus Charging"
-    trigger:
-      - platform: numeric_state
-        entity_id: sensor.grid_export
-        above: 2000
-        for: "00:05:00"
-    condition:
-      - condition: state
-        entity_id: binary_sensor.ev_connected
-        state: "on"
-    action:
-      - service: switch.turn_on
-        entity_id: switch.ev_charger
-      - service: number.set_value
-        target:
-          entity_id: number.ev_charge_current
-        data:
-          value: "{{ (states('sensor.grid_export') | float / 240) | round | min(32) }}"
+La automatización se dispara con `platform: numeric_state` sobre
+`sensor.grid_export`, `above: 2000` y `for: "00:05:00"`; exige
+`binary_sensor.ev_connected` en `on`; y en la acción enciende
+`switch.ev_charger` con `switch.turn_on` y fija la intensidad con
+`number.set_value` sobre `number.ev_charge_current`:
+
+```jinja
+{{ (states('sensor.grid_export') | float / 240) | round | min(32) }}
 ```
 
-Dos detalles que evitan problemas: el disparador exige 2 kW sostenidos durante
-5 minutos, para no arrancar con una nube pasajera, y la intensidad se calcula
-sobre el excedente con el máximo del cargador como tope. Añade siempre la
+Exigir 2 kW sostenidos 5 minutos evita arrancar con una nube pasajera, y el
+`min(32)` limita la intensidad al máximo del cargador. Añade siempre la
 automatización simétrica que pare la carga cuando el excedente caiga.
 
 ## Paneles y hardware

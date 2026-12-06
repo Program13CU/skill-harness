@@ -34,7 +34,7 @@ Ciclo de planificación:
 5. Genera pedidos sugeridos, redondea por MOQ/EOQ y mándalos a revisión.
 6. Vigila exactitud (WMAPE, sesgo) y reajusta en el ciclo siguiente.
 
-## Selección del método de previsión
+## Selección del método y métricas de exactitud
 | Patrón de demanda | Método principal | Alternativa | Disparador de revisión |
 |---|---|---|---|
 | Estable, alto volumen, sin estacionalidad | Media móvil ponderada 4-8 semanas | Suavizado exponencial simple | WMAPE > 25% durante 4 semanas seguidas |
