@@ -49,8 +49,9 @@ void app_main(void) {
 
 ## Comandos (Windows)
 ```bat
-:: entorno ESP-IDF (PowerShell)
-C:\esp\esp-idf\export.ps1
+:: activa el entorno ESP-IDF desde donde lo tengas instalado (no asumas la ruta)
+:: busca export.ps1 / export.bat en tu instalacion, o usa %IDF_PATH% si esta definida
+<ruta-de-tu-esp-idf>\export.ps1
 
 idf.py set-target esp32s3
 idf.py menuconfig

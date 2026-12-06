@@ -62,8 +62,8 @@ pwsh -File "<skill-root>\apk-reverse\scripts\frida-run.ps1" -Usb -Spawn -Package
 - Por defecto genera y reutiliza un keystore de depuración y escribe junto a `ProjectDir`, para tener paquete original, directorio desempaquetado y salida juntos.
 
 ```powershell
-pwsh -File "<skill-root>\apk-reverse\scripts\rebuild-sign-install.ps1" -ProjectDir "C:\work\apktool_out" -Clean
-pwsh -File "<skill-root>\apk-reverse\scripts\rebuild-sign-install.ps1" -ProjectDir "C:\work\apktool_out" -Install -Reinstall -DeviceSerial "127.0.0.1:7555"
+pwsh -File "<skill-root>\apk-reverse\scripts\rebuild-sign-install.ps1" -ProjectDir "<carpeta-de-trabajo>\apktool_out" -Clean
+pwsh -File "<skill-root>\apk-reverse\scripts\rebuild-sign-install.ps1" -ProjectDir "<carpeta-de-trabajo>\apktool_out" -Install -Reinstall -DeviceSerial "127.0.0.1:7555"
 ```
 
 ### `scripts/manifest-summary.ps1`
@@ -71,7 +71,7 @@ pwsh -File "<skill-root>\apk-reverse\scripts\rebuild-sign-install.ps1" -ProjectD
 - Extrae el nombre del paquete, lista permisos, lista activity/service/receiver/provider y marca la activity principal de arranque.
 
 ```powershell
-pwsh -File "<skill-root>\apk-reverse\scripts\manifest-summary.ps1" -ManifestPath "C:\work\apktool_out\AndroidManifest.xml"
+pwsh -File "<skill-root>\apk-reverse\scripts\manifest-summary.ps1" -ManifestPath "<carpeta-de-trabajo>\apktool_out\AndroidManifest.xml"
 ```
 
 Si hay que analizar `.so`, `lib/arm64-v8a/*.so` o `lib/armeabi-v7a/*.so`, combinar con `ida-reverse` y `radare2`.

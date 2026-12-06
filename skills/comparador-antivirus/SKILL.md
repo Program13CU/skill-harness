@@ -40,7 +40,7 @@ Puntua cada producto de 1 a 5 en estas filas y suma con pesos:
 ## Paso 3: medir rendimiento (mismo equipo, mismo momento)
 ```powershell
 # tiempo de copia de un set fijo (1 GB) con el antivirus activo
-Measure-Command { Copy-Item C:\datos\1gb.bin C:\temp\ -Force }
+Measure-Command { Copy-Item <carpeta-de-trabajo>\1gb.bin <carpeta-de-trabajo>\ -Force }
 
 # tiempo de arranque (reinicio limpio, 3 veces, media)
 (Get-WinEvent -LogName "Microsoft-Windows-Diagnostics-Performance/Operational" |

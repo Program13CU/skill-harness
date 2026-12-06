@@ -13,10 +13,19 @@ tags: ["php", "php8", "composer", "psr-12", "phpstan", "pdo", "security"]
 - Hay que decidir framework, estructura o estrategia de despliegue.
 - Se quiere pasar de "funciona" a "se puede mantener".
 
-## Entorno de este equipo
-- PHP 8.1 y 7.4 en `C:\laragon\bin\php\` (no estan en PATH).
-- Composer en `C:\laragon\bin\composer\composer.phar`.
-- MySQL 8 en `C:\laragon\bin\mysql\`; Apache y nginx disponibles.
+## Localizar PHP y Composer (no asumas rutas)
+1. `where php` / `php -v`, y `where composer` / `composer --version`.
+2. Si no estan en PATH, busca en instalaciones habituales y portables: `C:\php*`, `C:\xampp\php`,
+   `C:\wamp64\bin\php\*`, `~/.config/composer`, `/usr/bin`, `/usr/local/bin`, `~/scoop/apps`,
+   cualquier carpeta portable en el escritorio o en un disco de datos, o la carpeta `php` del
+   paquete que uses (XAMPP, WAMP, Laragon y similares traen su propio PHP).
+   Composer tambien puede estar como `composer.phar` suelto: buscalo por nombre.
+3. Si hay varias versiones, usa la que pida el proyecto (`composer.json` → `require.php`) y dilo.
+4. Si no aparecen, **pregunta al usuario** donde estan (instaladas o portables).
+5. La base de datos y el servidor web se detectan igual: `where mysql`, `where nginx`, `where httpd`.
+   Si vienen dentro de un paquete (XAMPP, Laragon, WAMP), usa las rutas de ese paquete.
+
+Procedimiento completo: skill `descubrir-herramientas`.
 
 ## Reglas de codigo
 - **`declare(strict_types=1);`** en la primera linea de cada fichero.

@@ -13,10 +13,20 @@ tags: ["python", "typing", "pytest", "ruff", "asyncio", "venv", "packaging"]
 - Hay que paralelizar (asyncio vs hilos vs procesos) o perfilar.
 - Hay que empaquetar o publicar una libreria/CLI.
 
-## Entorno de este equipo
-- Interprete: `C:\laragon\bin\python\python-3.13\python.exe`
-- Scripts y consolas: `C:\laragon\bin\python\python-3.13\Scripts\`
-- No esta en PATH: usa siempre la ruta absoluta o anade el directorio al PATH del proceso.
+## Localizar el interprete (no asumas rutas)
+Este equipo puede no ser el tuyo: no fijes rutas ni versiones.
+1. `where python` / `python --version` (Windows) o `command -v python3` (Linux/macOS).
+2. Si no esta en PATH, busca en instalaciones habituales y portables:
+   `%LOCALAPPDATA%\Programs\Python`, `%ProgramFiles%\Python*`, `C:\Python*`, `~/.pyenv`,
+   `/usr/bin`, `/usr/local/bin`, `~/scoop/apps`, o cualquier carpeta portable (WinPython, Anaconda).
+   Busqueda acotada (`Get-ChildItem -Filter python.exe -Depth 3`), nunca de todo el disco.
+3. Si hay varios interpretes, usa el del proyecto (`.venv`, `.python-version`) y dilo.
+4. Si no aparece, **pregunta al usuario**: «No encuentro Python. ¿Donde esta instalado, o lo usas
+   en version portable?».
+5. Anota la ruta y reutilizala: si el interprete no esta en PATH, usa esa ruta absoluta en los
+   comandos siguientes.
+
+Procedimiento completo: skill `descubrir-herramientas`.
 
 ## Flujo de trabajo
 1. **Entorno aislado**: `python -m venv .venv` y activa con `.venv\Scripts\activate`.

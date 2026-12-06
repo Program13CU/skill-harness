@@ -313,7 +313,7 @@ Fichero: `%APPDATA%\Claude\claude_desktop_config.json` en Windows (`~/Library/Ap
   "mcpServers": {
     "weather": {
       "command": "node",
-      "args": ["C:\\Users\\Administrador\\mcp-weather\\dist\\index.js"],
+      "args": ["C:\\Users\\<usuario>\\mcp-weather\\dist\\index.js"],
       "env": {
         "NWS_USER_AGENT": "mcp-weather/1.0 (tu-correo@example.com)"
       }
@@ -329,7 +329,7 @@ Fichero: `%APPDATA%\Claude\claude_desktop_config.json` en Windows (`~/Library/Ap
   "mcpServers": {
     "weather": {
       "command": "npx",
-      "args": ["-y", "tsx", "C:\\Users\\Administrador\\mcp-weather\\src\\index.ts"]
+      "args": ["-y", "tsx", "C:\\Users\\<usuario>\\mcp-weather\\src\\index.ts"]
     }
   }
 }
@@ -342,7 +342,7 @@ Fichero: `%APPDATA%\Claude\claude_desktop_config.json` en Windows (`~/Library/Ap
   "mcpServers": {
     "weather": {
       "command": "cmd",
-      "args": ["/c", "npx", "-y", "tsx", "C:\\Users\\Administrador\\mcp-weather\\src\\index.ts"]
+      "args": ["/c", "npx", "-y", "tsx", "C:\\Users\\<usuario>\\mcp-weather\\src\\index.ts"]
     }
   }
 }
@@ -397,7 +397,7 @@ En Windows, con ruta absoluta y `node`:
   "mcpServers": {
     "weather": {
       "command": "node",
-      "args": ["C:\\Users\\Administrador\\mcp-weather\\dist\\index.js"],
+      "args": ["C:\\Users\\<usuario>\\mcp-weather\\dist\\index.js"],
       "env": { "LOG_LEVEL": "debug" }
     }
   }
@@ -430,7 +430,7 @@ Variante Windows con `node` y variables de entorno:
     "weather": {
       "type": "stdio",
       "command": "node",
-      "args": ["C:\\Users\\Administrador\\mcp-weather\\dist\\index.js"],
+      "args": ["C:\\Users\\<usuario>\\mcp-weather\\dist\\index.js"],
       "env": { "NWS_USER_AGENT": "mcp-weather/1.0" }
     }
   }
@@ -604,7 +604,7 @@ const client = new Client({ name: 'my-first-client', version: '1.0.0' });
 
 const transport = new StdioClientTransport({
   command: 'node',
-  args: ['C:\\Users\\Administrador\\mcp-weather\\dist\\index.js']
+  args: ['C:\\Users\\<usuario>\\mcp-weather\\dist\\index.js']
 });
 
 await client.connect(transport);

@@ -13,11 +13,18 @@ tags: ["c", "c11", "clang", "msvc", "asan", "valgrind", "undefined behavior"]
 - Hay que portar codigo entre MSVC, clang y GCC, o preparar un build reproducible.
 - Hay que demostrar que no hay UB ni fugas antes de entregar.
 
-## Entorno de este equipo
-- Compiladores: `cl.exe` (MSVC, si hay Build Tools), `clang.exe`, `gcc.exe` (MinGW).
+## Localizar el compilador (no asumas rutas)
+- Compiladores habituales: `cl.exe` (MSVC), `clang.exe`, `gcc.exe` (MinGW).
+- Detectalos antes de proponer comandos: `where cl`, `where clang`, `where gcc` (Windows) o
+  `command -v cc gcc clang` (Linux/macOS). MSVC no esta en PATH por defecto: localizalo con
+  `vswhere -latest -property installationPath` o en `%ProgramFiles%\Microsoft Visual Studio\*`.
+- Toolchains portables (MinGW-w64, LLVM, TDM-GCC) son validas: si no aparecen en PATH,
+  **pregunta al usuario** por la carpeta y usa rutas absolutas durante la sesion.
 - Sin Docker: todo se compila y ejecuta nativo. Para valgrind en Windows no hay soporte
   nativo; se usa `AddressSanitizer` de clang/MSVC o `dr.memory`.
-- Verifica siempre con `where cl`, `where clang`, `where gcc` antes de proponer comandos.
+- Deja constancia del compilador y la version usados: el comportamiento cambia entre ellos.
+
+Procedimiento completo: skill `descubrir-herramientas`.
 
 ## Flujo de trabajo
 1. **Fija el estandar primero**: `-std=c11` (clang/gcc) o `/std:c11` (MSVC 16.7+).

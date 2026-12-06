@@ -47,8 +47,8 @@ tags: ["ghidra", "radare2", "x64dbg", "reverse engineering", "binarios", "malwar
 
 ## Ghidra en modo headless (util para lotes)
 ```bat
-analyzeHeadless.bat C:\ghidra_proj Proj -import muestra.exe ^
-  -postScript ExportDecomp.java -scriptPath C:\scripts -deleteProject
+analyzeHeadless.bat <carpeta-de-trabajo>\ghidra_proj Proj -import muestra.exe ^
+  -postScript ExportDecomp.java -scriptPath <carpeta-de-trabajo>\scripts -deleteProject
 ```
 - Con `pyghidra` puedes consultar funciones y descompilados desde Python.
 

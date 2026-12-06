@@ -55,10 +55,13 @@ thisComp.layer("CTRL").effect("TXT")("Text");
 
 ## Render por linea de comandos
 ```
-"C:\Program Files\Adobe\Adobe After Effects 2024\Support Files\aerender.exe" ^
-  -project "C:\proyecto\pieza.aep" -comp "CMP_Final" ^
-  -output "C:\salida\pieza_[####].png" -RSto 0 -RE 120
+"<ruta-de-After-Effects>\Support Files\aerender.exe" ^
+  -project "<carpeta-de-trabajo>\pieza.aep" -comp "CMP_Final" ^
+  -output "<carpeta-de-salida>\pieza_[####].png" -RSto 0 -RE 120
 ```
+- Localiza `aerender.exe` antes de usarlo: suele estar en
+  `...\Adobe\Adobe After Effects <año>\Support Files\`, pero la carpeta cambia con la version y
+  con el idioma del sistema. Si no aparece, **pregunta al usuario** donde tiene After Effects.
 - `-RSto/-RE` acota el rango de frames; `-s` y `-e` para un solo frame.
 - Para video directo: `-output "pieza.mov" -OMsettings` o exporta PNG y compón con ffmpeg.
 - `-continueOnMissingFootage` evita que un asset perdido detenga el lote.

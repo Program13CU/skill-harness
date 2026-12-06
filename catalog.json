@@ -1,7 +1,7 @@
 {
   "format": "skill-harness/1",
   "id": "skill-harness",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "title": {
     "es": "Skill Harness"
   },
@@ -1069,6 +1069,35 @@
         "type": "harness",
         "repo": "Program13CU/skill-harness",
         "path": "skills/desarrollo-web-moderno",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "descubrir-herramientas",
+      "name": {
+        "es": "Descubrir herramientas en cualquier equipo"
+      },
+      "summary": {
+        "es": "Localiza de forma pasiva las herramientas que necesita una tarea (compiladores, interpretes, SDK, CLIs, binarios portables) sin asumir rutas ni versiones, y pregunta al usuario cuando no aparecen. Usala antes de proponer comandos que dependan de un ejecutable, o cuando algo falle con «no se reconoce el comando»."
+      },
+      "category": "infraestructura",
+      "tags": [
+        "entorno",
+        "portatil",
+        "path",
+        "herramientas",
+        "descubrimiento"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/descubrir-herramientas",
         "ref": "main"
       },
       "files": [

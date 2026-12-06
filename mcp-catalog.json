@@ -547,7 +547,7 @@
         "command": "uv",
         "args": [
           "--directory",
-          "C:\\tools\\apktool-mcp-server",
+          "<ruta-donde-descomprimiste-el-release>",
           "run",
           "apktool_mcp_server.py"
         ]

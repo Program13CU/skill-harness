@@ -6,8 +6,8 @@ Documento de decisiones: para cada tema pedido, qué servidor MCP se eligió y q
 instalación documentada sea **Docker** (imagen, `docker-compose`, devcontainer o contenedor
 WSL). No hay Docker en este equipo y no se instalará.
 
-**Entorno de referencia:** Windows 11 · Node v26.13.0 (`C:\laragon\bin\nodejs\node-v26.13.0-win-x64`) ·
-Python 3.13 (`C:\laragon\bin\python\python-3.13`) · `uv` 0.13.12 (`%USERPROFILE%\.local\bin\uv.exe`) ·
+**Entorno de referencia:** Windows 11 · Node v26.13.0 (`<carpeta-de-node>`) ·
+Python 3.13 (`<carpeta-de-python>`) · `uv` 0.13.12 (`uv`) ·
 Java, MySQL 8, Redis, PHP 8.1 y Apache (Laragon). Ninguno está en `PATH`, por eso los MCP se
 registran con **rutas absolutas**.
 
@@ -132,8 +132,8 @@ Se activan con el botón de encendido en cuanto se cumpla su requisito:
 | Servidor | Requisito | Cómo obtenerlo |
 |---|---|---|
 | `ghidra` | Tener **Ghidra** instalado (y JDK 21+). Sin él, `pyghidra-lite` no arranca. | https://ghidra-sre.org/ — descarga el ZIP oficial, descomprímelo y apunta la variable `GHIDRA_INSTALL_DIR` a `ghidra_<versión>_PUBLIC` |
-| `frida` | La primera ejecución de `uvx --with mcp==1.30.0 --from frida-mcp frida-mcp` debe terminar **una vez** (tarda varios minutos con esta conexión). Después arranca al instante. | `%USERPROFILE%\.local\bin\uvx.exe --with mcp==1.30.0 --from frida-mcp frida-mcp` |
-| `accounting` | Igual: precalentar `uvx accounting-ai-mcp`. | `%USERPROFILE%\.local\bin\uvx.exe accounting-ai-mcp` |
+| `frida` | La primera ejecución de `uvx --with mcp==1.30.0 --from frida-mcp frida-mcp` debe terminar **una vez** (tarda varios minutos con esta conexión). Después arranca al instante. | `uvx --with mcp==1.30.0 --from frida-mcp frida-mcp` |
+| `accounting` | Igual: precalentar `uvx accounting-ai-mcp`. | `uvx accounting-ai-mcp` |
 | `virustotal` | Token **VTAI** (registro gratuito). Sin él, el servidor sale con error. | https://www.virustotal.com/ → cuenta → generar credencial VTAI y poner `VTAI_TOKEN` en `env` |
 | `ssh` | Datos de tu VPS (host, puerto, usuario y clave). | Configúralo en el panel; los parámetros son `--host`, `--port`, `--username` y `--private-key` |
 | `dbhub` | **MySQL en marcha** y credenciales reales. El DSN registrado es `mysql://root@127.0.0.1:3306/mysql` (sin contraseña). | Arranca MySQL desde Laragon y edita el DSN en el panel |

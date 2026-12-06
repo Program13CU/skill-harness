@@ -13,12 +13,18 @@ tags: ["java", "jdk21", "maven", "gradle", "junit", "spring", "concurrencia"]
 - Diagnosticar fugas de memoria, bloqueos de hilos o GC.
 - Elegir build, framework o estrategia de pruebas.
 
-## Entorno de este equipo
-- `java.exe` en `C:\Program Files\Common Files\Oracle\Java\javapath`.
-- Comprueba version: `java -version`. Para compilar necesitas el **JDK**, no solo el JRE
-  (`javac -version`). Si falta, instala Temurin 21.
-- Maven y Gradle no vienen con el JRE: se instalan aparte o se usa el wrapper
-  (`mvnw` / `gradlew`) del proyecto.
+## Localizar el JDK (no asumas rutas)
+1. `java -version` y `javac -version`. Para compilar necesitas el **JDK**, no solo el JRE.
+2. Si `javac` no aparece, busca un JDK instalado o portable: `%ProgramFiles%\Java\jdk*`,
+   `%ProgramFiles%\Eclipse Adoptium\*`, `%LOCALAPPDATA%\Programs\Eclipse Adoptium\*`,
+   `~/.sdkman/candidates/java/*`, `/usr/lib/jvm/*`, `~/scoop/apps`, o una carpeta portable.
+   Respeta `JAVA_HOME` si esta definida y apunta a un JDK (`%JAVA_HOME%\bin\javac.exe`).
+3. Si hay varios JDK, usa el que pida el proyecto y dilo; no mezcles versiones en un mismo build.
+4. Si no aparece ninguno, **pregunta al usuario** donde esta (o si prefiere instalar Temurin).
+5. Maven y Gradle casi nunca estan instalados: usa el wrapper del proyecto (`mvnw` / `gradlew`) y,
+   si no existe, pregunta antes de instalar nada.
+
+Procedimiento completo: skill `descubrir-herramientas`.
 
 ## Estructura y build
 ```

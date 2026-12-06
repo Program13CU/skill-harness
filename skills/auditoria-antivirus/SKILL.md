@@ -50,7 +50,7 @@ Update-MpSignature
 Start-MpScan -ScanType QuickScan
 Start-MpScan -ScanType FullScan
 # un fichero o carpeta concreta
-Start-MpScan -ScanType CustomScan -ScanPath "C:\sospechoso"
+Start-MpScan -ScanType CustomScan -ScanPath "<carpeta-de-la-muestra>"
 ```
 - El escaneo **no** sustituye al analisis de la muestra: solo dice que el motor actual
   la reconoce.

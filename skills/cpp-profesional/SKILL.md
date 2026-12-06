@@ -13,10 +13,16 @@ tags: ["c++", "c++20", "raii", "cmake", "move semantics", "clang-tidy"]
 - Hay que elegir estandar, build system o librerias.
 - El rendimiento importa y hay que medirlo, no adivinarlo.
 
-## Entorno de este equipo
-- `cl.exe` (MSVC), `clang++.exe`, `g++.exe`, `cmake.exe` segun instalacion. Confirmalo con
-  `where cmake` antes de proponer comandos.
+## Localizar el toolchain (no asumas rutas)
+- Piezas a detectar: `cl.exe` (MSVC), `clang++.exe`, `g++.exe`, `cmake.exe`, `ninja.exe`.
+- Compruebalas con `where cmake` (y equivalentes) antes de proponer comandos. MSVC no esta en
+  PATH: localizalo con `vswhere -latest -property installationPath`.
+- Herramientas portables (LLVM, MinGW-w64, CMake y Ninja descomprimidos) son validas: si no
+  aparecen en PATH, **pregunta al usuario** por la carpeta y usa rutas absolutas.
 - Sin Docker: build nativo con CMake + Ninja o Visual Studio.
+- Deja constancia del compilador y la version usados: afecta a las opciones disponibles.
+
+Procedimiento completo: skill `descubrir-herramientas`.
 
 ## Decisiones que hay que tomar primero
 1. **Estandar**: C++20 si el toolchain lo soporta (concepts, ranges, `std::span`,

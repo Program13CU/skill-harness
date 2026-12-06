@@ -127,7 +127,7 @@ $env:AI2_PROJECTS_DIR = "C:\Users\<tú>\AppInventor"
 node test\smoke.mjs
 
 # escritura, en una carpeta temporal
-$env:AI2_PROJECTS_DIR = "C:\Temp\ai2-test"
+$env:AI2_PROJECTS_DIR = "<carpeta-de-trabajo>\ai2-test"
 $env:AI2_ALLOW_WRITE = "1"
 node test\roundtrip.mjs
 ```

@@ -94,7 +94,7 @@ Las cuatro provienen de **Joel Lewis** (`JoelLewis/finance_skills`, MIT) y se di
 
 ## Packs temáticos propios
 
-Además del catálogo financiero, el repositorio incluye **129 skills propias** que cubren oficios técnicos completos. Están escritas en español, pensadas para el entorno de este equipo (Windows, con Node y Python locales en `C:\laragon\bin`) y **ninguna depende de Docker**.
+Además del catálogo financiero, el repositorio incluye **130 skills propias** que cubren oficios técnicos completos. Están escritas en español y son **portables**: ninguna asume rutas, versiones ni un sistema operativo concreto, y ninguna depende de Docker.
 
 | Categoría | Skills | Contenido |
 |---|---|---|
@@ -107,7 +107,7 @@ Además del catálogo financiero, el repositorio incluye **129 skills propias** 
 | `diseno` | 12 | GUI de escritorio, UI/UX, sistemas de diseño, Figma, responsivo, iconos, Lottie, After Effects y vídeo |
 | `datos` | 9 | MySQL, PostgreSQL, Redis, MongoDB, modelado, APIs y automatización |
 | `negocios` | 5 | Economía y gestión, construir un ERP, pasarelas de pago, compras en tiendas online y **estudios de factibilidad de inversiones** (VAN, TIR, escenarios y orquestación de las demás skills) |
-| `infraestructura` | 4 | VPS con Ubuntu, ESP32, Kubernetes y Terraform |
+| `infraestructura` | 5 | VPS con Ubuntu, ESP32, Kubernetes, Terraform y descubrimiento del entorno |
 | `video` | 5 | Guiones de vídeo horizontal y vertical, uso y diagnóstico de HyperFrames, **webtoon o manga en PDF a vídeo narrado** y **voz narrada local** |
 | `creatividad` | 3 | **Historias creativas** (de un contexto simple a una historia completa), **escritura por beats** (anclaje y construcción incremental) y **creación de cómic y manga** |
 | `desarrollo-movil` | 2 | App Inventor offline y B4A |
@@ -132,6 +132,24 @@ Además del catálogo financiero, el repositorio incluye **129 skills propias** 
 `voz-narrada-local` es original de este repositorio; la idea parte de la entrada **Sherpa ONNX Local Text-to-Speech** del top de habilidades de mcpmarket.com y del motor libre `k2-fsa/sherpa-onnx` (Apache-2.0).
 
 Cada skill traducida conserva la autoría y la licencia originales en el `frontmatter` y cierra con una sección **Origen y licencia** que apunta a la URL cruda del archivo del que salió.
+
+### Portabilidad: las skills no asumen tu equipo
+
+Ninguna skill indica rutas concretas de una máquina (ni `C:\...` de un usuario, ni versiones fijas de un intérprete). En su lugar **describen cómo encontrar la herramienta**, porque cada persona instala las cosas donde quiere, en la versión que quiere, o las usa en modo portable.
+
+El procedimiento vive en la skill [`descubrir-herramientas`](skills/descubrir-herramientas/SKILL.md) y las demás lo referencian desde su sección de entorno:
+
+1. **PATH primero**: `where <herramienta>` (Windows) o `command -v <herramienta>` (Linux/macOS).
+2. **Variables de entorno** que apuntan a la instalación (`JAVA_HOME`, `IDF_PATH`, `ANDROID_HOME`...).
+3. **Ubicaciones habituales y portables**, con búsqueda acotada (nunca de todo el disco).
+4. **Gestores** que pueden revelarlo: `winget`, `scoop`, `apt`, `brew`, `pipx`, `uv`, `npm -g`...
+5. **Preguntar al usuario** si no aparece: «No encuentro X. ¿La tienes instalada o en versión portable? Dime la ruta.»
+6. **Si no está instalada**, ofrecer las dos vías (gestor del sistema o versión portable) y **no instalar nada sin permiso**.
+7. **Anotar lo encontrado** y reutilizarlo durante la sesión.
+
+Las herramientas portables cuentan como instalación válida: una carpeta descomprimida sirve, y solo hay que usarla con su ruta absoluta o añadirla al `PATH` del proceso.
+
+`work/sanitize-paths.mjs` recorre el repositorio y sustituye cualquier ruta de una máquina concreta por un marcador, para que no se cuele en futuras remesas.
 
 ### Refrescar el catálogo desde mcpmarket.com
 
