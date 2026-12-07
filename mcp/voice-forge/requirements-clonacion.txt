@@ -1,0 +1,15 @@
+# voice-forge — clonación de voz local (XTTS v2)
+#
+# Aparte del resto porque son ~2,5 GB. Sin esto, voice_clone solo puede usar
+# ElevenLabs (nube, con clave de pago).
+#
+#   python -m pip install -r requirements-clonacion.txt
+#
+# En CPU funciona: una frase de 8 s tarda entre 20 y 50 s en un equipo de 8
+# núcleos. La primera síntesis descarga el modelo (~1,8 GB) en la carpeta de
+# modelos de voice-forge (VOICE_FORGE_HOME/models).
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.6
+coqui-tts>=0.25
+soundfile>=0.12

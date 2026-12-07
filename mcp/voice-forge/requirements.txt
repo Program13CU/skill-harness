@@ -1,0 +1,17 @@
+# voice-forge — dependencias
+#
+# El servidor MCP solo usa la biblioteca estándar: arranca siempre, incluso con
+# este archivo sin instalar. Lo de abajo son los MOTORES.
+
+# Voces neuronales gratuitas de Microsoft Edge (natural, sin clave, con internet).
+edge-tts>=7.0
+
+# Voces ONNX locales, rápidas en CPU y sin red (modelos de 20-80 MB).
+sherpa-onnx>=1.12
+
+# Trae un ffmpeg estático: necesario para mp3/ogg, normalización de sonoridad
+# y para preparar muestras de voz comprimidas.
+imageio-ffmpeg>=0.4.9
+
+# Lectura/escritura de audio con formato real (lo usa XTTS).
+soundfile>=0.12

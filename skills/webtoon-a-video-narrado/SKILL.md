@@ -223,6 +223,7 @@ ffmpeg -f concat -safe 0 -i planos.txt -i voz.wav -c:v copy -c:a aac -b:a 192k -
 ### Fase 7: voz narrada y subtítulos
 
 - Usa la skill **media-use** para la voz en off: elige una voz del idioma pedido, con ritmo medio y sin exagerar la emoción.
+- Si la voz tiene que ser **la del propio autor** o una voz concreta autorizada, clona el timbre con **voz-clonada** antes de esta fase: deja el perfil listo, escucha una muestra y produce los bloques con `voice_story`, que devuelve las duraciones reales y los subtítulos del mismo texto.
 - Trocea por párrafo, no por frase: la síntesis por frase suena cortada y pierde la entonación.
 - Marca las pronunciaciones difíciles (nombres propios, japonesismos, siglas) antes de generar; se corrigen en el texto, no en el audio.
 - Objetivo: **150 palabras por minuto** ±10 %. Si la voz sale más rápida, baja el texto; no la aceleres con procesado.
@@ -279,5 +280,6 @@ ffmpeg -f concat -safe 0 -i planos.txt -i voz.wav -c:v copy -c:a aac -b:a 192k -
 - Escribir o arreglar la historia antes de narrarla: **historias-creativas**.
 - Guión técnico y estructura del video: **guiones-video** y **guiones-reels**.
 - Voz, música, efectos y tratamiento de imagen: **media-use**.
+- Clonar la voz del autor y narrar con ella, con varios personajes: **voz-clonada**.
 - Motor de render, contrato y diagnóstico: **usar-hyperframes**.
 - Recetas de montaje, cortes y subtítulos con FFmpeg: **creacion-de-video**.

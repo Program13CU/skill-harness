@@ -6,6 +6,7 @@ Biblioteca de **skills en español** para DeepSeek Harness. Un repositorio, un c
 - **Contenido**: `skills/<id>/` — el `SKILL.md` que lee el agente y los scripts que puede ejecutar.
 - **Consumo**: el plugin **Panel Central** (`dsh-panel-central`) lee este catálogo, muestra las skills por categoría y las instala en `<DSH_HOME>/skills/`.
 - **Catálogo de MCP**: `mcp-catalog.json` — la lista de servidores MCP que instala la pestaña **MCP** del mismo plugin. Vive aquí porque este repositorio es público y el del plugin es privado (`raw.githubusercontent` no sirve archivos privados, así que una URL hacia allí daría siempre 404).
+- **MCP propio**: `mcp/voice-forge/` — servidor de voz y clonación de voz que acompaña a la skill `voz-clonada`.
 
 No hay dependencias entre plugins: este repositorio es la única fuente y el plugin no necesita nada más para funcionar (incluye una copia del catálogo para arrancar sin red).
 
@@ -94,13 +95,13 @@ Las cuatro provienen de **Joel Lewis** (`JoelLewis/finance_skills`, MIT) y se di
 
 ## Packs temáticos propios
 
-Además del catálogo financiero, el repositorio incluye **242 skills propias** que cubren oficios técnicos completos. Están escritas en español y son **portables**: ninguna asume rutas, versiones ni un sistema operativo concreto, y ninguna depende de Docker.
+Además del catálogo financiero, el repositorio incluye **243 skills propias** que cubren oficios técnicos completos. Están escritas en español y son **portables**: ninguna asume rutas, versiones ni un sistema operativo concreto, y ninguna depende de Docker.
 
 | Categoría | Skills | Contenido |
 |---|---|---|
 | `programacion` | 21 | C, C++, Python, PHP, Java, .NET, Go, Rust, C#, TypeScript, SQL, migración entre lenguajes, estándares por lenguaje, Git y pruebas |
 | `web` | 15 | React, Next.js, Vue, Svelte, Tailwind, CSS, HTML, Django REST, accesibilidad, desarrollo web moderno, **extensiones de navegador** (Firefox `.xpi` y Chromium) y diagramas web |
-| `ia` | 14 | Machine learning, deep learning, LLM, LangChain, Transformers, PyTorch, TensorFlow, NLP, visión por computador, AutoML y agentes |
+| `ia` | 15 | Machine learning, deep learning, LLM, LangChain, Transformers, PyTorch, TensorFlow, NLP, visión por computador, AutoML, agentes y **voz clonada** (con el MCP `voice-forge`) |
 | `seguridad` | 31 | APK, Frida, Ghidra, IDA, radare2, malware, forense, threat hunting, Active Directory, APIs, auditoría de código, antivirus, auditoría web, contenedores, nube, Bluetooth y redes eléctricas |
 | `negocios-sectoriales` | 24 | Un experto por sector: restaurantes, hostelería, eventos, comercio minorista, comercio electrónico, automoción, inmobiliario, servicios profesionales, salud, educación, tecnología, belleza, transporte, construcción, manufactura, agro, flotas, talleres y operaciones |
 | `energia` | 15 | Electricidad profesional, fotovoltaica, baterías y BMS, sistemas aislados, auditoría energética, compras de energía, análisis de red eléctrica, DER y almacenamiento |
@@ -192,6 +193,19 @@ node tools/actualizar-catalogo.mjs --escribir # la aplica
 - `validar-skills.mjs` separa **ERROR** (lo que rompe el catálogo o el plugin: falta `SKILL.md`, sin frontmatter, `name` distinto de la carpeta, BOM, sin secciones) de **AVISO** (el contrato de las skills nuevas: claves y orden, categoría declarada, longitud de la descripción, etiquetas, secciones de cierre, puntuación española). Las skills antiguas del catálogo financiero generan avisos y no pasa nada. Sale con código 1 si hay algún error.
 - `actualizar-catalogo.mjs` lee el `frontmatter` y el título `H1` de cada skill nueva, construye su entrada con el mismo formato que las existentes y la añade al final de `skills[]` **sin reformatear el resto del archivo**, respetando el final de línea. Las categorías nuevas (`energia`, `negocios-sectoriales`) están declaradas en su propia tabla dentro del script.
 - Los dos necesitan `js-yaml`: lo buscan en el proyecto y, si no está, en el `node_modules` del perfil de DSH (se puede fijar con `DSH_PROFILE_NODE_MODULES`).
+
+## El MCP de voz: voice-forge
+
+`mcp/voice-forge/` es un servidor MCP por stdio, escrito con la biblioteca estándar, con ocho herramientas: estado de los motores, clonar una voz desde muestras, hablar, narrar un guion por viñetas con varios personajes, sacar una muestra de prueba, borrar un perfil y comprobar o instalar motores.
+
+Motores: **XTTS v2** (clona en local, sin subir la voz a ningún sitio), **ElevenLabs** (clona en la nube, la máxima naturalidad), **voces de Edge** (gratis y sin clave), **Piper** (offline y rápido) y las voces de Windows.
+
+```bash
+python -m pip install "voice-forge[ligero] @ git+https://github.com/Program13CU/skill-harness#subdirectory=mcp/voice-forge"
+python -m voice_forge.server --selftest
+```
+
+Va con la skill `voz-clonada`, que explica cuándo clonar (y cuándo no), cómo preparar la muestra, qué motor conviene en cada equipo y cómo encadenar el audio con las duraciones y los subtítulos del cómic.
 
 ## Licencia
 

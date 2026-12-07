@@ -1683,6 +1683,58 @@
         "notes": "Configura el proyecto activo tras instalar; habla con clangd/pyright/phpactor según el lenguaje."
       },
       "verified": "2026-12-04"
+    },
+    {
+      "id": "voice-forge",
+      "name": {
+        "es": "voice-forge (voz y clonación de voz)"
+      },
+      "summary": {
+        "es": "Genera voz y clona la tuya a partir de audios reales: perfiles de voz reutilizables, síntesis con XTTS local o ElevenLabs, narración de un cómic o webtoon viñeta a viñeta con varios personajes y duraciones reales."
+      },
+      "category": "ia",
+      "tags": [
+        "voz",
+        "clonación-de-voz",
+        "tts",
+        "narración",
+        "audio",
+        "cómic"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "homepage": "https://github.com/Program13CU/skill-harness/tree/main/mcp/voice-forge",
+      "transport": {
+        "type": "stdio",
+        "command": "python",
+        "args": [
+          "-m",
+          "voice_forge.server"
+        ]
+      },
+      "requirements": {
+        "keys": [
+          {
+            "name": "ELEVENLABS_API_KEY",
+            "optional": true,
+            "url": "https://elevenlabs.io/app/settings/api-keys",
+            "notes": "Solo para clonar en la nube con la máxima naturalidad."
+          }
+        ],
+        "software": [
+          {
+            "name": "Python 3.10 o superior",
+            "url": "https://www.python.org/downloads/"
+          },
+          {
+            "name": "voice-forge (paquete Python)",
+            "url": "https://github.com/Program13CU/skill-harness/tree/main/mcp/voice-forge"
+          }
+        ],
+        "notes": "Instalar con: pip install \"voice-forge[ligero] @ git+https://github.com/Program13CU/skill-harness#subdirectory=mcp/voice-forge\". El servidor arranca sin dependencias; los motores se activan aparte. Para clonar en local, el extra [clonacion] (~2,5 GB)."
+      },
+      "verified": "2026-12-06"
     }
   ]
 }

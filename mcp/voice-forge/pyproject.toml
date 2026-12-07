@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-forge"
+version = "1.0.0"
+description = "Motor de voz y clonación de voz para DeepSeek Harness: servidor MCP con síntesis, clonación, historias multivolumen y duraciones reales."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Program13CU" }]
+keywords = ["mcp", "tts", "voice-cloning", "xtts", "edge-tts", "sherpa-onnx", "deepseek-harness"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+# El servidor funciona sin ninguna de estas: solo son motores. Se instalan
+# aparte para no arrastrar 2,5 GB a quien solo quiera narrar.
+dependencies = []
+
+[project.optional-dependencies]
+ligero = ["edge-tts>=7.0", "sherpa-onnx>=1.12", "imageio-ffmpeg>=0.4.9", "soundfile>=0.12"]
+clonacion = ["coqui-tts>=0.25", "soundfile>=0.12"]
+
+[project.scripts]
+voice-forge = "voice_forge.server:main"
+
+[project.urls]
+Homepage = "https://github.com/Program13CU/skill-harness"
+Source = "https://github.com/Program13CU/skill-harness/tree/main/mcp/voice-forge"
+
+[tool.setuptools]
+packages = ["voice_forge", "voice_forge.engines"]
