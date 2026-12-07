@@ -32,6 +32,9 @@ Lo que esto significa en la práctica:
 
 - Los tres motores ligeros van **más rápido que el tiempo real**: una viñeta de
   4 s se produce en 1-2 s. 30 viñetas, en un par de minutos.
+- **En edge, cada llamada paga 3-5 s fijos de conexión** con el servicio: por eso
+  el mismo texto corto da 0,63x y 0,83x en dos mediciones, y un párrafo largo da
+  0,31x. En una historia de 15 viñetas cortas, cuenta 1-2 minutos en total.
 - **edge es el mejor por MB**: ~3 MB de paquete, la voz más natural de los tres
   y decenas de variantes de español. Su límite es que necesita conexión.
 - **piper** es el mejor sin conexión: 64 MB por voz y 0,43x. Suena a locutor de
