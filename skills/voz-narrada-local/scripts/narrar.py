@@ -39,8 +39,17 @@ ANCHO_MUESTRA = 2            # 16 bits
 # ── Utilidades de audio (biblioteca estandar) ────────────────────────────────
 
 def duracion_wav(ruta: Path) -> float:
+    """Duracion en segundos. Avisa claro si el motor dejo el wav vacio."""
     with wave.open(str(ruta), "rb") as w:
-        return w.getnframes() / float(w.getframerate())
+        hz = w.getframerate()
+        if hz <= 0 or w.getnframes() <= 0:
+            raise SystemExit(
+                f"{ruta.name}: el motor genero un wav vacio (frecuencia {hz}, cuadros {w.getnframes()}). "
+                "Suele pasar cuando la voz necesita un frontend fonetico que el motor no trae: "
+                "prueba con --motor piper, o comprueba que la carpeta del modelo tiene tokens.txt, "
+                "espeak-ng-data y el .onnx.json."
+            )
+        return w.getnframes() / float(hz)
 
 
 def escribir_silencio(ruta: Path, segundos: float, hz: int = SILENCIO_HZ) -> None:

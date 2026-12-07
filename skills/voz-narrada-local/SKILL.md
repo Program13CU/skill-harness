@@ -41,6 +41,30 @@ Los modelos de voz son **uno por idioma y variante** (no es lo mismo español de
 - La traducción se hace **sobre el texto escrito**, nunca sobre el audio ya generado: voz y subtítulos salen del mismo guión traducido, o se desincronizan.
 - El **modelo manda**: si no hay una voz decente para el idioma o la variante pedida, dilo antes de empezar y ofrece alternativas (otra variante, otro motor o subtítulos sin voz).
 - Adapta el texto al **oído** del idioma de salida: el español necesita más palabras que el inglés o el japonés para decir lo mismo, y eso cambia la duración. Cuenta palabras por minuto en el idioma de destino, no en el de origen.
+
+## Cuando el motor local no arranca
+
+Las tres averías que aparecen de verdad, con su síntoma y su salida:
+
+| Síntoma | Causa | Salida |
+|---|---|---|
+| WAV de 0 bytes y el error `phoneme_codepoints is empty, no lexicon, and no frontend available` | El paquete de `sherpa-onnx` no se compiló con espeak-ng, y las voces Piper de español lo necesitan para pasar el texto a fonemas | Cambia de motor |
+| `piper.exe` termina con el código `-1073740791` (`0xC0000409`) | El binario de Windows de 2023 crashea con algunos modelos y con el `onnxruntime` que trae | Cambia de motor |
+| La voz existe pero suena a otro país | Se eligió la variante equivocada | Elige otra voz del mismo idioma |
+
+**Salida práctica: `edge-tts`.** Es gratis, no pide clave y trae voces de muchos países y variantes, incluidas `es-CU`, `es-MX`, `es-AR`, `es-CO` y `es-ES`:
+
+```bash
+python -m pip install edge-tts soundfile numpy
+python -m edge_tts --list-voices        # busca las que empiezan por tu idioma
+python -m edge_tts --voice es-CU-ManuelNeural --text "Hola" --write-media salida.mp3
+```
+
+- Entrega **MP3**: para el resto del flujo (medir duraciones, unir bloques, montar) conviértelo a WAV con `soundfile`, que trae la biblioteca necesaria en el propio paquete.
+- Necesita red. Si el encargo es sin conexión, `espeak-ng` siempre funciona pero suena robótico: úsalo solo para una maqueta de tiempos.
+- En Windows, `System.Speech` (SAPI) es el último recurso: solo hay voces instaladas si el idioma está en el sistema.
+
+Lo que no hay que hacer: seguir peleándose con el motor cuando el error dice que le falta un frontend. Se cambia de motor y se sigue.
 - Si el idioma de salida coincide con el del material, dilo y no traduzcas: revisa solo la puntuación y las pausas.
 
 ## Instalación
