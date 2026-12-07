@@ -109,6 +109,15 @@ def t_voice_engines(_: dict) -> dict:
         "listos_para_narrar": listos_narrar,
         "listos_para_clonar": listos_clonar,
         "recomendado": recomendacion,
+        "via_ligera": {
+            "recomendado": "edge",
+            "peso": "~3 MB (paquete edge-tts), sin clave y sin cuenta",
+            "alternativa_sin_conexion": "piper (64 MB por voz)",
+            "respaldo": "sapi (0 MB, voz plana)",
+            "clonar_es_opcional": True,
+            "nota": ("Si no necesitas que suene a ti, no instales nada pesado: edge narra "
+                     "con voces neuronales en español y va más rápido que el tiempo real."),
+        },
         "siguiente_paso": siguiente,
     }
 

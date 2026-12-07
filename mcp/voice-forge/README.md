@@ -11,6 +11,21 @@ Nace para emparejarse con las skills `comic-manga-creacion`,
 salida es el mismo que ya consumen esos flujos, así que se puede sustituir el
 motor de voz sin tocar el montaje ni los subtítulos.
 
+## Lo más ligero que funciona
+
+Si solo necesitas narrar (no clonar tu voz), **no instales nada pesado**:
+
+| Opción | Peso | Red | Factor medido |
+|---|---|---|---|
+| `edge` | ~3 MB (paquete pip) | sí | 0,31x |
+| `piper` | 64 MB por voz | no | 0,43x |
+| `sapi` | 0 MB | no | 0,18x |
+
+`edge` es la opción por defecto: gratis, sin clave, sin cuenta y con unas 40
+variantes de español (España, México, Argentina, Colombia, Chile, Perú…).
+`piper` es la misma idea sin conexión. La clonación de tu voz es **opcional**:
+solo cuando el timbre es el requisito.
+
 ## Qué resuelve
 
 | Problema | Herramienta |
@@ -42,9 +57,11 @@ nada: queda como no disponible y se explica qué falta.
 Medido en la máquina donde se desarrolló (AMD Ryzen de 8 hilos, Radeon Vega 8
 integrada, 7,4 GB de RAM, sin CUDA, Python 3.13):
 
-- `edge`, `sapi` y `piper` funcionan ya, sin GPU. `sherpa-onnx` instalado desde
-  PyPI en Windows **no puede usar voces Piper** (sus ruedas se compilan sin
-  espeak-ng y la síntesis devuelve 0 muestras); para lo mismo, usa `piper`.
+- `edge`, `sapi` y `piper` funcionan ya, sin GPU, y los tres van **más rápido que
+  el tiempo real** (0,31x, 0,18x y 0,43x medidos con un párrafo de 14 s de audio).
+  `sherpa-onnx` instalado desde PyPI en Windows **no puede usar voces Piper**
+  (sus ruedas se compilan sin espeak-ng y la síntesis devuelve 0 muestras); para
+  lo mismo, usa `piper`.
 - **La clonación local funciona, pero es lenta**: XTTS v2 en CPU genera a un
   ritmo de 2-6 veces el tiempo real. Una frase de 8 s puede tardar 20-50 s.
   Para 15-20 viñetas es asumible; para un audiolibro, no.

@@ -1,6 +1,6 @@
 ---
 name: voz-clonada
-description: "Clona tu voz a partir de audios reales y úsala para narrar, doblar o poner voz a tus proyectos: crea el perfil de voz, comprueba que suena natural, habla con esa voz y narra una historia de cómic, manga o webtoon con varios personajes y duraciones reales. Úsala cuando pidan 'clona mi voz', 'quiero que suene como yo', 'usa mi voz para narrar', 'pon voz a mi cómic con mi timbre', 'voz en off con mi voz', 'voice cloning', 'text to speech con mi propia voz' o 'que la narración suene a mí'. No la uses para texto a voz sin clonar —eso es voz-narrada-local—, ni para montar el vídeo —webtoon-a-video-narrado—, ni para música y efectos —media-use—."
+description: "Pone voz a tus proyectos con voces naturales ya establecidas —las neuronales de Edge, gratis y sin instalar nada— y clona la tuya solo si de verdad hace falta: elige motor y voz, comprueba cómo suena, produce la narración de un cómic, manga o webtoon viñeta a viñeta con varios personajes y devuelve las duraciones reales y los subtítulos. Úsala cuando pidan 'pon voz a mi cómic', 'voz en off', 'narración natural', 'lee esto en voz alta', 'text to speech', 'una voz que suene humana', 'clona mi voz' o 'que la narración suene a mí'. No la uses para montar el vídeo —eso es webtoon-a-video-narrado— ni para música y efectos —media-use—; para TTS local sin clonar, voz-narrada-local."
 category: ia
 tags: ["voz", "clonacion-de-voz", "tts", "narracion", "doblaje", "xtts", "elevenlabs", "comic", "manga", "audio"]
 whenToUse: "Clonar una voz desde muestras de audio, guardarla como perfil reutilizable, generar locución con ese timbre y producir la narración multivolumen de un cómic, manga o webtoon. Elígela cuando importe que la voz sea la del usuario; para TTS corriente sin clonar, usa voz-narrada-local."
@@ -37,16 +37,28 @@ Y cuándo **no**:
 permiso escrito. La clonación de voz es dato biométrico en varias
 jurisdicciones y el resultado puede ser indistinguible de la persona real.
 
-## Qué motor elegir
+## Voces ya hechas (vía ligera) o clonar la tuya
 
-| Motor | Clona | Necesita | Naturalidad | Cuándo |
-|---|---|---|---|---|
-| elevenlabs | sí | clave y plan de pago, internet | máxima | Cuando la naturalidad es lo primero y el presupuesto lo permite |
-| xtts | sí | ~2,5 GB instalados, CPU basta | alta | Cuando la voz **no puede salir del equipo** |
-| edge | no | internet, sin clave | alta | Narración con muchas variantes de español, gratis |
-| piper | no | una voz ONNX (~64 MB), sin red | media | Texto largo, offline, rápido en CPU; el local que funciona en Windows |
-| sherpa | no | una voz ONNX, sin red | media | Solo voces con léxico propio: en Windows no fonemiza las de Piper |
-| sapi | no | Windows, nada más | baja | Respaldo sin internet ni instalación |
+**Lo primero: si no necesitas que suene a ti, no instales nada.** Las voces
+neuronales de Edge son gratuitas, sin clave y con decenas de variantes de
+español; suenan naturales y no pesan. Ese es el camino corto para casi todo.
+
+| Vía | Motor | Peso | Red | Naturalidad | Medido |
+|---|---|---|---|---|---|
+| Voces ya hechas | edge | ~3 MB (paquete pip) | sí | alta | 14,2 s de audio en 4,5 s (0,31x) |
+| Voces ya hechas | piper | 64 MB por voz | no | media | 13,8 s en 5,9 s (0,43x) |
+| Voces ya hechas | sapi | 0 MB | no | baja | 13,2 s en 2,4 s (0,18x) |
+| Tu propia voz | xtts | ~2,5 GB | no | alta | no medido aquí (CPU: 2-6x) |
+| Tu propia voz | elevenlabs | 0 MB | sí | máxima | no medido (de pago) |
+
+- **Empieza por `edge`**: es lo más natural por MB que hay en español y no
+  requiere cuenta. Sirve para narración, para doblar y para probar ritmos.
+- **`piper`** es la alternativa sin conexión: una voz de 64 MB y a correr.
+  Suena a locutor de informativo, no a actor.
+- **`sapi`** es el respaldo: cero instalación, voz plana.
+- **Clonar tu voz** solo cuando el timbre sea el requisito (una marca personal,
+  un audiolibro tuyo, un personaje que ya tiene voz). Ahí sí: `xtts` en local
+  (2,5 GB, lento en CPU) o `elevenlabs` (de pago, inmediato).
 
 Empieza siempre por `voice_engines`: dice qué está listo **en este equipo** y qué
 falta en cada caso. Un motor sin dependencias no rompe nada: aparece como no
@@ -57,30 +69,44 @@ Detalle de licencias, latencias medidas y comparativa de naturalidad:
 
 ## El flujo
 
+**Voz ya hecha** (el caso normal, sin instalar nada):
+
 ```text
-1. voice_engines                     → ¿qué motor puedo usar aquí?
-2. voice_clone(nombre, muestras)     → perfil de voz clonada
-3. voice_preview(perfil)             → ¿suena natural? escúchala antes de producir
-4. voice_speak / voice_story         → el audio de verdad
-5. duraciones reales + subtítulos    → montaje y sincronía
+1. voice_engines                    → ¿qué motor está listo en este equipo?
+2. voice_list(motor="edge")         → elige la voz: variante del público
+3. voice_preview(motor, voz)        → escúchala antes de producir nada
+4. voice_story(guion, voz)          → el audio de la historia
+5. duraciones + subtítulos          → montaje y sincronía
 ```
 
-0. **Comprueba los derechos** de la voz antes de clonarla. Si no es tuya y no
-   hay permiso, para y dilo.
-1. **Prepara la muestra** (ver la sección siguiente). Sin una muestra limpia, el
-   clon sale inestable y ninguna herramienta lo arregla después.
-2. **Crea el perfil**:
+**Con tu voz clonada** (solo si el timbre es el requisito):
+
+```text
+1. voice_engines                    → ¿hay motor de clonación listo?
+2. voice_clone(nombre, muestras)    → perfil de voz reutilizable
+3. voice_preview(perfil)            → ¿suena natural? insiste aquí
+4. voice_story(guion, perfiles)     → el audio de la historia
+5. duraciones + subtítulos          → montaje y sincronía
+```
+
+Pasos:
+
+0. **Si vas a clonar, comprueba los derechos** de la voz. Si no es tuya y no hay
+   permiso escrito, para y dilo.
+1. **Elige la voz** con `voice_list(motor="edge")`: fija la variante del público
+   (España, México, Argentina…) antes de grabar nada. Una voz neutra no es
+   neutra para nadie.
+2. **Si clonas, prepara la muestra** (ver la sección siguiente): sin una muestra
+   limpia el clon sale inestable y ninguna herramienta lo arregla después.
    ```text
    voice_clone(nombre="mi-voz", muestras=["C:/audio/voz1.wav", "C:/audio/voz2.wav"])
    ```
-   Devuelve el perfil con su motor, su idioma y los segundos de referencia.
 3. **Escucha una muestra corta** antes de gastar tiempo o dinero:
    ```text
    voice_preview(perfil="mi-voz", texto="Hay algo bajo el agua que no debería estar ahí.")
    ```
-4. **Produce**. Dos caminos:
-   - Texto suelto: `voice_speak(texto="…", perfil="mi-voz", formato="wav")`.
-   - Historia por viñetas: `voice_story(guion=[…], out="…", perfiles={…})`.
+4. **Produce**. Texto suelto con `voice_speak`; historia por viñetas con
+   `voice_story`, que acepta una voz distinta por personaje.
 5. **Monta con las duraciones medidas**, nunca con estimaciones: el JSON de
    salida trae la duración real de cada bloque y los subtítulos ya calculados.
 
@@ -88,8 +114,9 @@ Detalle de licencias, latencias medidas y comparativa de naturalidad:
 
 ```bash
 python scripts/voz.py motores
+python scripts/voz.py hablar --motor edge --voz es-MX-DaliaNeural --texto "Hola." --out salida/voz.wav
+python scripts/voz.py historia --guion guion.json --out salida/voz
 python scripts/voz.py clonar --nombre mi-voz --muestra C:/audio/voz1.wav --muestra C:/audio/voz2.wav
-python scripts/voz.py hablar --perfil mi-voz --texto "Hola, soy yo." --out salida/voz.wav
 python scripts/voz.py historia --guion guion.json --out salida/voz --perfil narrador=mi-voz
 ```
 

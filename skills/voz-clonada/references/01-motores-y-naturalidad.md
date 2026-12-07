@@ -16,23 +16,28 @@ audio). Escucha en ese orden y decide con el oído.
 ## Latencias medidas de verdad
 
 Equipo de referencia: 8 hilos de CPU, gráfica integrada sin CUDA, 7,4 GB de RAM,
-Python 3.13, Windows.
+Python 3.13, Windows. Texto de prueba: un párrafo real de 40 palabras
+(13-14 s de audio), que es lo que mide de verdad, no una frase de dos segundos.
 
-| Motor | Audio | Tiempo | Factor | Verificado |
-|---|---|---|---|---|
-| edge | 8,83 s | 5,3 s | 0,60x | sí, medido |
-| sapi | 9,00 s | 2,9 s | 0,33x | sí, medido |
-| piper | 4,67 s | 3,8 s | 0,81x | sí, medido (incluye ~3 s de carga del modelo: en textos cortos el factor sube a 1,76x) |
-| sherpa | 0,00 s | 5,4 s | — | **no sirve en Windows**: sin espeak-ng devuelve 0 muestras |
-| xtts | — | — | 2-6x esperado en CPU | **no medido**: requiere torch y el modelo (2,5 GB) |
-| elevenlabs | — | — | depende de la red | **no medido**: requiere clave |
+| Motor | Audio | Tiempo | Factor | Peso instalado | Verificado |
+|---|---|---|---|---|---|
+| edge | 14,23 s | 4,5 s | 0,31x | ~3 MB (paquete pip) | sí, medido |
+| piper | 13,75 s | 5,9 s | 0,43x | 64 MB por voz | sí, medido |
+| sapi | 13,18 s | 2,4 s | 0,18x | 0 MB | sí, medido |
+| sherpa | 0,00 s | 5,4 s | — | 64 MB por voz | **no sirve en Windows**: sin espeak-ng devuelve 0 muestras |
+| xtts | — | — | 2-6x esperado en CPU | ~2,5 GB | **no medido**: requiere torch y el modelo |
+| elevenlabs | — | — | depende de la red | 0 MB | **no medido**: requiere clave |
 
 Lo que esto significa en la práctica:
 
-- Con edge o sapi, producir 30 viñetas es cuestión de minutos.
-- Con piper, el coste ronda el tiempo real (0,8-1,8x según lo largo que sea el
-  texto, porque la carga del modelo son ~3 s fijos) y la voz suena a locutor:
-  sirve para narrar mucho texto sin conexión, no para clonar.
+- Los tres motores ligeros van **más rápido que el tiempo real**: una viñeta de
+  4 s se produce en 1-2 s. 30 viñetas, en un par de minutos.
+- **edge es el mejor por MB**: ~3 MB de paquete, la voz más natural de los tres
+  y decenas de variantes de español. Su límite es que necesita conexión.
+- **piper** es el mejor sin conexión: 64 MB por voz y 0,43x. Suena a locutor de
+  informativo, correcto pero sin interpretación.
+- **sapi** es el respaldo: 0 MB, rapidísimo y plano. Sirve para medir ritmos y
+  duraciones antes de tener la voz definitiva.
 - Con xtts en CPU, una viñeta de 6 s puede tardar entre 12 y 36 s: 30 viñetas
   son entre 6 y 18 minutos de cálculo, más la carga inicial del modelo.
 - Con elevenlabs la latencia es de red y suele ser menor que xtts, pero hay
