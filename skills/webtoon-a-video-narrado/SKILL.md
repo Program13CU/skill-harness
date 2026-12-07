@@ -120,10 +120,17 @@ Reglas de lectura que el script aplica y tú debes verificar:
 
 ### Fase 3: leer la obra
 
-- Si hay texto extraíble: `pdftotext` o PyMuPDF (`page.get_text()`), y guarda el bruto en `trabajo/texto/`.
-- Si no: OCR por viñeta (Tesseract con `-l jpn` o `-l spa`; el japonés necesita el paquete de idioma). Como último recurso, lee tú mismo las imágenes.
+**Primero, el texto por página. Nunca narres a ciegas.** El orden de búsqueda, de mejor a peor:
+
+1. **Ficheros de traducción de la obra**: muchas obras libres publican el texto de cada viñeta por idioma en su repositorio (por ejemplo `lang/<idioma>/ep<NN>_<idioma>_transcript.md`), con el diálogo, los rótulos y hasta los números de una página concreta. Es la fuente exacta y la única que permite decir **qué se lee en cada página**.
+2. **Texto del PDF**: si el PDF trae texto seleccionable, `pdftotext` o PyMuPDF (`page.get_text()`).
+3. **OCR por viñeta**: Tesseract con el idioma del material (`-l jpn`, `-l spa`); el japonés necesita su paquete de idioma.
+
+Y una advertencia que cuesta un vídeo entero: **el guion técnico no es el texto de la obra**. Sirve para entender la acción, no para copiar el diálogo ni para ordenar la narración; la traducción final cambia nombres, hechizos y remates. Si no tienes el texto por página y no puedes leer las imágenes, **dilo antes de producir** en lugar de repartir la narración por el orden del guion: saldrá desincronizada y con textos que no coinciden con la voz.
+
 - Separa lo que es **diálogo** de lo que es **rótulo de narrador** y de lo que es **onomatopeya**. La onomatopeya no se narra: se convierte en efecto de sonido o en texto en pantalla.
 - Anota **quién habla** en cada bocadillo. Si no se puede saber, narra en tercera persona y no pongas voz a nadie.
+- Antes de montar, **cuadra la narración contra las páginas una por una**: cada bloque, con su página, y una comprobación de que lo que se narra se ve o se lee en esa página. Una página de créditos no lleva narración de la historia.
 
 ### Fase 4: escribir la narración
 
@@ -260,6 +267,9 @@ ffmpeg -f concat -safe 0 -i planos.txt -i voz.wav -c:v copy -c:a aac -b:a 192k -
 - **Zoom que se come el encuadre**: personaje decapitado por un `transform-origin` centrado.
 - **Movimiento perpetuo**: sin planos quietos, el movimiento deja de comunicar.
 - **Deformar la viñeta** para llenar el 9:16: se recorta o se compone con fondo, nunca se estira.
+- **Igualar la música y la voz a ojo**: sin medidor, la voz queda por debajo del ambiente.
+- **`-shortest` con audio más corto que el vídeo**: corta la tarjeta de créditos final y el vídeo acaba antes de tiempo. Si la voz dura menos que el montaje, rellena con `-af apad` para que el audio llegue al final; si no, el cierre desaparece.
+- **Narrar desde el guion técnico**: reparte la narración por lo que dice el guion de producción y sale desincronizada y con textos que no coinciden con las viñetas. El texto por página, siempre.
 - **Ignorar los derechos**: publicar scanlations. Pregunta antes.
 
 ## Checklist antes de entregar

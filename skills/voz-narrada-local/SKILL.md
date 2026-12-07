@@ -41,6 +41,7 @@ Los modelos de voz son **uno por idioma y variante** (no es lo mismo español de
 - La traducción se hace **sobre el texto escrito**, nunca sobre el audio ya generado: voz y subtítulos salen del mismo guión traducido, o se desincronizan.
 - El **modelo manda**: si no hay una voz decente para el idioma o la variante pedida, dilo antes de empezar y ofrece alternativas (otra variante, otro motor o subtítulos sin voz).
 - Adapta el texto al **oído** del idioma de salida: el español necesita más palabras que el inglés o el japonés para decir lo mismo, y eso cambia la duración. Cuenta palabras por minuto en el idioma de destino, no en el de origen.
+- Si el idioma de salida coincide con el del material, dilo y no traduzcas nada: revisa solo la puntuación y las pausas.
 
 ## Cuando el motor local no arranca
 
@@ -65,7 +66,43 @@ python -m edge_tts --voice es-CU-ManuelNeural --text "Hola" --write-media salida
 - En Windows, `System.Speech` (SAPI) es el último recurso: solo hay voces instaladas si el idioma está en el sistema.
 
 Lo que no hay que hacer: seguir peleándose con el motor cuando el error dice que le falta un frontend. Se cambia de motor y se sigue.
-- Si el idioma de salida coincide con el del material, dilo y no traduzcas: revisa solo la puntuación y las pausas.
+
+## Varios personajes: reparto de voces
+
+Cuando la historia tiene diálogo, no se usa una sola voz en off: se reparte **una voz por personaje** y se mezclan.
+
+| Caso | Qué usar |
+|---|---|
+| Narración en tercera persona | Una voz de narrador, la misma en toda la pieza |
+| Diálogo entre personajes | Una voz distinta por personaje, con `reparto.py` |
+| Secundario que dice dos frases | Voz distinta del narrador, aunque comparta la de otro secundario |
+| Dos personajes que hablan entre sí | **Nunca la misma voz**: es lo que hace imposible seguir el diálogo |
+
+Reglas de reparto:
+
+- **Contraste antes que realismo**: lo que importa es que se distingan. Alterna género y país dentro del mismo idioma antes de tocar el tono.
+- **Un mundo, un acento**: si la historia ocurre en un sitio, todos los personajes comparten variante; el acento distinto se reserva para el forastero.
+- Los ajustes finos (`rate`, `pitch`, `volumen`) separan voces parecidas, pero **no sustituyen** a una voz distinta.
+- El **narrador es un personaje más**: dale su propia voz y no la reutilices.
+- Deja el reparto por escrito (`reparto_usado.json`) para poder regenerar una línea suelta sin cambiar el resto.
+
+```bash
+# 1) Mira qué voces hay por idioma, género y país.
+python -m edge_tts --list-voices
+
+# 2) Escribe el reparto: una entrada por personaje.
+#    {
+#      "Narrador": { "voz": "es-ES-AlvaroNeural" },
+#      "Pimienta": { "voz": "es-CU-BelkysNeural", "rate": "+4%" },
+#      "Rey":      { "voz": "es-CU-ManuelNeural", "rate": "-4%" },
+#      "Orco":     { "voz": "es-MX-JorgeNeural", "pitch": "-20Hz" }
+#    }
+# 3) Escribe el guion línea a línea, con su panel para el montaje.
+# 4) Locución con una voz por personaje:
+python skills/voz-narrada-local/scripts/reparto.py --guion guion.json --reparto reparto.json --out trabajo/voz
+```
+
+`reparto.py` deja **un WAV por línea** con su pausa, `dialogo.wav` con todo unido y `reparto_con_duraciones.json` con las duraciones **medidas** y el personaje y la voz de cada línea. Ese archivo lo lee tal cual `narracion_a_srt.py`, así que subtítulos y montaje siguen saliendo del mismo texto.
 
 ## Instalación
 
