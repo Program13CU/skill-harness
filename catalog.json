@@ -236,6 +236,15 @@
       "description": {
         "es": "Operación y economía de cada tipo de negocio: gastronomía, comercio, servicios, industria y agro."
       }
+    },
+    {
+      "id": "idiomas",
+      "title": {
+        "es": "Idiomas y traducción"
+      },
+      "description": {
+        "es": "Traducción e interpretación entre idiomas, criterio de estilo y control de calidad."
+      }
     }
   ],
   "skills": [
@@ -10568,6 +10577,77 @@
       },
       "files": [
         "SKILL.md"
+      ]
+    },
+    {
+      "id": "traduccion-profesional",
+      "name": {
+        "es": "Traducción profesional: japonés, chino, ruso, inglés, alemán y francés"
+      },
+      "summary": {
+        "es": "Traduce con criterio profesional textos, cómic, manga, webtoon, subtítulos, doblaje, documentación técnica y correspondencia entre japonés, chino, ruso, inglés, alemán y francés, en cualquier dirección y hacia español latino o de España. Cierra idioma de destino, variante, registro, soporte y glosario antes de tocar el original, y aplica lectura completa, glosario, borrador por bloques, relectura contra el original y control de calidad. Úsala cuando digan 'tradúceme esto', 'está en japonés y lo quiero en español', 'traduce este manga', 'cómo se dice esto en ruso', 'adáptame estos diálogos' o 'necesito subtítulos en inglés'; la producción posterior la hacen las skills de destino."
+      },
+      "category": "idiomas",
+      "tags": [
+        "traduccion",
+        "idiomas",
+        "localizacion",
+        "subtitulos",
+        "doblaje",
+        "manga",
+        "glosario",
+        "japones",
+        "ruso"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/traduccion-profesional",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "voz-clonada",
+      "name": {
+        "es": "Voz clonada: que suene a ti"
+      },
+      "summary": {
+        "es": "Clona tu voz a partir de audios reales y úsala para narrar, doblar o poner voz a tus proyectos: crea el perfil de voz, comprueba que suena natural, habla con esa voz y narra una historia de cómic, manga o webtoon con varios personajes y duraciones reales. Úsala cuando pidan 'clona mi voz', 'quiero que suene como yo', 'usa mi voz para narrar', 'pon voz a mi cómic con mi timbre', 'voz en off con mi voz', 'voice cloning', 'text to speech con mi propia voz' o 'que la narración suene a mí'. No la uses para texto a voz sin clonar —eso es voz-narrada-local—, ni para montar el vídeo —webtoon-a-video-narrado—, ni para música y efectos —media-use—."
+      },
+      "category": "ia",
+      "tags": [
+        "voz",
+        "clonacion-de-voz",
+        "tts",
+        "narracion",
+        "doblaje",
+        "xtts",
+        "elevenlabs",
+        "comic",
+        "manga",
+        "audio"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/voz-clonada",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md",
+        "references/01-motores-y-naturalidad.md",
+        "references/02-guion-multipersonaje.md",
+        "references/03-problemas-y-verificacion.md",
+        "scripts/voz.py"
       ]
     }
   ]

@@ -58,6 +58,11 @@ const CATEGORIAS_NUEVAS = [
     title: { es: 'Negocios por sector' },
     description: { es: 'Operación y economía de cada tipo de negocio: gastronomía, comercio, servicios, industria y agro.' },
   },
+  {
+    id: 'idiomas',
+    title: { es: 'Idiomas y traducción' },
+    description: { es: 'Traducción e interpretación entre idiomas, criterio de estilo y control de calidad.' },
+  },
 ];
 
 /**

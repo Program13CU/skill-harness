@@ -13,22 +13,31 @@ tags: ["cómic", "manga", "viñetas", "guion-gráfico", "divulgación", "bocadil
 - Hay que planificar el guion gráfico antes de dibujar o antes de generar imágenes.
 - Hay que maquetar viñetas ya generadas, rotular bocadillos y exportar la página.
 
-Esta skill produce **la página dibujada**. Para inventar la historia, **historias-creativas**; para llevar un cómic o webtoon a vídeo narrado, **webtoon-a-video-narrado**; para los recursos gráficos sueltos, **iconos-e-imagenes**.
+Esta skill produce **la página dibujada**. Para inventar la historia, **historias-creativas**; para llevar un cómic o webtoon a vídeo narrado, **webtoon-a-video-narrado**; para ponerle voz propia o clonada, **voz-clonada**; para los recursos gráficos sueltos, **iconos-e-imagenes**.
 
 ## Antes de dibujar: el brief mínimo
 
 | Dato | Ejemplo | Si falta |
 |---|---|---|
 | Tema o historia | por qué el mar parece azul | propone un ángulo concreto y decláralo |
+| Idioma del material de origen | japonés, chino, inglés, o «es original» | si no hay material previo, dilo: no hay nada que traducir |
+| Idioma y variante de salida | español latino, español de España, inglés | el tuyo, declarado como suposición |
 | Formato y extensión | una página de 6 viñetas, tira de 4, álbum de 12 páginas | propone el mínimo que cierre el tema |
 | Estilo visual | línea clara, manga shonen, tinta y aguada, minimalista | propone uno y muéstralo en la viñeta 1 |
 | Tono | neutro, cálido, dramático, acción, vintage | asume neutro |
 | Público | infantil, juvenil, adulto | ajusta lenguaje y violencia |
-| Idioma de los textos | español | el tuyo, salvo que la fuente esté en otro |
 | Quién dibuja | genera la IA / aporta la persona / mixto | genera las imágenes y dilo |
 | Personajes recurrentes | nombre, edad, aspecto | ficha mínima cerrada antes de la viñeta 1 |
 
-Si falta un dato, no lo inventes en silencio: propón una opción, marca que es una suposición y sigue. **No empieces a dibujar sin formato, estilo y tono decididos.**
+Si falta un dato, no lo inventes en silencio: propón una opción, marca que es una suposición y sigue. **No empieces a dibujar sin formato, estilo, tono e idioma de salida decididos.**
+
+### Idioma de salida, obligatorio
+
+- Fija **siempre** el idioma de salida y su variante antes de la viñeta 1: es el idioma de los bocadillos, los rótulos, la narración y la cartelería.
+- Si el material de origen (una obra, un guion o un texto que te dan) está en **otro idioma**, la traducción es parte del trabajo: pasa por **traduccion-profesional** (japonés, chino, ruso, inglés, alemán y francés) y **respeta la trama** —glosario cerrado de nombres y términos, honoríficos y juegos de palabras adaptados buscando el mismo efecto, y referencias culturales explicadas o adaptadas sin romper la escena—.
+- Cuenta los caracteres antes de maquetar: un bocadillo que en el original cabe en coreano puede no caber en español. Se ajusta el texto al hueco, no el hueco al texto.
+- Nada de traducción automática sin revisión: en un cómic el error queda impreso y a la vista.
+- Si el idioma de salida coincide con el del material, dilo y no traduzcas nada.
 
 ## Viñeta, tira y página
 - **Viñeta**: unidad de imagen. Una idea por viñeta.
@@ -185,6 +194,7 @@ Referencias rápidas: A4 a 300 ppp son 2480 x 3508 px; B5 a 300 ppp son 2150 x 3
 ## Continuar el trabajo
 - Inventar o arreglar la historia antes de dibujarla: **historias-creativas**.
 - Llevar el cómic o el webtoon a vídeo narrado: **webtoon-a-video-narrado**.
+- Narrarlo con tu propia voz clonada o con un reparto de voces: **voz-clonada**.
 - Fabricar iconos, viñetas sueltas y recursos gráficos: **iconos-e-imagenes**.
 - Montar la pieza en vídeo, con formato y duración por plataforma: **creacion-de-video**.
 - Producir y renderizar el resultado con HyperFrames: **usar-hyperframes**.

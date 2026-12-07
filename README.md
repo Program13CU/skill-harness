@@ -94,7 +94,7 @@ Las cuatro provienen de **Joel Lewis** (`JoelLewis/finance_skills`, MIT) y se di
 
 ## Packs temáticos propios
 
-Además del catálogo financiero, el repositorio incluye **241 skills propias** que cubren oficios técnicos completos. Están escritas en español y son **portables**: ninguna asume rutas, versiones ni un sistema operativo concreto, y ninguna depende de Docker.
+Además del catálogo financiero, el repositorio incluye **242 skills propias** que cubren oficios técnicos completos. Están escritas en español y son **portables**: ninguna asume rutas, versiones ni un sistema operativo concreto, y ninguna depende de Docker.
 
 | Categoría | Skills | Contenido |
 |---|---|---|
@@ -113,10 +113,15 @@ Además del catálogo financiero, el repositorio incluye **241 skills propias** 
 | `desarrollo-movil` | 10 | App Inventor, B4A, iOS nativo, Android nativo, Firebase y pruebas de móvil |
 | `web3-cripto` | 12 | Criptomonedas, web3, tokens, Hardhat, viem, Nethereum, gas y RPC |
 | `marketing` | 14 | Redes sociales, automatización, APIs no oficiales, SEO técnico, redacción, marca, email y segmentación |
+| `idiomas` | 1 | **Traducción profesional** entre japonés, chino, ruso, inglés, alemán y francés: brief con idioma de destino y variante, ficha de trampas por idioma, traducción de cómic y manga, subtítulos y doblaje, glosario y control de calidad |
 
 ### Cómo se encadenan
 
 `estudios-factibilidad-inversiones` es la puerta de entrada cuando hay que decidir si un proyecto se hace: aporta el método financiero (CAPEX, OPEX, capital de trabajo, flujo de caja, VAN, TIR, payback, DSCR, sensibilidad y escenarios) y **carga la skill del sector** que corresponda —`negocio-restaurantes`, `negocio-hosteleria`, `negocio-construccion`, `negocio-agropecuario`…— y la técnica (`energia-solar-fotovoltaica`, `electricidad-instalaciones`, `baterias-y-bms`, `sistemas-fuera-de-red`) para sacar de ahí las cifras reales de inversión, costes y ratios en lugar de inventarlas. La tabla de orquestación completa, con 26 destinos, está dentro de la propia skill.
+
+### Idioma de salida: siempre se fija antes de producir
+
+El material de partida (manga, manhwa, webtoon, cómic, una novela o un guion ajeno) casi nunca está en el idioma del público. Por eso **`webtoon-a-video-narrado`, `comic-manga-creacion`, `voz-narrada-local` y `historias-creativas` exigen cerrar el idioma y la variante de salida antes de empezar**, y cuando el original está en otro idioma mandan la traducción a **`traduccion-profesional`** (japonés, chino, ruso, inglés, alemán y francés), que trabaja con glosario cerrado y respeta la trama: nombres y términos fijados una vez, honoríficos y juegos de palabras adaptados buscando el mismo efecto, y referencias culturales explicadas o adaptadas sin romper la escena. Nada de traducción automática sin revisión, y si el idioma coincide con el del material se dice y no se traduce nada.
 
 ### Origen del contenido
 
