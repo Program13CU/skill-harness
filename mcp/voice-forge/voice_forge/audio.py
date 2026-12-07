@@ -101,7 +101,12 @@ def silencio(segundos: float, destino: Path, hz: int = 24000) -> Path:
 
 
 def anadir_silencio(ruta: Path, segundos: float, destino: Path | None = None) -> float:
-    """Añade silencio al final del WAV. Devuelve la duración hablada."""
+    """Añade silencio al final del WAV y devuelve la duración TOTAL resultante.
+
+    Devolver el total (voz + silencio) es el contrato que espera el montaje: la
+    suma de las duraciones del guion tiene que cuadrar con la duración del audio
+    final, o los subtítulos se desincronizan. La parte hablada se mide aparte.
+    """
     ruta = Path(ruta)
     destino = Path(destino) if destino else ruta
     with wave.open(str(ruta), "rb") as w:
@@ -113,7 +118,7 @@ def anadir_silencio(ruta: Path, segundos: float, destino: Path | None = None) ->
         w.setparams(params)
         w.writeframes(cuadros)
         w.writeframes(relleno.tobytes())
-    return hablado
+    return hablado + segundos
 
 
 def reencuadrar_wav(ruta: Path, hz: int = 24000, canales: int = 1, muestras: int = 2) -> Path:

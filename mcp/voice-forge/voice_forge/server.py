@@ -272,24 +272,107 @@ def t_voice_setup(args: dict) -> dict:
 
 # ── guion completo (cómic, webtoon, relato) ─────────────────────────────────
 
-def _srt(bloques: list[dict], destino: Path, maximo: int = 42) -> Path:
+def _envolver(texto: str, maximo: int = 42) -> list[str]:
+    """Parte el texto en líneas de como mucho `maximo` caracteres, por palabras."""
+    lineas: list[str] = []
+    actual = ""
+    for palabra in texto.split():
+        if not actual:
+            actual = palabra
+        elif len(actual) + 1 + len(palabra) <= maximo:
+            actual += " " + palabra
+        else:
+            lineas.append(actual)
+            actual = palabra
+    if actual:
+        lineas.append(actual)
+    return lineas
+
+
+def _pantallas_de(texto: str, maximo: int = 42, por_pantalla: int = 2) -> list[str]:
+    """Reparte un texto en pantallas equilibradas de como mucho 2 líneas de 42.
+
+    No se parte por líneas y se agrupan de dos en dos: eso deja huérfana la última
+    palabra («viaje.» sola en pantalla). Se reparte el texto en tantos trozos
+    equilibrados como hagan falta y cada trozo se envuelve en sus líneas.
+    """
+    tope = maximo * por_pantalla
+    if len(texto) <= tope:
+        return ["\n".join(_envolver(texto, maximo))]
+    cuantas = -(-len(texto) // tope)          # techo sin importar math
+    objetivo = len(texto) / cuantas
+    trozos: list[str] = []
+    actual = ""
+    for palabra in texto.split():
+        if actual and len(actual) + 1 + len(palabra) > objetivo and len(trozos) < cuantas - 1:
+            trozos.append(actual)
+            actual = palabra
+        else:
+            actual = f"{actual} {palabra}".strip()
+    if actual:
+        trozos.append(actual)
+    return ["\n".join(_envolver(t, maximo)) for t in trozos]
+
+
+def _repartir(duracion: float, pesos: list[int], minimo: float = 0.8) -> list[float]:
+    """Reparte una duración entre varias pantallas respetando el mínimo legible.
+
+    El reparto es proporcional al texto, pero si una pantalla se queda por debajo
+    del mínimo se sube y se le quita el tiempo a las que tienen margen. Reescalar
+    al final (que es lo fácil) volvería a bajar del mínimo, que es justo el error
+    que hace que un subtítulo parpadee sin poder leerse.
+    """
+    n = len(pesos)
+    if n == 1:
+        return [duracion]
+    if duracion < minimo * n:          # no cabe el mínimo: a partes iguales
+        return [duracion / n] * n
+    total = sum(pesos) or n
+    tramos = [duracion * p / total for p in pesos]
+    for _ in range(20):
+        cortos = [i for i, t in enumerate(tramos) if t < minimo - 1e-9]
+        if not cortos:
+            break
+        falta = sum(minimo - tramos[i] for i in cortos)
+        for i in cortos:
+            tramos[i] = minimo
+        holgados = [i for i in range(n) if tramos[i] > minimo + 1e-9]
+        margen = sum(tramos[i] - minimo for i in holgados)
+        if margen <= 1e-9:
+            break
+        for i in holgados:
+            tramos[i] -= falta * (tramos[i] - minimo) / margen
+    return tramos
+
+
+def _srt(bloques: list[dict], destino: Path, maximo: int = 42, por_pantalla: int = 2) -> Path:
+    """Escribe los subtítulos del mismo texto y los mismos tiempos que la voz.
+
+    Un bloque con más texto del que cabe en dos líneas de 42 caracteres se parte
+    en varias pantallas consecutivas, repartiendo su duración: así ningún
+    subtítulo incumple el límite ni desaparece antes de poder leerse.
+    """
     def marcas(seg: float) -> str:
         h, resto = divmod(seg, 3600)
         m, s = divmod(resto, 60)
         return f"{int(h):02d}:{int(m):02d}:{s:06.3f}".replace(".", ",")
 
-    lineas, t, n = [], 0.0, 1
+    pantallas: list[tuple[float, float, str]] = []
+    reloj = 0.0
     for b in bloques:
         texto = (b.get("texto") or "").strip()
         dur = float(b.get("duracion") or 0)
-        if texto:
-            if len(texto) > maximo:  # reparto en dos líneas legibles
-                corte = texto.rfind(" ", 0, maximo + 1) or maximo
-                texto = texto[:corte] + "\n" + texto[corte:].strip()
-            lineas.append(f"{n}\n{marcas(t)} --> {marcas(t + dur)}\n{texto}\n")
-            n += 1
-        t += dur
-    destino.write_text("\n".join(lineas), encoding="utf-8")
+        if texto and dur > 0:
+            pantallas_texto = _pantallas_de(texto, maximo, por_pantalla)
+            tramos = _repartir(dur, [len(p) for p in pantallas_texto])
+            inicio = reloj
+            for pantalla, tramo in zip(pantallas_texto, tramos):
+                pantallas.append((inicio, inicio + tramo, pantalla))
+                inicio += tramo
+        reloj += dur
+
+    partes = [f"{i}\n{marcas(a)} --> {marcas(b)}\n{t}\n" for i, (a, b, t) in enumerate(pantallas, start=1)]
+    destino.write_text("\n".join(partes), encoding="utf-8")
     return destino
 
 
@@ -335,10 +418,11 @@ def t_voice_story(args: dict) -> dict:
         motor_usado = None
         if texto:
             perfil = mapa.get(escena.get("hablante") or "")
-            if escena.get("hablante") and not perfil and not escena.get("voz"):
+            voz_escena = escena.get("voz") or args.get("voz")
+            if escena.get("hablante") and not perfil and not voz_escena:
                 avisos.append(
-                    f"e{i:03d}: el hablante {escena['hablante']!r} no está en `perfiles` ni trae "
-                    "`voz`: se usa la voz por defecto del motor."
+                    f"e{i:03d}: el hablante {escena['hablante']!r} no está en `perfiles` ni hay "
+                    "`voz` para él: se usa la voz por defecto del motor."
                 )
             motor = _motor(motor_fijo, perfil=perfil)
             motor_usado = motor.id
