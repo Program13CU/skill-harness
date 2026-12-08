@@ -74,15 +74,17 @@ El material de origen (manga, manhwa, webtoon, comic) **casi nunca está en el i
 ### Fase 1: del PDF a imágenes
 
 ```bash
-# Sin dependencias externas: PyMuPDF renderiza a la resolucion que pidas.
-python -m pip install pymupdf pillow numpy
+# Sin instalar nada: el lector de PDF que ya trae Windows.
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/pdf-a-imagenes.ps1 -Pdf capitulo.pdf -Salida paginas -Escala 2
+
+# Alternativa en Python con PyMuPDF (pip install pymupdf) y control de DPI:
 python skills/webtoon-a-video-narrado/scripts/paneles.py --pdf capitulo.pdf --out trabajo --dpi 170
 ```
 
-- **DPI**: 150-170 para video 1080p; 220 si se va a hacer zoom fuerte sobre una viñeta pequeña.
+- **Resolución**: 150-170 dpi para vídeo 1080p; 220 si se va a hacer zoom fuerte sobre una viñeta pequeña. Con el script de Windows, `-Escala 2` dobla el tamaño de página.
 - Una página de webtoon suele ser **muy alta** (relación 1:8 o más): no la partas en trozos al azar, deja que la segmentación encuentre las viñetas.
 - Guarda siempre una copia de las páginas completas (`trabajo/paginas/`): sirven para comprobar recortes raros.
-- Si el PDF trae texto seleccionable, extráelo antes de renderizar (es más fiable que el OCR).
+- Si el PDF trae texto seleccionable, extráelo antes de renderizar: es más fiable que el OCR.
 
 ### Fase 2: segmentar viñetas
 
@@ -123,8 +125,23 @@ Reglas de lectura que el script aplica y tú debes verificar:
 **Primero, el texto por página. Nunca narres a ciegas.** El orden de búsqueda, de mejor a peor:
 
 1. **Ficheros de traducción de la obra**: muchas obras libres publican el texto de cada viñeta por idioma en su repositorio (por ejemplo `lang/<idioma>/ep<NN>_<idioma>_transcript.md`), con el diálogo, los rótulos y hasta los números de una página concreta. Es la fuente exacta y la única que permite decir **qué se lee en cada página**.
-2. **Texto del PDF**: si el PDF trae texto seleccionable, `pdftotext` o PyMuPDF (`page.get_text()`).
-3. **OCR por viñeta**: Tesseract con el idioma del material (`-l jpn`, `-l spa`); el japonés necesita su paquete de idioma.
+2. **Texto del PDF**: si el PDF trae texto seleccionable, `pdftotext` o PyMuPDF (`page.get_text()`). Aunque el dibujo sea una imagen, conviene comprobarlo: muchos PDF llevan capa de texto y eso es exacto.
+3. **OCR por viñeta**: el **OCR que ya trae Windows** (`scripts/ocr-windows.ps1`) es la vía ligera: no instala nada, no descarga modelos y no necesita conexión.
+
+#### OCR sin instalar nada (Windows)
+
+```powershell
+# Qué idiomas reconoce este Windows
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ocr-windows.ps1 -ListarIdiomas
+
+# Una página
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ocr-windows.ps1 -Imagen pagina.jpg -Idioma es-ES
+
+# Todas las páginas: deja un JSON por página con el texto en orden de lectura
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ocr-windows.ps1 -Carpeta paginas -Patron '*.png' -Idioma es-ES -Salida texto
+```
+
+Tres cosas antes de fiarse: **hay que lanzarlo con Windows PowerShell 5.1** (no con PowerShell 7, que no trae el puente WinRT); **el mapa de bits debe ir en BGRA8**, porque con el formato nativo del fichero el motor detecta una fracción del texto sin avisar (una página con ocho bocadillos devolvió una sola línea) y el script ya lo convierte; y **la precisión, medida** sobre una página de letra limpia con texto oficial conocido, deja leer todo el diálogo pero **falla en los signos de exclamación** (`¡` sale como `i` o `j`), en las tildes y en las **palabras inventadas o decoradas**. Sirve para saber **qué se dice**, no para citar sin revisar. Para **japonés o chino** hace falta el paquete de idioma instalado (si no, Tesseract con `-l jpn`), y para **letra manuscrita o muy decorada** ninguno sirve: pide el texto o usa un modelo con visión para ese paso.
 
 Y una advertencia que cuesta un vídeo entero: **el guion técnico no es el texto de la obra**. Sirve para entender la acción, no para copiar el diálogo ni para ordenar la narración; la traducción final cambia nombres, hechizos y remates. Si no tienes el texto por página y no puedes leer las imágenes, **dilo antes de producir** en lugar de repartir la narración por el orden del guion: saldrá desincronizada y con textos que no coinciden con la voz.
 

@@ -4104,7 +4104,9 @@
         "scripts/narracion_a_srt.py",
         "scripts/paneles.py",
         "scripts/medir-subtitulos.py",
-        "scripts/montar-video.py"
+        "scripts/montar-video.py",
+        "scripts/ocr-windows.ps1",
+        "scripts/pdf-a-imagenes.ps1"
       ]
     },
     {
