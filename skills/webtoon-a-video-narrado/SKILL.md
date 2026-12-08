@@ -265,6 +265,17 @@ python scripts/medir-subtitulos.py --srt narracion.srt --ancho 1080 --alto 1920 
 python scripts/medir-subtitulos.py --srt narracion.srt --ancho 1080 --alto 1920 --probar
 ```
 
+El montaje completo (láminas, movimiento, unión, voz y subtítulos quemados) lo hace `montar-video.py`, que ya lleva los valores calibrados y el relleno de audio:
+
+```bash
+python scripts/montar-video.py --paginas paginas --audio voz/dialogo.wav \
+  --duraciones voz/reparto_con_duraciones.json --srt narracion.srt \
+  --ancho 1080 --alto 1920 --titulo "EL CUADERNO" --subtitulo "DE ITO" \
+  --creditos "linea uno|linea dos" --out historia.mp4
+```
+
+Dos detalles que ese script ya resuelve y que cuestan un vídeo entero: el filtro `subtitles` **no acepta rutas absolutas de Windows** (los dos puntos de la unidad se comen el separador de opciones del filtro: hay que ejecutar ffmpeg desde la carpeta del `.srt` y pasar el nombre), y el audio se rellena con `apad` para que un `-shortest` no corte los créditos.
+
 ### Fase 8: música, ambiente y transiciones
 
 - Música **instrumental** y sin picos en la zona de la voz; si compite, baja 6-10 dB la música durante la narración (ducking).

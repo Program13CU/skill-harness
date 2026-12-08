@@ -4103,7 +4103,8 @@
         "SKILL.md",
         "scripts/narracion_a_srt.py",
         "scripts/paneles.py",
-        "scripts/medir-subtitulos.py"
+        "scripts/medir-subtitulos.py",
+        "scripts/montar-video.py"
       ]
     },
     {

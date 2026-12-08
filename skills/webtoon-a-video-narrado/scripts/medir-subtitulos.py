@@ -41,6 +41,8 @@ def ffmpeg_exe() -> str:
 
 
 def medir(ff: str, srt: pathlib.Path, ancho: int, alto: int, fontsize: str, marginv: str, tmp: pathlib.Path) -> tuple[int, int] | None:
+    import shutil
+
     import numpy as np
     from PIL import Image
 
@@ -49,11 +51,17 @@ def medir(ff: str, srt: pathlib.Path, ancho: int, alto: int, fontsize: str, marg
     subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi',
                     '-i', f'color=c=black:s={ancho}x{alto}:d=6:r=30', '-c:v', 'libx264',
                     '-pix_fmt', 'yuv420p', str(negro)], check=True)
+    # El filtro `subtitles` no digiere bien las rutas absolutas de Windows (los
+    # dos puntos de la unidad se comen el separador de opciones del filtro). Se
+    # copia el srt junto al video y se pasa por nombre, con el cwd en esa carpeta.
+    copia = tmp / 'subtitulos.srt'
+    shutil.copyfile(srt, copia)
     estilo = (f"FontName=Arial,Fontsize={fontsize},PrimaryColour=&H00FFFFFF,"
               f"OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,MarginV={marginv}")
-    subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(negro),
-                    '-vf', f"subtitles={str(srt).replace(chr(92), '/')}:force_style='{estilo}'",
-                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', str(salida)], check=True)
+    subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-i', 'negro.mp4',
+                    '-vf', f"subtitles=subtitulos.srt:force_style='{estilo}'",
+                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', 'medido.mp4'],
+                   check=True, cwd=str(tmp))
     frame = tmp / 'frame.png'
     subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-y', '-ss', '1.0', '-i', str(salida),
                     '-frames:v', '1', str(frame)], check=True)
