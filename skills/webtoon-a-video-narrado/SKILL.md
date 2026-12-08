@@ -259,6 +259,12 @@ ffmpeg -i mudo.mp4 -i voz.wav \
 
 **Comprueba el resultado midiéndolo, no mirándolo de reojo**: quema el `.srt` sobre un vídeo negro del mismo tamaño, extrae un fotograma y mide la banda de texto. Si ocupa más del 6 % del alto o su borde inferior pasa de 150 px, sigue mal.
 
+```bash
+# Mide el tamaño y la posición reales; con --probar busca la mejor combinación
+python scripts/medir-subtitulos.py --srt narracion.srt --ancho 1080 --alto 1920 --fontsize 6 --marginv 16
+python scripts/medir-subtitulos.py --srt narracion.srt --ancho 1080 --alto 1920 --probar
+```
+
 ### Fase 8: música, ambiente y transiciones
 
 - Música **instrumental** y sin picos en la zona de la voz; si compite, baja 6-10 dB la música durante la narración (ducking).

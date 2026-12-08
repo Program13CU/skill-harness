@@ -123,6 +123,21 @@ black and white manga panel, inked lineart, screentone shading, high contrast,
 dramatic lighting, no text, no letters, no watermark
 ```
 
+Los tres scripts de esta skill cubren exactamente ese reparto:
+
+```bash
+# 1) Ilustraciones: una por panel, sin texto, con reintentos por si la cuota falla
+node scripts/generar-ilustraciones.mjs --prompts prompts.json --out ilustraciones
+
+# 2) Página: retícula, ajuste de niveles, rótulos y bocadillos con el texto real
+python scripts/componer-pagina.py --ilustraciones ilustraciones --guion guion.json --out paginas
+
+# 3) Revisión automática: avisa de páginas vacías o sin texto y monta la hoja de contactos
+python scripts/revisar-paginas.py --carpeta paginas --out revision
+```
+
+El **guion** es el mismo formato que produce la skill de voz: una lista de líneas con `panel`, `personaje` y `texto`. Así el texto de los bocadillos y el de la narración son el mismo, y no se desincronizan. El **prompt** de cada panel va en un JSON aparte (`[{"id": "P01", "prompt": "..."}]`), y el estilo de tinta se añade solo.
+
 ## Errores típicos
 
 - **Rejilla uniforme** en todo el capítulo: la página se lee como una tabla.

@@ -3944,7 +3944,8 @@
       "files": [
         "SKILL.md",
         "scripts/narrar.py",
-        "scripts/reparto.py"
+        "scripts/reparto.py",
+        "scripts/catalogo-voces.py"
       ]
     },
     {
@@ -4101,7 +4102,8 @@
       "files": [
         "SKILL.md",
         "scripts/narracion_a_srt.py",
-        "scripts/paneles.py"
+        "scripts/paneles.py",
+        "scripts/medir-subtitulos.py"
       ]
     },
     {
@@ -10682,7 +10684,10 @@
         "ref": "main"
       },
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "scripts/componer-pagina.py",
+        "scripts/generar-ilustraciones.mjs",
+        "scripts/revisar-paginas.py"
       ]
     }
   ]

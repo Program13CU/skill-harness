@@ -104,6 +104,13 @@ python skills/voz-narrada-local/scripts/reparto.py --guion guion.json --reparto 
 
 `reparto.py` deja **un WAV por línea** con su pausa, `dialogo.wav` con todo unido y `reparto_con_duraciones.json` con las duraciones **medidas** y el personaje y la voz de cada línea. Ese archivo lo lee tal cual `narracion_a_srt.py`, así que subtítulos y montaje siguen saliendo del mismo texto.
 
+Para elegir las voces antes de escribir el reparto, sácate el catálogo completo del motor (por idioma, género y país) y trabaja sobre él:
+
+```bash
+python skills/voz-narrada-local/scripts/catalogo-voces.py --idiomas es,en,ja --out VOCES.md
+python skills/voz-narrada-local/scripts/catalogo-voces.py --idiomas es --genero Femenina
+```
+
 ## Instalación
 
 ```bash
