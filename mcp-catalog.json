@@ -1735,6 +1735,44 @@
         "notes": "Instalar con: pip install \"voice-forge[ligero] @ git+https://github.com/Program13CU/skill-harness#subdirectory=mcp/voice-forge\". El servidor arranca sin dependencias; los motores se activan aparte. Para clonar en local, el extra [clonacion] (~2,5 GB)."
       },
       "verified": "2026-12-06"
+    },
+    {
+      "id": "fukidashi",
+      "name": {
+        "es": "Fukidashi (estudio local de manga y comic)"
+      },
+      "summary": {
+        "es": "Estudio local para preparar paginas de manga y comic ya dibujadas: reconocimiento de texto sin conexion, borrado con relleno del texto original dentro del bocadillo, composicion tipografica automatica y un editor para revisar el resultado. Sirve para traducir y rotular paginas, y para limpiar bocadillos antes de reescribirlos; no dibuja el manga."
+      },
+      "category": "diseno",
+      "tags": [
+        "manga",
+        "cómic",
+        "traducción",
+        "OCR",
+        "rotulación",
+        "inpainting"
+      ],
+      "version": "1.0.0",
+      "author": "Yuukitake",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/Yuukitake/fukidashi-mcp",
+      "transport": {
+        "type": "stdio",
+        "command": "fukidashi-mcp",
+        "args": []
+      },
+      "requirements": {
+        "keys": [],
+        "software": [
+          {
+            "name": "Rust y Cargo (el servidor es un binario Rust y hay que compilarlo o usar su instalador)",
+            "url": "https://rustup.rs/"
+          }
+        ],
+        "notes": "Trae dos licencias: Apache-2.0 para el servidor y otra para el componente de traduccion de comics. Compilar en Windows tarda; el instalador de la release evita el compilador. Todo el proceso es local: no manda las paginas a ningun servicio."
+      },
+      "verified": "2026-12-08"
     }
   ]
 }

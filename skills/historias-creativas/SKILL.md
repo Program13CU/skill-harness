@@ -141,6 +141,32 @@ Después de una escena tensa, una **secuela** breve (reacción, dilema, decisió
 5. **Poda**: quita el 10 % de palabras. Si el texto mejora, quita otro 5 %.
 6. **Lectura en voz alta**: lo que tropieza al leer, tropieza al entender.
 
+## Paso 7: cazar la trama genérica antes de entregarla
+
+Una trama no es mala por ser sencilla, sino por ser **intercambiable**: si los nombres y el escenario se pueden cambiar sin que se rompa nada, lo que hay es un molde. Cinco síntomas, con su prueba y su arreglo:
+
+| Síntoma | Cómo se detecta | Arreglo |
+|---|---|---|
+| **Deseo abstracto** | El protagonista quiere «que lo respeten», «ser fuerte», «encontrar su lugar» | Cámbialo por algo **contable y pequeño**: devolver un nombre al registro, pagar una deuda el viernes, recuperar una carta |
+| **Poder sin factura** | El poder tiene un «precio» que se menciona y nunca se ve pagar | Cobra **en la primera escena en que lo usa**, con una pérdida pequeña y concreta |
+| **Rival sin razón** | El antagonista solo se burla o estorba | Dale un **argumento que el lector comparta**: si tuviera razón, ¿qué pasaría? |
+| **Mentor sin culpa** | El maestro ayuda sin motivo, o desprecia sin motivo | Dale un **pasado con la misma herida** del protagonista: ayuda o aparta por lo que le pasó a él |
+| **Gancho sin objeto** | El final insinúa «algo enorme», «un poder antiguo», «unos ojos que se abren» | Cierra con un **objeto concreto**: un cuaderno con otra letra, una llave que no es de esa puerta, una foto con alguien de más |
+
+Las cuatro pruebas, en este orden:
+
+1. **La del trueque**: cambia el nombre del protagonista y el del lugar por otros al azar. Si la historia sigue igual de bien, no era su historia.
+2. **La del precio visible**: señala la línea exacta donde el poder le cuesta algo al protagonista. Si no hay línea, no hay precio.
+3. **La del rival con razón**: escribe la mejor frase del antagonista y pregúntate si el lector podría estar de acuerdo. Si es imposible, es un obstáculo, no un personaje.
+4. **La del tema en el clímax**: ¿la última decisión responde a la pregunta que planteaste al principio? Si el clímax resuelve otra cosa, sobraba el planteamiento.
+
+**Ejemplo real de este repositorio** (misma premisa, dos ejecuciones). Una ciudad que tacha los nombres de quien no tiene poder, un chico sin poder y una brasa de dragón que presta fuego a cambio de recuerdos:
+
+- **Versión genérica**: Ito quiere «que lo respeten»; el rival es un matón que se burla; el poder «se paga con memoria» pero nunca se ve; el final es «algo enorme abrió un ojo».
+- **Versión corregida**: Ito quiere **el nombre de su hermana** (contable); el primer recuerdo que pierde es **el sabor del pan**, en la misma página en que acepta; el rival dice **«mi padre firmó eso y un día dejó de reconocerme»** y tiene razón; la mentora confiesa que **tuvo la marca y perdió a sus hijos**; el final es **una letra que no es la suya** en el cuaderno donde escribe lo que no quiere olvidar.
+
+Mismo escenario, mismos personajes, misma longitud. La diferencia no es imaginación: es que en la segunda cada pieza tiene un precio, un motivo y un objeto.
+
 ## Formato de entrega
 
 | Bloque | Contenido | Cuando |

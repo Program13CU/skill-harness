@@ -10650,6 +10650,40 @@
         "references/03-problemas-y-verificacion.md",
         "scripts/voz.py"
       ]
+    },
+    {
+      "id": "pagina-de-manga",
+      "name": {
+        "es": "Página de manga"
+      },
+      "summary": {
+        "es": "Compón una página de manga que parezca manga y no un cómic amateur: retícula con ritmo, panel dominante, sangrado en los momentos de impacto, jerarquía de tramas y grises, líneas de velocidad y de enfoque, aire (ma) medido, y bocadillos y rótulos legibles en el orden correcto. Úsala cuando haya que maquetar viñetas, repartir bocadillos, decidir qué panel va grande, tramar fondos o montar una tira vertical para webtoon; cuando el resultado se vea plano, con viñetas todas iguales o con texto que tapa la cara; y cuando el dibujo venga de un generador de imágenes y haya que convertirlo en página. No es para escribir la historia —historias-creativas— ni para montar el vídeo —webtoon-a-video-narrado—."
+      },
+      "category": "creatividad",
+      "tags": [
+        "manga",
+        "comic",
+        "maquetacion",
+        "vinetas",
+        "tramas",
+        "screentone",
+        "bocadillos",
+        "rotulos",
+        "webtoon",
+        "diseno-de-pagina"
+      ],
+      "version": "1.0.0",
+      "author": "Program13CU",
+      "license": "MIT",
+      "source": {
+        "type": "harness",
+        "repo": "Program13CU/skill-harness",
+        "path": "skills/pagina-de-manga",
+        "ref": "main"
+      },
+      "files": [
+        "SKILL.md"
+      ]
     }
   ]
 }

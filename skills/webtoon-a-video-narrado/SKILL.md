@@ -239,6 +239,26 @@ ffmpeg -f concat -safe 0 -i planos.txt -i voz.wav -c:v copy -c:a aac -b:a 192k -
 - Los subtítulos salen de **la misma narración** con `narracion_a_srt.py`: máximo 42 caracteres por línea, 2 líneas, y tiempos que respiren (nada que aparezca y desaparezca en 0,4 s).
 - Si hay diálogo literal en pantalla, el subtítulo va abajo y el rótulo de la viñeta se deja visible: no los superpongas.
 
+#### El tamaño de los subtítulos quemados: la trampa de libass
+
+Al quemar un `.srt` con el filtro `subtitles`, **el `Fontsize` no son píxeles**: libass trabaja sobre un lienzo interno de 288 unidades de alto y luego escala al vídeo. Un `Fontsize=30` en un vídeo de 1920 px de alto se dibuja a **más de 1.100 px de alto (el 60 % de la pantalla)**, y un `MarginV=110` lo deja a **736 px del borde inferior**, o sea flotando por el centro. `original_size` no lo corrige: hay que calibrar a mano.
+
+Valores medidos y probados, que funcionan igual en horizontal y en vertical porque el valor es relativo al alto:
+
+| Formato | `Fontsize` | `MarginV` | Resultado medido |
+|---|---|---|---|
+| 1080×1920 (vertical) | 7 | 18 | texto 85 px (4,4 %), a 121 px del borde inferior |
+| 1920×1080 (horizontal) | 7 | 14 | texto 48 px (4,4 %), a 53 px del borde inferior |
+
+```bash
+# Subtítulo quemado, abajo y discreto
+ffmpeg -i mudo.mp4 -i voz.wav \
+  -vf "subtitles=narracion.srt:force_style='FontName=Arial,Fontsize=7,MarginV=18,Outline=2,BorderStyle=1'" \
+  -af apad -c:v libx264 -crf 20 -c:a aac -shortest final.mp4
+```
+
+**Comprueba el resultado midiéndolo, no mirándolo de reojo**: quema el `.srt` sobre un vídeo negro del mismo tamaño, extrae un fotograma y mide la banda de texto. Si ocupa más del 6 % del alto o su borde inferior pasa de 150 px, sigue mal.
+
 ### Fase 8: música, ambiente y transiciones
 
 - Música **instrumental** y sin picos en la zona de la voz; si compite, baja 6-10 dB la música durante la narración (ducking).
